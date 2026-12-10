@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prashant Patel — Senior Engineer · Networks, Cloud & AI</title>
+<meta name="description" content="Prashant Patel — senior engineer and systems builder with 18+ years in networks and telecom, now building AI-augmented, security-aware systems. Open to remote roles.">
+<style>
+  :root{
+    --bg:#0d1016;--bg2:#11161e;--card:#131922;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.14);
+    --text:#e9edf2;--body:#b7c0cc;--muted:#8b95a3;--teal:#2dd4bf;--teal-ink:#07201c;
+    --sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--wrap:1080px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  body{background:var(--bg);color:var(--body);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  ::selection{background:var(--teal);color:var(--teal-ink)}
+  :focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+  .skip{position:absolute;left:-999px;top:0;background:var(--teal);color:var(--teal-ink);padding:10px 16px;border-radius:0 0 8px 0;font-weight:700;z-index:200}
+  .skip:focus{left:0}
+  .mono{font-family:var(--mono)}
+  .teal{color:var(--teal)}
+
+  /* nav */
+  header.nav{position:sticky;top:0;z-index:100;background:rgba(13,16,22,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav .row{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-weight:700;color:var(--text);font-size:16px;letter-spacing:-.01em}
+  .brand .dot{color:var(--teal)}
+  .navlinks{display:flex;align-items:center;gap:26px}
+  .navlinks a{font-size:14px;color:var(--muted);font-weight:500;transition:color .15s}
+  .navlinks a:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;border-radius:9px;transition:transform .12s,background .15s,border-color .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-teal{background:var(--teal);color:var(--teal-ink);padding:9px 16px;font-size:14px}
+  .btn-teal:hover{background:#4fe0cf}
+  .btn-ghost{border:1px solid var(--line2);color:var(--text);padding:9px 16px;font-size:14px}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+  .burger{display:none;background:none;border:1px solid var(--line2);border-radius:8px;width:40px;height:38px;cursor:pointer;flex-direction:column;gap:4px;align-items:center;justify-content:center}
+  .burger span{width:18px;height:2px;background:var(--text);display:block}
+  @media(max-width:780px){
+    .navlinks{position:fixed;inset:64px 0 auto 0;background:var(--bg2);flex-direction:column;align-items:flex-start;gap:0;padding:8px 24px 20px;border-bottom:1px solid var(--line);transform:translateY(-120%);transition:transform .25s;height:auto}
+    .navlinks.open{transform:translateY(0)}
+    .navlinks a{padding:12px 0;width:100%;border-bottom:1px solid var(--line);font-size:15px}
+    .navlinks .btn{margin-top:14px;width:100%;justify-content:center}
+    .burger{display:flex}
+  }
+
+  /* hero */
+  .hero{position:relative;padding:92px 0 76px;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 440px at 80% -8%,rgba(45,212,191,.16),transparent 60%),radial-gradient(700px 400px at 5% 110%,rgba(45,212,191,.06),transparent 60%);pointer-events:none}
+  .hero::after{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
+  .hero .wrap{position:relative}
+  .avail{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:600;color:var(--teal);background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.28);padding:6px 13px;border-radius:999px;font-family:var(--mono);letter-spacing:.02em}
+  .avail .pulse{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(45,212,191,.7);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(45,212,191,.55)}70%{box-shadow:0 0 0 8px rgba(45,212,191,0)}100%{box-shadow:0 0 0 0 rgba(45,212,191,0)}}
+  .eyebrow{font-family:var(--mono);font-size:13px;color:var(--teal);letter-spacing:.08em;margin:26px 0 14px}
+  h1.title{font-size:clamp(34px,6vw,58px);line-height:1.04;letter-spacing:-.025em;color:var(--text);font-weight:800;max-width:14ch}
+  h1.title b{color:var(--teal);font-weight:800}
+  .lede{margin-top:22px;font-size:clamp(16px,2.2vw,19px);max-width:58ch;color:var(--body)}
+  .herocta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+  .herometa{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;font-size:13.5px;color:var(--muted)}
+  .herometa a{display:inline-flex;align-items:center;gap:7px;color:var(--muted);transition:color .15s}
+  .herometa a:hover{color:var(--teal)}
+  .chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:40px}
+  .chip{font-size:12.5px;font-family:var(--mono);color:var(--body);background:rgba(255,255,255,.04);border:1px solid var(--line);padding:7px 13px;border-radius:8px}
+
+  /* sections */
+  section{padding:84px 0;border-top:1px solid var(--line)}
+  .sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:10px;flex-wrap:wrap}
+  .secnum{font-family:var(--mono);font-size:13px;color:var(--teal)}
+  h2{font-size:clamp(26px,4vw,38px);color:var(--text);letter-spacing:-.02em;font-weight:800;line-height:1.1}
+  .secsub{color:var(--muted);max-width:64ch;margin-top:14px;font-size:16px}
+
+  /* work: category headings + cards */
+  .cathead{display:flex;align-items:center;gap:12px;margin:46px 0 4px;color:var(--text);font-size:15px;font-weight:700;letter-spacing:.01em}
+  .cathead::before{content:"";width:22px;height:2px;background:var(--teal);display:block}
+  .cathead .c{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500;letter-spacing:.04em}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:18px}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+  .grid.one{grid-template-columns:1fr}
+  .proj{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;transition:border-color .18s,transform .18s,background .18s}
+  .proj:hover{border-color:rgba(45,212,191,.4);transform:translateY(-3px);background:#141b25}
+  .proj .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:12px}
+  .proj h3{font-size:20px;color:var(--text);font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .proj .flag{font-size:10px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal-ink);background:var(--teal);padding:3px 7px;border-radius:5px;font-weight:700}
+  .proj .lay{margin-top:10px;font-size:14.5px;color:var(--body);flex:1}
+  .tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+  .tag{font-size:11.5px;font-family:var(--mono);color:var(--muted);border:1px solid var(--line);padding:4px 9px;border-radius:6px}
+  .links{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px}
+  .links a{font-size:13.5px;font-weight:600;color:var(--teal);display:inline-flex;align-items:center;gap:7px}
+  .links a:hover{gap:11px}
+  .links .priv{color:var(--muted);font-weight:500}
+  .more{margin-top:16px;align-self:flex-start;background:none;border:1px solid var(--line2);color:var(--body);font-family:var(--mono);font-size:12.5px;padding:7px 13px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:border-color .15s,color .15s}
+  .more:hover{border-color:var(--teal);color:var(--teal)}
+  .more .car{transition:transform .2s}
+  .more[aria-expanded="true"] .car{transform:rotate(180deg)}
+  .detail{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line2);display:grid;gap:12px}
+  .detail p{font-size:13.8px;color:var(--body)}
+  .detail p b{color:var(--teal);font-weight:600;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:3px}
+  .diagram-ph{border:1px dashed var(--line2);border-radius:10px;padding:16px;text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted);background:rgba(255,255,255,.015)}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+  @media(max-width:860px){.skills{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:540px){.skills{grid-template-columns:1fr}}
+  .skill{border:1px solid var(--line);border-radius:12px;padding:20px;background:rgba(255,255,255,.015)}
+  .skill h4{color:var(--text);font-size:15px;font-weight:700;display:flex;align-items:center;gap:9px}
+  .skill h4 .i{color:var(--teal);font-family:var(--mono);font-size:13px}
+  .skill ul{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:6px}
+  .skill li{font-size:13.5px;color:var(--body);padding-left:16px;position:relative}
+  .skill li::before{content:"▹";position:absolute;left:0;color:var(--teal)}
+  .skill .note{font-size:12px;color:var(--muted);margin-top:10px;font-style:italic}
+
+  /* teaching */
+  .quote{border-left:3px solid var(--teal);padding:6px 0 6px 24px;margin:36px 0 8px;max-width:62ch}
+  .quote p{font-size:clamp(20px,3.2vw,26px);color:var(--text);line-height:1.35;letter-spacing:-.01em;font-weight:600}
+  .quote span{display:block;margin-top:12px;font-size:14px;color:var(--muted);font-family:var(--mono)}
+  .teachlinks{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+
+  /* about */
+  .about{display:grid;grid-template-columns:320px 1fr;gap:44px;margin-top:40px;align-items:start}
+  @media(max-width:760px){.about{grid-template-columns:1fr;gap:28px}}
+  .portrait{border-radius:16px;overflow:hidden;border:1px solid var(--line2);position:relative}
+  .portrait img{width:100%;height:auto}
+  .portrait .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;font-family:var(--mono);font-size:12px;color:#eafffb;background:linear-gradient(transparent,rgba(5,8,10,.82))}
+  .about p{font-size:15.5px;color:var(--body);margin-bottom:16px}
+  .about p b{color:var(--text);font-weight:600}
+  .facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+  .fact .n{font-size:24px;color:var(--teal);font-weight:800;letter-spacing:-.02em}
+  .fact .l{font-size:12.5px;color:var(--muted);font-family:var(--mono)}
+
+  /* beyond */
+  .beyond{display:grid;grid-template-columns:200px 1fr;gap:34px;align-items:center;margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+  @media(max-width:620px){.beyond{grid-template-columns:1fr;text-align:center}}
+  .beyond .logo{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
+  .beyond h3{color:var(--text);font-size:20px;font-weight:700;margin-bottom:8px}
+  .beyond p{font-size:14.5px;color:var(--body)}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:40px}
+  @media(max-width:760px){.contact-grid{grid-template-columns:1fr;gap:30px}}
+  .cways{display:flex;flex-direction:column;gap:14px}
+  .way{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;transition:border-color .15s,transform .15s}
+  .way:hover{border-color:var(--teal);transform:translateX(3px)}
+  .way .ic{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:9px;background:rgba(45,212,191,.12);color:var(--teal);font-family:var(--mono);font-weight:700;font-size:14px}
+  .way .t{font-size:11px;color:var(--muted);font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
+  .way .v{font-size:14.5px;color:var(--text);font-weight:600;word-break:break-all}
+  form{display:flex;flex-direction:column;gap:14px}
+  label{font-size:12.5px;font-family:var(--mono);color:var(--muted);letter-spacing:.04em;margin-bottom:-6px}
+  input,textarea{background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:12px 14px;color:var(--text);font-family:var(--sans);font-size:14.5px;width:100%}
+  input:focus,textarea:focus{outline:none;border-color:var(--teal)}
+  textarea{resize:vertical;min-height:120px}
+  form .btn-teal{justify-content:center;padding:13px;font-size:15px;cursor:pointer;border:none;width:100%}
+  .formnote{font-size:12px;color:var(--muted)}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted)}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:13.5px}
+  .foot .fl{display:flex;gap:20px;flex-wrap:wrap}
+  .foot a:hover{color:var(--teal)}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.pulse{animation:none}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap row">
+    <a href="#top" class="brand">Prashant Patel<span class="dot">.</span></a>
+    <nav class="navlinks" id="menu" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="btn btn-teal">Get in touch</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="top" style="border-top:none">
+    <div class="wrap">
+      <span class="avail"><span class="pulse"></span>Open to remote roles · worldwide</span>
+      <p class="eyebrow">// Senior engineer — networks · cloud · AI</p>
+      <h1 class="title">I build systems that <b>scale</b>, and share how they work.</h1>
+      <p class="lede">18+ years taking network &amp; telecom platforms from protocol to production — now building AI-augmented, security-aware systems. I care about clean architecture, real usefulness, and teaching the next person how it fits together.</p>
+      <div class="herocta">
+        <a href="#work" class="btn btn-teal">View my work →</a>
+        <a href="#contact" class="btn btn-ghost">Hire me / collaborate</a>
+      </div>
+      <div class="herometa">
+        <a href="https://github.com/pacificpatel165" target="_blank" rel="noopener">↗ GitHub / pacificpatel165</a>
+        <a href="https://www.linkedin.com/in/pingppatel/" target="_blank" rel="noopener">↗ LinkedIn / pingppatel</a>
+        <a href="mailto:pingppatel@gmail.com">✉ pingppatel@gmail.com</a>
+        <span>◉ Gurugram, India</span>
+      </div>
+      <div class="chips">
+        <span class="chip">NETCONF / RESTCONF / YANG</span>
+        <span class="chip">Python · C++</span>
+        <span class="chip">Docker · Linux</span>
+        <span class="chip">RAG &amp; LLM systems</span>
+        <span class="chip">Security by design</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sechead reveal"><span class="secnum">01</span><h2>Selected work</h2></div>
+      <p class="secsub reveal">A mix of live web apps, production AI systems, a networks-meets-AI flagship, and my security learning — in plain language. Hit <span class="mono teal">More info</span> on any card for how it works and the problem it solves. Architecture diagrams are coming to each.</p>
+
+      <!-- WEB APPS -->
+      <div class="cathead reveal">Web apps <span class="c">// live, usable products</span></div>
+      <div class="grid">
+        <article class="proj reveal">
+          <div class="kicker">Web app · Live</div>
+          <h3>Astro Quiz</h3>
+          <p class="lay">A simple online astronomy quiz app — students log in, take quizzes, and get instant scores. Turns boring revision into quick, fun self-testing.</p>
+          <div class="tags"><span class="tag">Login</span><span class="tag">Quiz engine</span><span class="tag">Python</span></div>
+          <div class="links">
+            <a href="https://astro-quiz-8hxd.onrender.com/login" target="_blank" rel="noopener">◉ Live demo</a>
+            <a href="https://github.com/pacificpatel165/astro-quiz" target="_blank" rel="noopener">Code →</a>
+          </div>
+          <button class="more" aria-expanded="false"><span>More info</span><span class="car">⌄</span></button>
+          <div class="detail" hidden>
+            <p><b>How it works</b>Students sign in, pick a quiz, answer multiple-choice questions, and immediately see their score and the correct answers. A question bank feeds the quizzes and results are tracked per student.</p>
+            <p><b>What it solves</b>Practising on paper is slow and gives no feedback. This makes revision quick, repeatable, and instantly scored — so learners actually know where they stand.</p>
+            <div class="diagram-ph">▦ Architecture diagram — coming soon</div>
+          </div>
+        </article>
+
+        <article class="proj reveal">
+          <div class="kicker">Client work · Live</div>
+          <h3>Janak Garden HallBook</h3>
+          <p class="lay">A booking system for a wedding &amp; event venue. Replaces paper registers and phone bookings with one clear app for availability, bookings, payments and reports.</p>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Firebase</span><span class="tag">CI pipeline</span></div>
+          <div class="links">
+            <a href="https://janak-hallbook.web.app/" target="_blank" rel="noopener">◉ Live demo</a>
+            <a href="https://github.com/pacificpatel165/janak-hallbook" target="_blank" rel="noopener">Code →</a>
+          </div>
+          <button class="more" aria-expanded="false"><span>More info</span><span class="car">⌄</span></button>
+          <div class="detail" hidden>
+            <p><b>How it works</b>Staff see which halls and dates are free, record a customer's booking and payments, and pull reports — all in one place. It's built so a non-technical owner can run it safely alone, with sensible defaults and no dangerous buttons.</p>
+            <p><b>What it solves</b>Double-bookings, lost records and payment confusion from manual registers. Everything lives in one reliable, always-available app.</p>
+            <div class="diagram-ph">▦ Architecture diagram — coming soon</div>
+          </div>
+        </article>
+      </div>
+
+      <!-- AI SYSTEMS -->
+      <div class="cathead reveal">AI systems <span class="c">// how modern AI is really built</span></div>
+      <div class="grid">
+        <article class="proj reveal">
+          <div class="kicker">Open source</div>
+          <h3>AI Systems Architect Lab</h3>
+          <p class="lay">A hands-on lab showing how modern AI systems are actually built — RAG, AI agents, MCP, edge AI, and shipping to production with Docker and cloud.</p>
+          <div class="tags"><span class="tag">RAG</span><span class="tag">Agents</span><span class="tag">MCP</span><span class="tag">Docker</span></div>
+          <div class="links">
+            <a href="https://github.com/pacificpatel165/AI_Systems_Architect_Lab" target="_blank" rel="noopener">Code →</a>
+          </div>
+          <button class="more" aria-expanded="false"><span>More info</span><span class="car">⌄</span></button>
+          <div class="detail" hidden>
+            <p><b>How it works</b>Each topic is a working, documented example you can run and read — from retrieval pipelines and agent workflows to edge AI and production deployment.</p>
+            <p><b>What it solves</b>The gap between "knowing about AI" and "building production AI." It's proof-by-doing of real system-design skill.</p>
+            <div class="diagram-ph">▦ Architecture diagram — coming soon</div>
+          </div>
+        </article>
+
+        <article class="proj reveal">
+          <div class="kicker">AI platform · Architecture</div>
+          <h3>AstroLearn-AI</h3>
+          <p class="lay">A full AI-powered astronomy learning platform — it generates quizzes and flashcards, answers space questions, and tracks each student's progress.</p>
+          <div class="tags"><span class="tag">FastAPI</span><span class="tag">SvelteKit</span><span class="tag">PostgreSQL</span><span class="tag">DDD</span></div>
+          <div class="links">
+            <a href="https://github.com/pacificpatel165/astrolearn-ai" target="_blank" rel="noopener">Code →</a>
+          </div>
+          <button class="more" aria-expanded="false"><span>More info</span><span class="car">⌄</span></button>
+          <div class="detail" hidden>
+            <p><b>How it works</b>It's built as separate, clean "business areas" (login, content, AI, assessment, analytics) that connect only through clear boundaries — so it can grow for years without turning into spaghetti. Every significant decision is written down.</p>
+            <p><b>What it solves</b>How to teach a subject at scale with AI while keeping the software maintainable and easy to extend.</p>
+            <div class="diagram-ph">▦ Architecture diagram — coming soon</div>
+          </div>
+        </article>
+
+        <article class="proj reveal">
+          <div class="kicker">Production RAG</div>
+          <h3>LightYear-AI</h3>
+          <p class="lay">A production-ready AI assistant that answers astronomy questions you can actually trust — and runs at $0/month.</p>
+          <div class="tags"><span class="tag">Hybrid search</span><span class="tag">Reranking</span><span class="tag">Citation check</span></div>
+          <div class="links">
+            <a href="https://github.com/pacificpatel165/lightyear-ai" target="_blank" rel="noopener">Code →</a>
+          </div>
+          <button class="more" aria-expanded="false"><span>More info</span><span class="car">⌄</span></button>
+          <div class="detail" hidden>
+            <p><b>How it works</b>It searches a knowledge base two ways and merges the best results, remembers the conversation, and — crucially — checks its own answers to catch made-up facts or fake citations before replying.</p>
+            <p><b>What it solves</b>The biggest weakness of AI chatbots: confidently making things up. This one verifies before it speaks, so you can rely on the answer.</p>
+            <div class="diagram-ph">▦ Architecture diagram — coming soon</div>
+          </div>
+        </article>
+      </div>
+
+      <!-- NETWORKS x AI -->
+      <div class="cathead reveal">Networks × AI <span class="c">// 18 years of networking, meet modern AI</span></div>
+      <div class="grid one">
+        <article class="proj reveal">
+          <div class="kicker">Flagship</div>
+          <h3>NetMind-AI <span class="flag">Flagship</span></h3>
+          <p class="lay">An AI assistant for computer networks. It watches network devices, spots problems, explains them in plain language, and proposes fixes — with a human approving before anything actually changes.</p>
+          <div class="tags"><span class="tag">gNMI telemetry</span><span class="tag">NETCONF/RESTCONF</span><span class="tag">RAG</span><span class="tag">Security by design</span></div>
+          <div class="links">
+            <a href="https://github.com/pacificpatel165/netmind-ai" target="_blank" rel="noopener">Code →</a>
+          </div>
+          <button class="more" aria-expanded="false"><span>More info</span><span class="car">⌄</span></button>
+          <div class="detail" hidden>
+            <p><b>How it works</b>It collects live telemetry from network devices (gNMI), can push configuration safely (NETCONF/RESTCONF), and a retrieval-grounded AI diagnoses issues and suggests actions. Safety is built in: least-privilege access, role-based controls, and a full audit trail — nothing changes without human approval.</p>
+            <p><b>What it solves</b>Network teams drown in alerts and manual checks. NetMind turns raw signals into clear, trustworthy, human-approved action — bringing two decades of real networking together with modern AI.</p>
+            <div class="diagram-ph">▦ Architecture diagram — coming soon</div>
+          </div>
+        </article>
+      </div>
+
+      <!-- SECURITY -->
+      <div class="cathead reveal">Security — learning in public <span class="c">// building real, provable skill</span></div>
+      <div class="grid">
+        <article class="proj reveal">
+          <div class="kicker">Security · Learning path</div>
+          <h3>CyberForge</h3>
+          <p class="lay">My structured cybersecurity journey — from foundations up to security-architect level. For each topic: study the theory, then break and defend it in a safe home lab, and write up what I learned.</p>
+          <div class="tags"><span class="tag">Labs</span><span class="tag">Detections</span><span class="tag">Write-ups</span></div>
+          <div class="links">
+            <a href="https://github.com/pacificpatel165/cyber-forge" target="_blank" rel="noopener">Code →</a>
+          </div>
+          <button class="more" aria-expanded="false"><span>More info</span><span class="car">⌄</span></button>
+          <div class="detail" hidden>
+            <p><b>How it works</b>Each topic has theory, hands-on labs, detections and notes, all organised and version-controlled. Progress is checkpointed by certifications on the path Security+ → CKA → CKS → CISSP.</p>
+            <p><b>What it solves</b>Turns "learning security" into real, demonstrable skill with written proof — not just a certificate on a wall.</p>
+            <div class="diagram-ph">▦ Architecture diagram — coming soon</div>
+          </div>
+        </article>
+
+        <article class="proj reveal">
+          <div class="kicker">Security · Practice range</div>
+          <h3>Cyber-Range</h3>
+          <p class="lay">A safe, legal practice ground — targets I attack and defend to build hands-on security reflexes. The "gym" companion to CyberForge.</p>
+          <div class="tags"><span class="tag">Isolated lab</span><span class="tag">Offense + defense</span><span class="tag">Shell</span></div>
+          <div class="links">
+            <a href="https://github.com/pacificpatel165/cyber-range" target="_blank" rel="noopener">Code →</a>
+          </div>
+          <button class="more" aria-expanded="false"><span>More info</span><span class="car">⌄</span></button>
+          <div class="detail" hidden>
+            <p><b>How it works</b>Isolated, deliberately vulnerable targets I can exploit and then harden, repeatedly — building muscle memory for real-world defence in a controlled space.</p>
+            <p><b>What it solves</b>The "where do I safely practise hacking?" problem. Learning offence here makes me a sharper defender.</p>
+            <div class="diagram-ph">▦ Architecture diagram — coming soon</div>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sechead reveal"><span class="secnum">02</span><h2>What I bring</h2></div>
+      <p class="secsub reveal">Deep roots in networking, a builder's command of modern cloud &amp; AI, and the leadership to ship it with a team.</p>
+      <div class="skills">
+        <div class="skill reveal"><h4><span class="i">[01]</span> Networks &amp; Telecom</h4><ul><li>NETCONF / RESTCONF / YANG at scale</li><li>SNMP, TR-069, OpenWRT</li><li>NMS &amp; cloud plugins (production)</li><li>Elasticsearch event streaming</li></ul></div>
+        <div class="skill reveal"><h4><span class="i">[02]</span> Cloud &amp; DevOps</h4><ul><li>Docker · Linux (hands-on)</li><li>CI/CD — Jenkins, Pytest, Robot</li><li>Git, Jira, Confluence</li><li>Kubernetes (growing)</li></ul></div>
+        <div class="skill reveal"><h4><span class="i">[03]</span> AI &amp; Data</h4><ul><li>RAG &amp; LLM applications</li><li>Vector search &amp; embeddings</li><li>Retrieval eval (RAGAS)</li><li>Clean / domain-driven design</li></ul></div>
+        <div class="skill reveal"><h4><span class="i">[04]</span> Security</h4><ul><li>Security-by-design thinking</li><li>Hands-on labs &amp; cyber-range</li><li>Least-privilege, RBAC, audit</li></ul><div class="note">Actively upskilling — Security+ → CKS → CISSP path.</div></div>
+        <div class="skill reveal"><h4><span class="i">[05]</span> Languages</h4><ul><li>Python, C++, C</li><li>JavaScript</li><li>Multithreading, IPC, sockets</li></ul></div>
+        <div class="skill reveal"><h4><span class="i">[06]</span> Leadership</h4><ul><li>Product Owner / System Architect</li><li>SAFe 4 Scrum Master &amp; Practitioner</li><li>Hired &amp; led large teams</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEACHING -->
+  <section id="teaching">
+    <div class="wrap">
+      <div class="sechead reveal"><span class="secnum">03</span><h2>Teaching &amp; sharing</h2></div>
+      <div class="quote reveal"><p>“Learn, and allow others to learn. Nothing is mine.”</p><span>— the principle behind everything I build</span></div>
+      <p class="secsub reveal">I build things to be understood, then hand over the map. Much of my work doubles as teaching material — documented architectures, decision records explaining every real choice, and learning platforms for students. Online courses and lessons are the next chapter for this site.</p>
+      <div class="teachlinks reveal"><a href="#work" class="btn btn-ghost">See the learning projects →</a><a href="#contact" class="btn btn-ghost">Learn with me →</a></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sechead reveal"><span class="secnum">04</span><h2>About</h2></div>
+      <div class="about">
+        <figure class="portrait reveal">
+          <img src="assets/portrait.jpg" alt="Prashant Patel smiling at a mountain viewpoint at sunset" loading="lazy" width="900" height="988">
+          <figcaption class="cap">Somewhere in the hills — recharging between builds.</figcaption>
+        </figure>
+        <div class="reveal">
+          <p>I'm <b>Prashant Patel</b> — an engineer who's spent <b>18+ years</b> deep in networks and telecom, from SIP and streaming stacks to carrier-grade NMS platforms managing devices at scale over NETCONF/RESTCONF.</p>
+          <p>These days I'm pointed firmly forward: building <b>AI-augmented, security-aware systems</b>, sharpening my cloud and cybersecurity craft, and architecting projects that reflect real industry demand rather than yesterday's playbook. I don't just want to use the new stack — I want to understand it well enough to teach it.</p>
+          <p>I build for usefulness. Several of my projects exist because they helped my son, his classmates, or a real client — not because they'd look good on a slide. That's the thread: <b>build something real, make it understandable, share it.</b></p>
+          <p>I'm currently <b>open to remote opportunities</b> where senior experience, a learning mindset, and genuine ownership matter.</p>
+          <div class="facts">
+            <div class="fact"><div class="n">18+</div><div class="l">years in IT/telecom</div></div>
+            <div class="fact"><div class="n">9</div><div class="l">projects showcased</div></div>
+            <div class="fact"><div class="n">∞</div><div class="l">appetite to learn</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="beyond reveal">
+        <div class="logo"><img src="assets/ping-explorer.jpg" alt="Ping Explorer — personal travel and cycling brand logo" loading="lazy"></div>
+        <div>
+          <h3>Beyond the screen — Ping Explorer</h3>
+          <p>When I'm not building, I'm an explorer and cyclist chasing mountain roads and sunsets. “Explore the world, ping pong back” — the same curiosity that drives my code drives where I ride. It keeps me grounded, patient, and genuinely happy to keep learning.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sechead reveal"><span class="secnum">05</span><h2>Let's talk</h2></div>
+      <p class="secsub reveal">Hiring for a remote role, have a project, or want to learn together? I'd love to hear from you.</p>
+      <div class="contact-grid">
+        <div class="cways reveal">
+          <a class="way" href="mailto:pingppatel@gmail.com"><span class="ic">@</span><span><span class="t">Email</span><br><span class="v">pingppatel@gmail.com</span></span></a>
+          <a class="way" href="https://www.linkedin.com/in/pingppatel/" target="_blank" rel="noopener"><span class="ic">in</span><span><span class="t">LinkedIn</span><br><span class="v">linkedin.com/in/pingppatel</span></span></a>
+          <a class="way" href="https://github.com/pacificpatel165" target="_blank" rel="noopener"><span class="ic">&lt;/&gt;</span><span><span class="t">GitHub</span><br><span class="v">github.com/pacificpatel165</span></span></a>
+        </div>
+        <form id="cform" class="reveal" aria-label="Contact form">
+          <label for="n">Your name</label>
+          <input id="n" name="name" type="text" required autocomplete="name" placeholder="Jane Recruiter">
+          <label for="e">Your email</label>
+          <input id="e" name="email" type="email" required autocomplete="email" placeholder="you@company.com">
+          <label for="m">Message</label>
+          <textarea id="m" name="message" required placeholder="Tell me about the role or project…"></textarea>
+          <button type="submit" class="btn btn-teal">Send message →</button>
+          <p class="formnote">This opens your email app pre-filled — no data is stored anywhere.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="yr"></span> Prashant Patel — built from scratch, hosted free.</div>
+    <div class="fl">
+      <a href="mailto:pingppatel@gmail.com">Email</a>
+      <a href="https://github.com/pacificpatel165" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/pingppatel/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  burger.addEventListener('click',function(){var open=menu.classList.toggle('open');burger.setAttribute('aria-expanded',open);});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');burger.setAttribute('aria-expanded',false);});});
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  // expandable project cards
+  document.querySelectorAll('.more').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var d=btn.parentElement.querySelector('.detail');
+      var open=btn.getAttribute('aria-expanded')==='true';
+      btn.setAttribute('aria-expanded',!open);
+      d.hidden=open;
+      btn.querySelector('span').textContent=open?'More info':'Less';
+    });
+  });
+
+  // contact form -> mailto
+  document.getElementById('cform').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var nm=this.name.value||'',em=this.email.value||'',msg=this.message.value||'';
+    var body='From: '+nm+' ('+em+')\r\n\r\n'+msg;
+    window.location.href='mailto:pingppatel@gmail.com?subject='+encodeURIComponent('Portfolio enquiry — '+nm)+'&body='+encodeURIComponent(body);
+  });
+
+  // reveal on scroll
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>
