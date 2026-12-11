@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="svgTitle svgDesc">
+  <title id="svgTitle">Persistence Monitoring Agent (PMA) Architecture</title>
+  <desc id="svgDesc">ADTRAN Persistence Monitoring Agent architecture on CentOS, showing CLI and web management, PMA Admin, PM Proxy, operational modules, NETCONF and RESTCONF with JSON and XML data, G.fast Distributed Point Units, and performance profiling tools.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#081525"/>
+      <stop offset="100%" stop-color="#132b43"/>
+    </linearGradient>
+    <linearGradient id="agentFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#253d5a"/>
+      <stop offset="100%" stop-color="#202f46"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#7dd3fc"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#4ade80"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrowViolet" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#a78bfa"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; }
+      .title { font-size: 34px; font-weight: 700; fill: #f8fafc; }
+      .subtitle { font-size: 17px; fill: #b8c9d9; }
+      .section { font-size: 19px; font-weight: 700; fill: #f8fafc; letter-spacing: .4px; }
+      .boxTitle { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .body { font-size: 16px; fill: #dbeafe; }
+      .small { font-size: 14px; fill: #cbd5e1; }
+      .label { font-size: 14px; font-weight: 700; paint-order: stroke; stroke: #132b43; stroke-width: 6px; stroke-linejoin: round; }
+      .flow { fill: none; stroke-width: 4; stroke-dasharray: 12 10; animation: flow 1.4s linear infinite; stroke-linecap: round; }
+      @keyframes flow { to { stroke-dashoffset: -44; } }
+      .blue { stroke: #38bdf8; }
+      .cyan { stroke: #7dd3fc; }
+      .green { stroke: #4ade80; }
+      .amber { stroke: #fbbf24; }
+      .violet { stroke: #a78bfa; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="1000" fill="url(#bg)"/>
+
+  <text id="title" class="title" x="800" y="62" text-anchor="middle">Persistence Monitoring Agent (PMA)</text>
+  <text class="subtitle" x="800" y="94" text-anchor="middle">ADTRAN | C++ · Java · Python · NETCONF · RESTCONF · JSON · XML · CentOS | G.fast DPU configuration and performance monitoring</text>
+
+  <!-- PMA runtime boundary -->
+  <rect x="70" y="135" width="1460" height="475" rx="18" fill="#14263d" stroke="#38bdf8" stroke-width="2.5"/>
+  <rect x="92" y="151" width="320" height="34" rx="9" fill="#164e63" stroke="#38bdf8" stroke-width="1.5"/>
+  <text class="section" x="252" y="174" text-anchor="middle">PMA AGENT · CENTOS</text>
+  <text class="small" x="1498" y="174" text-anchor="end">CLI + Web management</text>
+
+  <!-- Management entry points -->
+  <rect x="105" y="220" width="225" height="125" rx="15" fill="#202f46" stroke="#38bdf8" stroke-width="2"/>
+  <text class="boxTitle" x="217.5" y="262" text-anchor="middle">CLI</text>
+  <text class="body" x="217.5" y="292" text-anchor="middle">Operator commands</text>
+  <text class="small" x="217.5" y="318" text-anchor="middle">PMA management access</text>
+
+  <rect x="105" y="390" width="225" height="125" rx="15" fill="#202f46" stroke="#7dd3fc" stroke-width="2"/>
+  <text class="boxTitle" x="217.5" y="432" text-anchor="middle">Web Management</text>
+  <text class="body" x="217.5" y="462" text-anchor="middle">Web-based controls</text>
+  <text class="small" x="217.5" y="488" text-anchor="middle">PMA management access</text>
+
+  <!-- Core services -->
+  <rect x="405" y="285" width="260" height="175" rx="16" fill="url(#agentFill)" stroke="#38bdf8" stroke-width="2.5"/>
+  <text class="boxTitle" x="535" y="330" text-anchor="middle">PMA Admin</text>
+  <text class="body" x="535" y="365" text-anchor="middle">Management coordination</text>
+  <text class="body" x="535" y="392" text-anchor="middle">Configuration workflows</text>
+  <text class="small" x="535" y="426" text-anchor="middle">CLI / web request handling</text>
+
+  <rect x="740" y="285" width="260" height="175" rx="16" fill="url(#agentFill)" stroke="#4ade80" stroke-width="2.5"/>
+  <text class="boxTitle" x="870" y="330" text-anchor="middle">PM Proxy</text>
+  <text class="body" x="870" y="365" text-anchor="middle">DPU communication</text>
+  <text class="body" x="870" y="392" text-anchor="middle">Provisioning &amp; PM data</text>
+  <text class="small" x="870" y="426" text-anchor="middle">Protocol-facing service</text>
+
+  <!-- Operational modules -->
+  <rect x="1070" y="210" width="410" height="330" rx="16" fill="#202f46" stroke="#a78bfa" stroke-width="2"/>
+  <text class="section" x="1275" y="247" text-anchor="middle">OPERATIONAL MODULES</text>
+
+  <rect x="1095" y="270" width="360" height="68" rx="11" fill="#253d5a" stroke="#a78bfa" stroke-width="1.8"/>
+  <text class="boxTitle" x="1275" y="299" text-anchor="middle" font-size="20">Diagnostics</text>
+  <text class="small" x="1275" y="322" text-anchor="middle">Device and service troubleshooting</text>
+
+  <rect x="1095" y="355" width="360" height="68" rx="11" fill="#253d5a" stroke="#fbbf24" stroke-width="1.8"/>
+  <text class="boxTitle" x="1275" y="384" text-anchor="middle" font-size="20">Backup / Restore</text>
+  <text class="small" x="1275" y="407" text-anchor="middle">Configuration preservation and recovery</text>
+
+  <rect x="1095" y="440" width="360" height="68" rx="11" fill="#253d5a" stroke="#4ade80" stroke-width="1.8"/>
+  <text class="boxTitle" x="1275" y="469" text-anchor="middle" font-size="20">Maintenance Scheduling</text>
+  <text class="small" x="1275" y="492" text-anchor="middle">Planned maintenance operations</text>
+
+  <!-- In-agent flows -->
+  <path class="flow blue" d="M330 282 H395" marker-end="url(#arrowBlue)"/>
+  <text class="label" x="362" y="265" text-anchor="middle" fill="#38bdf8">commands</text>
+  <path class="flow cyan" d="M330 452 H365 V415 H395" marker-end="url(#arrowCyan)"/>
+  <text class="label" x="365" y="475" text-anchor="middle" fill="#7dd3fc">requests</text>
+  <path class="flow green" d="M665 372 H730" marker-end="url(#arrowGreen)"/>
+  <text class="label" x="697" y="353" text-anchor="middle" fill="#4ade80">control</text>
+  <path class="flow violet" d="M1000 325 H1060" marker-end="url(#arrowViolet)"/>
+  <text class="label" x="1030" y="306" text-anchor="middle" fill="#a78bfa">operations</text>
+  <path class="flow amber" d="M1060 465 H1025 V435 H1000" marker-end="url(#arrowAmber)"/>
+  <text class="label" x="1036" y="488" text-anchor="middle" fill="#fbbf24">status</text>
+
+  <!-- Protocol and payload layer -->
+  <rect x="235" y="655" width="1130" height="118" rx="17" fill="#202f46" stroke="#7dd3fc" stroke-width="2.2"/>
+  <text class="section" x="800" y="686" text-anchor="middle">DEVICE COMMUNICATION &amp; DATA INTERCHANGE</text>
+  <rect x="285" y="706" width="230" height="43" rx="10" fill="#164e63" stroke="#38bdf8" stroke-width="1.6"/>
+  <text class="body" x="400" y="734" text-anchor="middle" font-weight="700">NETCONF</text>
+  <rect x="545" y="706" width="230" height="43" rx="10" fill="#164e63" stroke="#7dd3fc" stroke-width="1.6"/>
+  <text class="body" x="660" y="734" text-anchor="middle" font-weight="700">RESTCONF</text>
+  <rect x="805" y="706" width="220" height="43" rx="10" fill="#253d5a" stroke="#4ade80" stroke-width="1.6"/>
+  <text class="body" x="915" y="734" text-anchor="middle" font-weight="700">JSON</text>
+  <rect x="1055" y="706" width="250" height="43" rx="10" fill="#253d5a" stroke="#a78bfa" stroke-width="1.6"/>
+  <text class="body" x="1180" y="734" text-anchor="middle" font-weight="700">XML</text>
+
+  <!-- Runtime to protocol layer -->
+  <path class="flow green" d="M870 460 V635" marker-end="url(#arrowGreen)"/>
+  <text class="label" x="892" y="575" fill="#4ade80">provision / retrieve PM</text>
+  <path class="flow cyan" d="M820 635 V470" marker-end="url(#arrowCyan)"/>
+  <text class="label" x="730" y="575" text-anchor="end" fill="#7dd3fc">device responses</text>
+
+  <!-- Managed devices -->
+  <rect x="355" y="835" width="890" height="112" rx="17" fill="#202f46" stroke="#4ade80" stroke-width="2.3"/>
+  <text class="section" x="800" y="866" text-anchor="middle">MANAGED NETWORK ELEMENTS</text>
+  <rect x="405" y="883" width="790" height="46" rx="10" fill="#164e63" stroke="#4ade80" stroke-width="1.6"/>
+  <text class="boxTitle" x="800" y="913" text-anchor="middle">G.fast Distributed Point Units (DPUs)</text>
+
+  <path class="flow green" d="M650 773 V823" marker-end="url(#arrowGreen)"/>
+  <text class="label" x="673" y="807" fill="#4ade80">configuration provisioning</text>
+  <path class="flow amber" d="M950 823 V773" marker-end="url(#arrowAmber)"/>
+  <text class="label" x="973" y="807" fill="#fbbf24">performance monitoring</text>
+
+  <!-- Performance profiling toolchain -->
+  <rect x="70" y="805" width="245" height="142" rx="15" fill="#202f46" stroke="#fbbf24" stroke-width="2"/>
+  <text class="boxTitle" x="192.5" y="842" text-anchor="middle" font-size="20">Profiling Tools</text>
+  <text class="body" x="192.5" y="872" text-anchor="middle">Valgrind / Callgrind</text>
+  <text class="body" x="192.5" y="898" text-anchor="middle">Java Interactive Profiler</text>
+  <text class="small" x="192.5" y="924" text-anchor="middle">JIP · performance analysis</text>
+
+  <path class="flow amber" d="M315 850 H340 V590 H740" marker-end="url(#arrowAmber)"/>
+  <text class="label" x="520" y="579" text-anchor="middle" fill="#fbbf24">application performance profiling</text>
+
+  <text class="small" x="800" y="980" text-anchor="middle">PMA coordinates DPU configuration provisioning, performance monitoring and operational maintenance.</text>
+</svg>

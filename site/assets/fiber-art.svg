@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#081525"/>
+    <stop offset="1" stop-color="#132b43"/>
+  </linearGradient>
+  <linearGradient id="pluginFill" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#155e75"/>
+    <stop offset="1" stop-color="#164e63"/>
+  </linearGradient>
+
+  <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+    <path d="M0 0 L12 6 L0 12 Z" fill="#38bdf8"/>
+  </marker>
+  <marker id="arrowCyan" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+    <path d="M0 0 L12 6 L0 12 Z" fill="#7dd3fc"/>
+  </marker>
+  <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+    <path d="M0 0 L12 6 L0 12 Z" fill="#4ade80"/>
+  </marker>
+  <marker id="arrowAmber" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+    <path d="M0 0 L12 6 L0 12 Z" fill="#fbbf24"/>
+  </marker>
+  <marker id="arrowViolet" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+    <path d="M0 0 L12 6 L0 12 Z" fill="#a78bfa"/>
+  </marker>
+
+  <style>
+    text { font-family: Arial, sans-serif; }
+    .heading { font-size:34px; font-weight:bold; fill:#f8fafc; }
+    .subtitle { font-size:17px; fill:#b8c9d9; }
+    .section { font-size:23px; font-weight:bold; fill:#f8fafc; }
+    .boxTitle { font-size:22px; font-weight:bold; fill:#f8fafc; }
+    .body { font-size:16px; fill:#dbeafe; }
+    .small { font-size:14px; fill:#cbd5e1; }
+    .tiny { font-size:13px; fill:#9fb3c8; }
+    .label { font-size:14px; font-weight:bold; fill:#dbeafe; }
+
+    .panel { fill:#202f46; stroke:#5b7894; stroke-width:2; }
+    .blueBox { fill:#253d5a; stroke:#38bdf8; stroke-width:2; }
+    .cyanBox { fill:#164e63; stroke:#7dd3fc; stroke-width:2; }
+    .greenBox { fill:#174b3c; stroke:#4ade80; stroke-width:2; }
+    .amberBox { fill:#493c27; stroke:#fbbf24; stroke-width:2; }
+    .violetBox { fill:#393052; stroke:#a78bfa; stroke-width:2; }
+
+    .flow {
+      fill:none;
+      stroke-width:4;
+      stroke-dasharray:12 10;
+      animation:flow 1.4s linear infinite;
+    }
+    .blueFlow { stroke:#38bdf8; marker-end:url(#arrowBlue); }
+    .cyanFlow { stroke:#7dd3fc; marker-end:url(#arrowCyan); }
+    .greenFlow { stroke:#4ade80; marker-end:url(#arrowGreen); }
+    .amberFlow { stroke:#fbbf24; marker-end:url(#arrowAmber); }
+    .violetFlow { stroke:#a78bfa; marker-end:url(#arrowViolet); }
+
+    @keyframes flow {
+      to { stroke-dashoffset:-44; }
+    }
+  </style>
+</defs>
+
+<!-- Background -->
+<rect width="1600" height="1000" fill="url(#bg)"/>
+
+<!-- Header -->
+<text x="800" y="55" text-anchor="middle" class="heading">
+  FIBER ART — OLT &amp; TA5K PLUGINS ARCHITECTURE
+</text>
+<text x="800" y="88" text-anchor="middle" class="subtitle">
+  ADTRAN | C++ · Python · GPON · XGS-PON · NETCONF · RESTCONF · SNMP · YANG | Cloud-managed fiber and Carrier Ethernet products
+</text>
+
+<!-- Cloud platform -->
+<rect x="505" y="125" width="590" height="112" rx="16" class="blueBox"/>
+<text x="800" y="166" text-anchor="middle" class="boxTitle">MOSAIC CLOUD PLATFORM (MCP)</text>
+<text x="800" y="197" text-anchor="middle" class="body">Presentation &amp; orchestration of network services</text>
+<text x="800" y="220" text-anchor="middle" class="small">Configuration · Service activation · Device monitoring</text>
+
+<!-- Plugin layer heading -->
+<text x="65" y="278" class="section">DEVICE CONTROL — PLUGIN MICROSERVICES</text>
+
+<!-- OLT Plugin -->
+<rect x="65" y="305" width="700" height="205" rx="18" fill="url(#pluginFill)" stroke="#7dd3fc" stroke-width="2"/>
+<text x="415" y="348" text-anchor="middle" class="boxTitle">SDX OLT PLUGIN</text>
+<text x="415" y="377" text-anchor="middle" class="body">C++ / Python device-control services</text>
+<line x1="105" y1="395" x2="725" y2="395" stroke="#7dd3fc" opacity="0.5" stroke-width="1.5"/>
+<rect x="95" y="416" width="190" height="65" rx="12" class="blueBox"/>
+<text x="190" y="443" text-anchor="middle" class="body" font-weight="bold">OLT MANAGEMENT</text>
+<text x="190" y="466" text-anchor="middle" class="small">GPON / XGS-PON</text>
+<rect x="320" y="416" width="190" height="65" rx="12" class="violetBox"/>
+<text x="415" y="443" text-anchor="middle" class="body" font-weight="bold">ETHERNET OAM</text>
+<text x="415" y="466" text-anchor="middle" class="small">Operations &amp; maintenance</text>
+<rect x="545" y="416" width="190" height="65" rx="12" class="cyanBox"/>
+<text x="640" y="443" text-anchor="middle" class="body" font-weight="bold">YANG DATA STORE</text>
+<text x="640" y="466" text-anchor="middle" class="small">Model validation</text>
+
+<!-- TA5K Plugin -->
+<rect x="835" y="305" width="700" height="205" rx="18" fill="url(#pluginFill)" stroke="#4ade80" stroke-width="2"/>
+<text x="1185" y="348" text-anchor="middle" class="boxTitle">TA5K PLUGIN</text>
+<text x="1185" y="377" text-anchor="middle" class="body">C++ / Python device-control services</text>
+<line x1="875" y1="395" x2="1495" y2="395" stroke="#4ade80" opacity="0.5" stroke-width="1.5"/>
+<rect x="865" y="416" width="190" height="65" rx="12" class="greenBox"/>
+<text x="960" y="443" text-anchor="middle" class="body" font-weight="bold">TA5K CONTROL</text>
+<text x="960" y="466" text-anchor="middle" class="small">Carrier Ethernet</text>
+<rect x="1090" y="416" width="190" height="65" rx="12" class="amberBox"/>
+<text x="1185" y="443" text-anchor="middle" class="body" font-weight="bold">E-LINE SERVICE</text>
+<text x="1185" y="466" text-anchor="middle" class="small">Service configuration</text>
+<rect x="1315" y="416" width="190" height="65" rx="12" class="cyanBox"/>
+<text x="1410" y="443" text-anchor="middle" class="body" font-weight="bold">YANG DATA STORE</text>
+<text x="1410" y="466" text-anchor="middle" class="small">Model validation</text>
+
+<!-- MCP to plugin flows -->
+<path d="M665 237 V270 H415 V305" class="flow blueFlow"/>
+<text x="515" y="265" text-anchor="middle" class="label">OLT service requests</text>
+<path d="M935 237 V270 H1185 V305" class="flow greenFlow"/>
+<text x="1085" y="265" text-anchor="middle" class="label">TA5K service requests</text>
+
+<!-- Northbound / southbound interfaces -->
+<rect x="65" y="555" width="1470" height="125" rx="16" class="panel"/>
+<text x="800" y="590" text-anchor="middle" class="boxTitle">HYBRID DEVICE MANAGEMENT INTERFACES</text>
+
+<rect x="150" y="610" width="300" height="48" rx="12" class="blueBox"/>
+<text x="300" y="640" text-anchor="middle" class="body" font-weight="bold">NETCONF</text>
+
+<rect x="650" y="610" width="300" height="48" rx="12" class="cyanBox"/>
+<text x="800" y="640" text-anchor="middle" class="body" font-weight="bold">RESTCONF</text>
+
+<rect x="1150" y="610" width="250" height="48" rx="12" class="greenBox"/>
+<text x="1275" y="640" text-anchor="middle" class="body" font-weight="bold">SNMP</text>
+
+<text x="800" y="672" text-anchor="middle" class="tiny">YANG models provide structured configuration and operational data where applicable</text>
+
+<!-- Plugin-to-interface flows -->
+<path d="M415 510 V535 H300 V610" class="flow blueFlow"/>
+<path d="M1185 510 V535 H800 V610" class="flow cyanFlow"/>
+<path d="M960 510 V535 H1275 V610" class="flow greenFlow"/>
+<text x="185" y="538" class="tiny">Configuration / status</text>
+<text x="875" y="538" class="tiny">Configuration / status</text>
+<text x="1300" y="538" class="tiny">Monitoring</text>
+
+<!-- Device layer -->
+<text x="65" y="720" class="section">MANAGED PRODUCT DOMAIN</text>
+
+<rect x="65" y="745" width="430" height="125" rx="16" class="greenBox"/>
+<text x="280" y="785" text-anchor="middle" class="boxTitle">TA5K SWITCHING PLATFORM</text>
+<text x="280" y="817" text-anchor="middle" class="body">Carrier Ethernet · Layer 2 services</text>
+<text x="280" y="845" text-anchor="middle" class="small">E-Line service endpoint</text>
+
+<rect x="585" y="745" width="430" height="125" rx="16" class="blueBox"/>
+<text x="800" y="785" text-anchor="middle" class="boxTitle">SDX OLT</text>
+<text x="800" y="817" text-anchor="middle" class="body">GPON · XGS-PON access</text>
+<text x="800" y="845" text-anchor="middle" class="small">OLT service endpoint</text>
+
+<rect x="1105" y="745" width="430" height="125" rx="16" class="cyanBox"/>
+<text x="1320" y="785" text-anchor="middle" class="boxTitle">ONT</text>
+<text x="1320" y="817" text-anchor="middle" class="body">Optical network terminal</text>
+<text x="1320" y="845" text-anchor="middle" class="small">Subscriber-side service endpoint</text>
+
+<!-- Interface layer to managed devices -->
+<path d="M300 658 V745" class="flow greenFlow"/>
+<path d="M800 658 V745" class="flow blueFlow"/>
+<path d="M1275 658 V715 H1320 V745" class="flow cyanFlow"/>
+
+<!-- E-Line service path -->
+<path d="M280 884 H1320" class="flow amberFlow"/>
+<text x="800" y="910" text-anchor="middle" class="label">E-LINE CONFIGURATION ACROSS TA5K · OLT · ONT</text>
+
+<!-- Test automation -->
+<rect x="65" y="930" width="1470" height="55" rx="12" class="violetBox"/>
+<text x="105" y="963" class="body" font-weight="bold">END-TO-END VALIDATION</text>
+<text x="450" y="963" class="body">Robot Framework</text>
+<text x="670" y="963" class="small">Automated service and device workflow testing across MCP plugins and managed products</text>
+<path d="M800 930 V917" class="flow violetFlow"/>
+</svg>

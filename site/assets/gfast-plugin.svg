@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#081525"/>
+    <stop offset="1" stop-color="#132b43"/>
+  </linearGradient>
+
+  <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+    <path d="M0 0 L12 6 L0 12 Z" fill="#38bdf8"/>
+  </marker>
+  <marker id="arrowCyan" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+    <path d="M0 0 L12 6 L0 12 Z" fill="#7dd3fc"/>
+  </marker>
+  <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+    <path d="M0 0 L12 6 L0 12 Z" fill="#4ade80"/>
+  </marker>
+  <marker id="arrowAmber" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+    <path d="M0 0 L12 6 L0 12 Z" fill="#fbbf24"/>
+  </marker>
+  <marker id="arrowViolet" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+    <path d="M0 0 L12 6 L0 12 Z" fill="#a78bfa"/>
+  </marker>
+
+  <style>
+    text { font-family: Arial, sans-serif; }
+    .heading { font-size:34px; font-weight:bold; fill:#f8fafc; }
+    .subtitle { font-size:17px; fill:#b8c9d9; }
+    .section { font-size:23px; font-weight:bold; fill:#f8fafc; }
+    .boxTitle { font-size:22px; font-weight:bold; fill:#f8fafc; }
+    .body { font-size:16px; fill:#dbeafe; }
+    .small { font-size:14px; fill:#cbd5e1; }
+    .tiny { font-size:13px; fill:#9fb3c8; }
+    .label { font-size:14px; font-weight:bold; fill:#dbeafe; }
+
+    .panel { fill:#202f46; stroke:#5b7894; stroke-width:2; }
+    .blueBox { fill:#253d5a; stroke:#38bdf8; stroke-width:2; }
+    .cyanBox { fill:#164e63; stroke:#7dd3fc; stroke-width:2; }
+    .greenBox { fill:#174b3c; stroke:#4ade80; stroke-width:2; }
+    .amberBox { fill:#493c27; stroke:#fbbf24; stroke-width:2; }
+    .violetBox { fill:#393052; stroke:#a78bfa; stroke-width:2; }
+
+    .flow {
+      fill:none;
+      stroke-width:4;
+      stroke-dasharray:12 10;
+      animation:flow 1.4s linear infinite;
+    }
+    .blueFlow { stroke:#38bdf8; marker-end:url(#arrowBlue); }
+    .cyanFlow { stroke:#7dd3fc; marker-end:url(#arrowCyan); }
+    .greenFlow { stroke:#4ade80; marker-end:url(#arrowGreen); }
+    .amberFlow { stroke:#fbbf24; marker-end:url(#arrowAmber); }
+    .violetFlow { stroke:#a78bfa; marker-end:url(#arrowViolet); }
+
+    @keyframes flow { to { stroke-dashoffset:-44; } }
+  </style>
+</defs>
+
+<rect width="1600" height="1000" fill="url(#bg)"/>
+
+<!-- Header -->
+<text x="800" y="55" text-anchor="middle" class="heading">
+  G.FAST PLUGIN — MOSAIC CLOUD PLATFORM ARCHITECTURE
+</text>
+<text x="800" y="88" text-anchor="middle" class="subtitle">
+  ADTRAN | Python · NETCONF Call Home · RESTCONF · YANG · Pytest · Robot Framework | G.fast switch management and upgrade recovery
+</text>
+
+<!-- Main architecture boundary -->
+<rect x="40" y="125" width="1520" height="430" rx="18" class="panel"/>
+<text x="75" y="165" class="section">CLOUD-TO-DEVICE MANAGEMENT ARCHITECTURE</text>
+<text x="75" y="191" class="small">
+  Configuration, monitoring and management of G.fast network switches
+</text>
+
+<!-- Mosaic Cloud Platform -->
+<rect x="65" y="235" width="350" height="220" rx="16" class="blueBox"/>
+<text x="240" y="278" text-anchor="middle" class="boxTitle">MOSAIC CLOUD</text>
+<text x="240" y="305" text-anchor="middle" class="boxTitle">PLATFORM (MCP)</text>
+<line x1="105" y1="325" x2="375" y2="325" stroke="#38bdf8" opacity="0.5"/>
+<text x="240" y="358" text-anchor="middle" class="body">Device management requests</text>
+<text x="240" y="386" text-anchor="middle" class="body">Configuration &amp; monitoring</text>
+<text x="240" y="422" text-anchor="middle" class="small">Cloud application platform</text>
+
+<!-- G.fast Plugin -->
+<rect x="560" y="205" width="480" height="305" rx="18" fill="#164e63" stroke="#7dd3fc" stroke-width="2"/>
+<text x="800" y="250" text-anchor="middle" class="boxTitle">G.FAST PLUGIN</text>
+<text x="800" y="278" text-anchor="middle" class="body">Python-based Microservice</text>
+
+<!-- Plugin capabilities -->
+<rect x="585" y="300" width="135" height="75" rx="12" fill="#253d5a" stroke="#38bdf8" stroke-width="2"/>
+<text x="652" y="330" text-anchor="middle" class="body" font-weight="bold">CONFIGURE</text>
+<text x="652" y="354" text-anchor="middle" class="small">Device settings</text>
+
+<rect x="732" y="300" width="135" height="75" rx="12" fill="#253d5a" stroke="#7dd3fc" stroke-width="2"/>
+<text x="799" y="330" text-anchor="middle" class="body" font-weight="bold">MONITOR</text>
+<text x="799" y="354" text-anchor="middle" class="small">Status &amp; metrics</text>
+
+<rect x="879" y="300" width="135" height="75" rx="12" fill="#253d5a" stroke="#4ade80" stroke-width="2"/>
+<text x="946" y="330" text-anchor="middle" class="body" font-weight="bold">MANAGE</text>
+<text x="946" y="354" text-anchor="middle" class="small">Device operations</text>
+
+<!-- Fast Reflow within plugin -->
+<rect x="590" y="400" width="420" height="85" rx="12" class="violetBox"/>
+<text x="800" y="433" text-anchor="middle" class="boxTitle">FAST REFLOW</text>
+<text x="800" y="460" text-anchor="middle" class="small">
+  RESTCONF edit-config · Restore configuration during upgrades
+</text>
+
+<!-- G.fast Switch Fleet -->
+<rect x="1180" y="235" width="355" height="220" rx="16" class="greenBox"/>
+<text x="1357" y="278" text-anchor="middle" class="boxTitle">G.FAST SWITCHES</text>
+<text x="1357" y="307" text-anchor="middle" class="boxTitle">DEVICE FLEET</text>
+<line x1="1220" y1="325" x2="1495" y2="325" stroke="#4ade80" opacity="0.5"/>
+<text x="1357" y="358" text-anchor="middle" class="body">YANG-modeled configuration</text>
+<text x="1357" y="386" text-anchor="middle" class="body">Operational state &amp; statistics</text>
+<text x="1357" y="422" text-anchor="middle" class="small">G.fast network equipment</text>
+
+<!-- MCP to Plugin -->
+<path d="M415 300 H560" class="flow blueFlow"/>
+<text x="487" y="282" text-anchor="middle" class="label">Management requests</text>
+
+<!-- Plugin to MCP response -->
+<path d="M560 365 H415" class="flow cyanFlow"/>
+<text x="487" y="390" text-anchor="middle" class="label">Status / statistics</text>
+
+<!-- RESTCONF from Plugin to switches -->
+<path d="M1040 300 H1180" class="flow greenFlow"/>
+<text x="1110" y="282" text-anchor="middle" class="label">RESTCONF</text>
+
+<!-- NETCONF Call Home from devices to Plugin -->
+<path d="M1180 375 H1040" class="flow amberFlow"/>
+<text x="1110" y="402" text-anchor="middle" class="label">NETCONF Call Home</text>
+
+<!-- YANG model annotation -->
+<rect x="1200" y="475" width="315" height="48" rx="10" fill="#202f46" stroke="#4ade80" stroke-width="1.5"/>
+<text x="1357" y="505" text-anchor="middle" class="small">YANG models define device data</text>
+
+<!-- Lower section -->
+<text x="65" y="615" class="section">UPGRADE RECOVERY &amp; AUTOMATED VALIDATION</text>
+<text x="65" y="642" class="small">Configuration restoration and verification of plugin functionality</text>
+
+<!-- Software upgrade event -->
+<rect x="75" y="690" width="340" height="150" rx="16" class="amberBox"/>
+<text x="245" y="730" text-anchor="middle" class="boxTitle">SOFTWARE UPGRADE</text>
+<text x="245" y="760" text-anchor="middle" class="boxTitle">EVENT</text>
+<text x="245" y="802" text-anchor="middle" class="body">Configuration restoration trigger</text>
+
+<!-- Fast Reflow process -->
+<rect x="535" y="690" width="455" height="150" rx="16" class="violetBox"/>
+<text x="762" y="730" text-anchor="middle" class="boxTitle">FAST REFLOW PROCESS</text>
+<text x="762" y="765" text-anchor="middle" class="body">RESTCONF edit-config</text>
+<text x="762" y="798" text-anchor="middle" class="small">Restores original device configuration</text>
+
+<!-- Upgrade to Fast Reflow -->
+<path d="M415 765 H535" class="flow amberFlow"/>
+<text x="475" y="745" text-anchor="middle" class="label">Upgrade trigger</text>
+
+<!-- Fast Reflow to Plugin -->
+<path d="M762 690 V510" class="flow violetFlow"/>
+<text x="785" y="610" class="label">Recovery operation</text>
+
+<!-- Validation -->
+<rect x="1100" y="690" width="425" height="150" rx="16" class="blueBox"/>
+<text x="1312" y="730" text-anchor="middle" class="boxTitle">TEST &amp; VALIDATION</text>
+<text x="1312" y="775" text-anchor="middle" class="body">Pytest</text>
+<text x="1312" y="805" text-anchor="middle" class="body">Robot Framework</text>
+
+<!-- Validation connection -->
+<path d="M1100 735 H1065 V530 H1020 V485" class="flow blueFlow"/>
+<text x="1070" y="555" text-anchor="middle" class="label">Automated tests</text>
+
+<!-- Legend -->
+<rect x="55" y="900" width="1490" height="58" rx="12" fill="#1b2b40" stroke="#405b77" stroke-width="1.5"/>
+<text x="85" y="936" class="body" font-weight="bold">FLOW LEGEND</text>
+<path d="M255 930 H325" class="flow blueFlow"/>
+<text x="340" y="936" class="small">MCP requests / validation</text>
+<path d="M550 930 H620" class="flow greenFlow"/>
+<text x="635" y="936" class="small">RESTCONF management</text>
+<path d="M850 930 H920" class="flow amberFlow"/>
+<text x="935" y="936" class="small">NETCONF Call Home / upgrade</text>
+<path d="M1230 930 H1300" class="flow violetFlow"/>
+<text x="1315" y="936" class="small">Fast Reflow</text>
+</svg>
