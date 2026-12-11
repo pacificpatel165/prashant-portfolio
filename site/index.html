@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Prashant Patel — Systems Lab · Networks, Cloud & AI</title>
-<meta name="description" content="Prashant Patel — System Architect with 18+ years in networks, telecom and NMS, now building AI-augmented, security-aware systems. Open to remote roles.">
+<meta name="description" content="Prashant Patel — Technology leader & System Architect with 21+ years in networks, telecom and cloud-managed platforms, now building AI-augmented, security-aware systems. Open to remote roles.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.1.0/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.1.0/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.1.0/600.css">
@@ -239,6 +239,27 @@
     .ring,.sat,.status .d{animation:none}
     .ring{opacity:.2}
   }
+
+  /* keyword tooltips */
+  .term{border-bottom:1.5px dotted var(--blue);cursor:help;color:inherit}
+  .term:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  #tip{position:fixed;z-index:300;max-width:258px;background:var(--card);color:var(--body);border:1px solid var(--line2);border-radius:10px;padding:10px 13px;font-family:var(--sans);font-size:13px;line-height:1.45;box-shadow:0 14px 34px -10px rgba(0,0,0,.7);opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .14s,transform .14s}
+  #tip.on{opacity:1;transform:none}
+  #tip b{color:var(--blue);font-family:var(--mono);font-size:12px;display:block;margin-bottom:3px}
+
+  /* lightbox */
+  .diagbtn{display:inline-flex;align-items:center;gap:7px;margin-top:10px;font-family:var(--mono);font-size:12.5px;color:var(--blue);background:none;border:1px solid var(--line2);padding:6px 12px;border-radius:8px;cursor:pointer;transition:border-color .15s,color .15s}
+  .diagbtn:hover{border-color:var(--blue)}
+  h3 .diagbtn{margin-top:0;margin-left:4px;font-size:11px;padding:4px 9px}
+  .lb{position:fixed;inset:0;z-index:400;background:rgba(5,8,14,.86);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:22px}
+  .lb.on{display:flex}
+  .lb-inner{position:relative;max-width:min(1200px,96vw);max-height:92vh;background:var(--card);border:1px solid var(--line2);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .lb-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .lb-head .t{font-family:var(--disp);color:var(--text);font-weight:600;font-size:15px}
+  .lb-close{background:none;border:1px solid var(--line2);color:var(--text);width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:15px;flex:none}
+  .lb-close:hover{border-color:var(--pink);color:var(--pink)}
+  .lb-body{overflow:auto;padding:14px;background:#081525}
+  .lb-body img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px}
 </style>
 </head>
 <body>
@@ -268,7 +289,7 @@
         <span class="status"><span class="d"></span>Open to remote roles — pinging worldwide</span>
         <p class="kick">// system architect · networks · cloud · ai</p>
         <h1 class="title"><span class="gradtext">Senior systems,</span><span class="l2">built to scale and be understood.</span></h1>
-        <p class="lede">18+ years taking network, telecom &amp; NMS platforms from protocol to production — now building AI-augmented, security-aware systems. I architect for clarity, usefulness, and the person who reads the code next.</p>
+        <p class="lede">21+ years taking network, telecom &amp; cloud-managed platforms from protocol to production — now building AI-augmented, security-aware systems. I architect for clarity, usefulness, and the person who reads the code next.</p>
         <div class="hcta">
           <a href="#work" class="btn btn-grad">See the lab</a>
           <a href="#contact" class="btn btn-ghost">Hire me / collaborate</a>
@@ -371,7 +392,7 @@
       </div>
 
       <div class="catgroup cat-net">
-        <div class="cathead"><h3>Networks × AI</h3><span class="c">18 years of networking, meet modern AI</span></div>
+        <div class="cathead"><h3>Networks × AI</h3><span class="c">two decades of networking, meet modern AI</span></div>
         <div class="grid one">
           <article class="proj">
             <div class="kicker">flagship</div>
@@ -427,14 +448,15 @@
   <section id="experience" class="sec-exp">
     <div class="wrap">
       <div class="sechead"><span class="bar"></span><h2>Experience</h2></div>
-      <p class="secsub">18+ years across VoIP, mobile streaming, carrier-grade Layer-2 &amp; fiber switching, and cloud network-management platforms.</p>
+      <p class="secsub">21+ years across VoIP, mobile streaming, carrier-grade Layer-2 &amp; fiber switching, and cloud network-management platforms — from engineering through architecture, product ownership and NPI.</p>
       <div class="timeline">
-        <div class="titem"><div class="role">Assistant General Manager — Telecom</div><div class="co">Dixon Electro Appliances · Gurugram</div><div class="yr">Oct 2022 – Present</div><p>Integrated TR-069 (CWMP) into openWRT for remote management of Xstream Fiber ONT devices via an ACS, hardened secrets with Docker, and ramped up the team.</p></div>
-        <div class="titem"><div class="role">System Architect / Product Owner / Program Manager</div><div class="co">Capgemini (Adtran Networks) · Hyderabad</div><div class="yr">Feb 2013 – Oct 2022 · ~9.5 years</div><p>Carried Gfast, GPON/XGS-PON OLT &amp; ONT, and Carrier Ethernet (TA5K — LAG, cross-slot LAG, ERPS) products, and built NMS cloud plugins (PMA, Mosaic Cloud Platform) driving devices over NETCONF/RESTCONF/SNMP at scale — as architect, product owner and team lead.</p></div>
-        <div class="titem"><div class="role">Senior IT Engineer</div><div class="co">CMC India · Hyderabad</div><div class="yr">Mar 2010 – Jan 2013</div><p>Developed new CLI commands and static LAG features for Layer-2 access-module cards (OGE/RPR) on Adtran switches.</p></div>
-        <div class="titem"><div class="role">Senior Software Engineer</div><div class="co">EXFO · Pune</div><div class="yr">Jan 2009 – Feb 2010</div><p>Built an H.323 protocol-stack test server able to generate tens of thousands of VoIP calls/registrations with full audio/video payloads for device performance testing.</p></div>
-        <div class="titem"><div class="role">Senior Software Engineer</div><div class="co">L&amp;T Infotech (for Qualcomm) · Bangalore</div><div class="yr">Apr 2006 – Dec 2008</div><p>Worked on RTSP/RTP mobile streaming — the QTV client/server for simulating and debugging audio/video streaming on Qualcomm handsets.</p></div>
-        <div class="titem"><div class="role">Member of Technical Staff</div><div class="co">Aelix Communication Systems · Bangalore</div><div class="yr">Mar 2005 – Mar 2006</div><p>Implemented SIP Subscribe/Notify (RFC 3265) event handling for the "eNterprise" VoIP phone and its line-card gateway.</p></div>
+        <div class="titem"><div class="role">Independent Technology Projects</div><div class="co">Self-directed · India / Remote</div><div class="yr">Jun 2026 – Present</div><p>Cybersecurity learning toward industry certifications, client web development, and teaching students — alongside the AI, networking and security projects shown in my work above.</p></div>
+        <div class="titem"><div class="role">Assistant General Manager — Telecom</div><div class="co">Dixon Electro Appliances · Gurugram / Noida</div><div class="yr">Oct 2022 – May 2026</div><p>OpenWrt Xstream Fiber ONT software with GPON and <span class="term" data-k="tr069" tabindex="0">TR-069</span>/CWMP (ACS) for ISP Airtel; hardened credentials with Docker Secrets; built the R&amp;D team and lab; led NPI across Wi-Fi ONT/FWA, WTM switch and STB manufacturing programs (Nokia, Zyxel, Aviat, Vantiva, Sercomm, Intek).</p></div>
+        <div class="titem"><div class="role">System Architect / Product Owner / Program Manager</div><div class="co">Adtran Networks (incl. Capgemini) · Hyderabad</div><div class="yr">Feb 2013 – Oct 2022 · ~9.5 years</div><p>Owned architecture, backlog and delivery for Mosaic Cloud Platform plugins — <span class="term" data-k="gfast" tabindex="0">G.fast</span>, <span class="term" data-k="gpon" tabindex="0">GPON</span>/<span class="term" data-k="xgspon" tabindex="0">XGS-PON</span> OLT and Carrier Ethernet — over <span class="term" data-k="netconf" tabindex="0">NETCONF</span>/<span class="term" data-k="restconf" tabindex="0">RESTCONF</span>/<span class="term" data-k="snmp" tabindex="0">SNMP</span>/<span class="term" data-k="yang" tabindex="0">YANG</span>, plus the TA5K Layer-2 switching platform (cross-slot <span class="term" data-k="lag" tabindex="0">LAG</span>, <span class="term" data-k="erps" tabindex="0">ERPS</span>) and the Persistence Monitoring Agent.</p></div>
+        <div class="titem"><div class="role">Senior IT Engineer</div><div class="co">CMC India (Adtran) · Hyderabad</div><div class="yr">Mar 2010 – Jan 2013</div><p>CLI development for the TA5000 OGE and <span class="term" data-k="rpr" tabindex="0">RPR</span> Carrier-Ethernet access modules — <span class="term" data-k="lag" tabindex="0">LAG</span>, <span class="term" data-k="lacp" tabindex="0">LACP</span>, EVC and redundancy features.</p></div>
+        <div class="titem"><div class="role">Senior Software Engineer</div><div class="co">EXFO · Pune</div><div class="yr">Jan 2009 – Feb 2010</div><p>Built the H323 Flex Server (Navtel InterWatch) — an <span class="term" data-k="h323" tabindex="0">H.323</span> test platform emulating up to 32,000 users at 200–300 calls/sec, with <span class="term" data-k="h225" tabindex="0">H.225</span> signalling, <span class="term" data-k="h245" tabindex="0">H.245</span> control and <span class="term" data-k="dtmf" tabindex="0">DTMF</span> / RFC 2833.</p><button class="diagbtn" data-diagram="assets/h323-flex.svg" data-diagram-title="H323 Flex Server — System Architecture (EXFO)">⤢ View architecture</button></div>
+        <div class="titem"><div class="role">Senior Software Engineer</div><div class="co">L&amp;T Infotech (Qualcomm) · Hyderabad</div><div class="yr">Apr 2006 – Dec 2008</div><p>QTV streaming test server for Qualcomm mobile clients — <span class="term" data-k="rtsp" tabindex="0">RTSP</span>/<span class="term" data-k="sdp" tabindex="0">SDP</span> control and <span class="term" data-k="rtp" tabindex="0">RTP</span>/<span class="term" data-k="rtcp" tabindex="0">RTCP</span> traffic generation to reproduce field streaming issues.</p></div>
+        <div class="titem"><div class="role">Member of Technical Staff</div><div class="co">Aelix Communication Systems · Bengaluru</div><div class="yr">Mar 2005 – Mar 2006</div><p>eNterprise <span class="term" data-k="sip" tabindex="0">SIP</span> VoIP phone — SIP SUBSCRIBE/NOTIFY (RFC 3265) event handling and gateway line-card functionality.</p></div>
       </div>
     </div>
   </section>
@@ -445,12 +467,12 @@
       <div class="sechead"><span class="bar"></span><h2>What I bring</h2></div>
       <p class="secsub">Deep roots in networking &amp; telecom, a builder's command of modern cloud &amp; AI, and the leadership to ship it with a team.</p>
       <div class="skills">
-        <div class="skill"><h4><span class="dot"></span>Networks &amp; Telecom</h4><ul><li>NMS &amp; cloud plugins (production)</li><li>Carrier Ethernet, L2 switching, ERPS, LAG</li><li>GPON/XGS-PON OLT &amp; ONT, Gfast</li><li>TR-069/CWMP, OpenWRT, FCAPS</li></ul></div>
-        <div class="skill"><h4><span class="dot"></span>Protocols</h4><ul><li>NETCONF / RESTCONF / YANG (JSON·XML)</li><li>SNMP</li><li>SIP, H.323, RTSP / RTP</li></ul></div>
-        <div class="skill"><h4><span class="dot"></span>Cloud &amp; DevOps</h4><ul><li>Docker · Linux (hands-on)</li><li>Microservices / plugins</li><li>CI/CD — Jenkins, Pytest, Robot, GTest</li><li>Kubernetes (growing)</li></ul></div>
-        <div class="skill"><h4><span class="dot"></span>AI &amp; Data</h4><ul><li>RAG &amp; LLM applications</li><li>Vector search &amp; embeddings</li><li>Retrieval eval (RAGAS)</li><li>Clean / domain-driven design</li></ul></div>
-        <div class="skill"><h4><span class="dot"></span>Languages &amp; Low-level</h4><ul><li>Python, C++, C, JavaScript</li><li>Multithreading, IPC, sockets</li><li>Embedded debugging — MULTI, JTAG, GDB</li></ul></div>
-        <div class="skill"><h4><span class="dot"></span>Leadership &amp; Security</h4><ul><li>System Architect / Product Owner</li><li>SAFe 4 Scrum Master &amp; Practitioner</li><li>Hired &amp; led large teams</li></ul><div class="note">Security-by-design — upskilling toward Security+ → CKS → CISSP.</div></div>
+        <div class="skill"><h4><span class="dot"></span>Networks &amp; Telecom</h4><ul><li><span class="term" data-k="gpon" tabindex="0">GPON</span> / <span class="term" data-k="xgspon" tabindex="0">XGS-PON</span> / <span class="term" data-k="gfast" tabindex="0">G.fast</span>, ONT &amp; OLT</li><li>Carrier Ethernet, Layer 2, VLAN</li><li><span class="term" data-k="lag" tabindex="0">LAG</span> / <span class="term" data-k="lacp" tabindex="0">LACP</span>, <span class="term" data-k="erps" tabindex="0">ERPS</span>, <span class="term" data-k="rpr" tabindex="0">RPR</span>, <span class="term" data-k="oam" tabindex="0">Ethernet OAM</span></li><li><span class="term" data-k="tr069" tabindex="0">TR-069</span>/CWMP, OpenWrt, NMS plugins</li></ul></div>
+        <div class="skill"><h4><span class="dot"></span>Protocols</h4><ul><li><span class="term" data-k="netconf" tabindex="0">NETCONF</span> / <span class="term" data-k="restconf" tabindex="0">RESTCONF</span> / <span class="term" data-k="yang" tabindex="0">YANG</span></li><li><span class="term" data-k="snmp" tabindex="0">SNMP</span> · <span class="term" data-k="gnmi" tabindex="0">gNMI</span> · CLI</li><li><span class="term" data-k="sip" tabindex="0">SIP</span>, <span class="term" data-k="h323" tabindex="0">H.323</span>, <span class="term" data-k="h225" tabindex="0">H.225</span> / <span class="term" data-k="h245" tabindex="0">H.245</span></li><li><span class="term" data-k="rtsp" tabindex="0">RTSP</span> / <span class="term" data-k="rtp" tabindex="0">RTP</span> / <span class="term" data-k="rtcp" tabindex="0">RTCP</span> / <span class="term" data-k="sdp" tabindex="0">SDP</span></li></ul></div>
+        <div class="skill"><h4><span class="dot"></span>Cloud &amp; DevOps</h4><ul><li>Docker · Linux · OpenWrt</li><li>Microservices / plugin architecture</li><li>CI/CD — Jenkins, Pytest, Robot, GTest, Groovy</li><li>Kubernetes (growing)</li></ul></div>
+        <div class="skill"><h4><span class="dot"></span>AI &amp; Data</h4><ul><li><span class="term" data-k="rag" tabindex="0">RAG</span> &amp; LLM applications</li><li>Vector search &amp; embeddings</li><li>Retrieval eval (RAGAS)</li><li>Clean / domain-driven design</li></ul></div>
+        <div class="skill"><h4><span class="dot"></span>Languages &amp; Low-level</h4><ul><li>C, C++, Python, Java, JavaScript</li><li>Multithreading, IPC, sockets</li><li>Debug/profile — GDB, JTAG, MULTI, Valgrind, Callgrind</li></ul></div>
+        <div class="skill"><h4><span class="dot"></span>Leadership &amp; Delivery</h4><ul><li>System Architecture · Product Ownership</li><li>R&amp;D team building · NPI · manufacturing</li><li>SAFe 4 Scrum Master &amp; Practitioner</li></ul><div class="note">Security-by-design — upskilling toward Security+ → CKS → CISSP.</div></div>
       </div>
     </div>
   </section>
@@ -475,12 +497,12 @@
           <figcaption class="cap">Somewhere in the hills — recharging between builds.</figcaption>
         </figure>
         <div>
-          <p>I'm <b>Prashant Patel</b> — a System Architect and engineer who's spent <b>18+ years</b> deep in networks and telecom: from SIP, H.323 and RTSP stacks, through carrier-grade Layer-2 and fiber switching, to cloud NMS platforms managing devices at scale over NETCONF/RESTCONF.</p>
+          <p>I'm <b>Prashant Patel</b> — a technology leader and System Architect who's spent <b>21+ years</b> deep in networks and telecom: from SIP, H.323 and RTSP stacks, through carrier-grade Layer-2 and fiber switching, to cloud-managed platforms driving devices at scale over NETCONF/RESTCONF — plus R&amp;D leadership and new-product introduction.</p>
           <p>These days I'm pointed firmly forward: building <b>AI-augmented, security-aware systems</b>, sharpening my cloud and cybersecurity craft, and architecting projects that reflect real industry demand rather than yesterday's playbook. I don't just want to use the new stack — I want to understand it well enough to teach it.</p>
           <p>I build for usefulness. Several of my projects exist because they helped my son, his classmates, or a real client — not because they'd look good on a slide. That's the thread: <b>build something real, make it understandable, share it.</b></p>
           <p>I'm currently <b>open to remote opportunities</b> where senior experience, a learning mindset, and genuine ownership matter.</p>
           <div class="facts">
-            <div class="fact"><div class="n">18+</div><div class="l">years in IT/telecom</div></div>
+            <div class="fact"><div class="n">21+</div><div class="l">years in IT/telecom</div></div>
             <div class="fact"><div class="n">9</div><div class="l">projects showcased</div></div>
             <div class="fact"><div class="n">SAFe</div><div class="l">certified · team lead</div></div>
           </div>
@@ -520,6 +542,13 @@
       </div>
     </div>
   </section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Architecture diagram">
+  <div class="lb-inner">
+    <div class="lb-head"><span class="t" id="lbTitle">Architecture diagram</span><button class="lb-close" id="lbClose" aria-label="Close diagram">✕</button></div>
+    <div class="lb-body" id="lbBody"></div>
+  </div>
+</div>
 
 </main>
 
@@ -564,6 +593,66 @@
     var body='From: '+nm+' ('+em+')\r\n\r\n'+msg;
     window.location.href='mailto:pingppatel@gmail.com?subject='+encodeURIComponent('Portfolio enquiry — '+nm)+'&body='+encodeURIComponent(body);
   });
+
+  // ---- keyword glossary tooltips ----
+  var GLOSSARY={
+    sip:["SIP","Session Initiation Protocol — sets up, changes and ends voice/video calls over IP."],
+    h323:["H.323","An ITU standard suite for carrying voice and video calls over IP networks."],
+    h225:["H.225","The H.323 part that handles call signalling and device registration (RAS)."],
+    h245:["H.245","The H.323 part that negotiates media capabilities and codecs during a call."],
+    rtsp:["RTSP","Real-Time Streaming Protocol — the remote 'play / pause' control for media streams."],
+    rtp:["RTP","Real-time Transport Protocol — carries the actual audio and video packets."],
+    rtcp:["RTCP","Companion to RTP that reports stream quality, loss and timing."],
+    sdp:["SDP","Session Description Protocol — describes the media formats two endpoints agree on."],
+    netconf:["NETCONF","A protocol to configure network devices using structured XML data."],
+    restconf:["RESTCONF","A REST/HTTP-friendly way to do NETCONF-style device configuration."],
+    yang:["YANG","A modelling language that defines the shape of a device's config and data."],
+    snmp:["SNMP","Long-standing protocol for monitoring and managing network devices."],
+    tr069:["TR-069 / CWMP","How an operator remotely manages home-broadband gear like an ONT or router."],
+    gnmi:["gNMI","A modern gRPC-based protocol for streaming device telemetry and config."],
+    rag:["RAG","Retrieval-Augmented Generation — an AI that looks up real sources before answering."],
+    gpon:["GPON","Gigabit passive optical network — fibre-to-the-home internet access."],
+    xgspon:["XGS-PON","The 10-gigabit evolution of GPON fibre access."],
+    gfast:["G.fast","Very-high-speed broadband over existing copper for the final stretch."],
+    erps:["ERPS","Ethernet Ring Protection — heals a ring network within milliseconds of a break."],
+    lag:["LAG","Link Aggregation — bundles several links into one for more speed and redundancy."],
+    lacp:["LACP","The protocol that negotiates and manages a LAG automatically."],
+    rpr:["RPR","Resilient Packet Ring — a self-healing ring transport technology."],
+    oam:["Ethernet OAM","Operations &amp; maintenance tools to monitor and troubleshoot Ethernet links."],
+    dtmf:["DTMF","The touch-tone digits (RFC 2833) sent during a call — e.g. phone menus."]
+  };
+  var tip=document.createElement('div');tip.id='tip';document.body.appendChild(tip);
+  var tipFor=null;
+  function showTip(el){
+    var g=GLOSSARY[el.getAttribute('data-k')];if(!g)return;
+    tip.innerHTML='<b>'+g[0]+'</b>'+g[1];
+    tip.classList.add('on');
+    var r=el.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
+    var x=Math.min(Math.max(8,r.left+r.width/2-tw/2),window.innerWidth-tw-8);
+    var y=r.top-th-8;if(y<8)y=r.bottom+8;
+    tip.style.left=x+'px';tip.style.top=y+'px';tipFor=el;
+  }
+  function hideTip(){tip.classList.remove('on');tipFor=null;}
+  document.querySelectorAll('.term').forEach(function(el){
+    el.addEventListener('mouseenter',function(){showTip(el);});
+    el.addEventListener('mouseleave',hideTip);
+    el.addEventListener('focus',function(){showTip(el);});
+    el.addEventListener('blur',hideTip);
+    el.addEventListener('click',function(e){e.stopPropagation();tipFor===el?hideTip():showTip(el);});
+  });
+  window.addEventListener('scroll',hideTip,{passive:true});
+  document.addEventListener('click',function(){if(tipFor)hideTip();});
+
+  // ---- architecture lightbox ----
+  var lb=document.getElementById('lb'),lbBody=document.getElementById('lbBody'),lbTitle=document.getElementById('lbTitle');
+  function openLB(src,title){lbBody.innerHTML='<img src="'+src+'" alt="'+(title||'Architecture diagram')+'">';lbTitle.textContent=title||'Architecture diagram';lb.classList.add('on');document.body.style.overflow='hidden';}
+  function closeLB(){lb.classList.remove('on');lbBody.innerHTML='';document.body.style.overflow='';}
+  document.querySelectorAll('[data-diagram]').forEach(function(el){
+    el.addEventListener('click',function(){openLB(el.getAttribute('data-diagram'),el.getAttribute('data-diagram-title'));});
+  });
+  lb.addEventListener('click',function(e){if(e.target===lb)closeLB();});
+  document.getElementById('lbClose').addEventListener('click',closeLB);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeLB();hideTip();}});
 </script>
 </body>
 </html>
