@@ -99,24 +99,28 @@
   .hmeta a.rz{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 40%,transparent)}
   .hmeta a.rz:hover{border-color:var(--amber);color:var(--amber)}
 
-  /* radar / ping visual */
-  .radar{position:relative;height:380px;display:grid;place-items:center}
-  @media(max-width:900px){.radar{height:230px;margin-top:10px}}
+  /* hero ping radar — clean animated core, click to open the full map */
+  .radar{position:relative;height:360px;display:grid;place-items:center;background:none;border:none;cursor:pointer;width:100%;padding:0}
+  @media(max-width:900px){.radar{height:290px;margin-top:14px}}
   .radar .rings{position:absolute;inset:0;display:grid;place-items:center}
-  .ring{position:absolute;width:76px;height:76px;border-radius:50%;border:1.5px solid var(--cyan);opacity:0;animation:ping 4.4s cubic-bezier(.2,.6,.3,1) infinite}
+  .ring{position:absolute;width:92px;height:92px;border-radius:50%;border:1.5px solid var(--cyan);opacity:0;animation:ping 4.4s cubic-bezier(.2,.6,.3,1) infinite}
   .ring:nth-child(1){border-color:var(--cyan);animation-delay:0s}
   .ring:nth-child(2){border-color:var(--blue);animation-delay:1.1s}
   .ring:nth-child(3){border-color:var(--violet);animation-delay:2.2s}
   .ring:nth-child(4){border-color:var(--pink);animation-delay:3.3s}
-  @keyframes ping{0%{transform:scale(.4);opacity:.95}70%{opacity:.12}100%{transform:scale(4.6);opacity:0}}
-  .core{position:relative;width:62px;height:62px;border-radius:50%;background:var(--grad);box-shadow:0 0 40px -4px var(--blue);display:grid;place-items:center;z-index:2}
-  .core span{font-family:var(--mono);font-size:12px;font-weight:600;color:#05121a}
+  @keyframes ping{0%{transform:scale(.35);opacity:.95}70%{opacity:.12}100%{transform:scale(3.8);opacity:0}}
+  .core{position:relative;width:134px;height:134px;border-radius:50%;background:var(--grad);box-shadow:0 0 54px -6px var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;z-index:2;transition:transform .2s}
+  .radar:hover .core{transform:scale(1.06)}
+  .core .p{font-family:var(--disp);font-size:23px;font-weight:700;color:#05121a;line-height:1}
+  .core .m{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:1px;color:#06212b}
   .sat{position:absolute;width:12px;height:12px;border-radius:50%;z-index:2;animation:float 6s ease-in-out infinite}
-  .sat.a{background:var(--amber);top:14%;left:20%;box-shadow:0 0 14px var(--amber);animation-delay:.2s}
-  .sat.b{background:var(--pink);top:24%;right:16%;box-shadow:0 0 14px var(--pink);animation-delay:1.4s}
-  .sat.c{background:var(--cyan);bottom:18%;left:28%;box-shadow:0 0 14px var(--cyan);animation-delay:2.6s}
-  .sat.d{background:var(--violet);bottom:26%;right:22%;box-shadow:0 0 14px var(--violet);animation-delay:.8s}
+  .sat.a{background:var(--amber);top:12%;left:18%;box-shadow:0 0 14px var(--amber);animation-delay:.2s}
+  .sat.b{background:var(--pink);top:22%;right:14%;box-shadow:0 0 14px var(--pink);animation-delay:1.4s}
+  .sat.c{background:var(--cyan);bottom:16%;left:26%;box-shadow:0 0 14px var(--cyan);animation-delay:2.6s}
+  .sat.d{background:var(--violet);bottom:24%;right:20%;box-shadow:0 0 14px var(--violet);animation-delay:.8s}
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .radar .hint{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:11px;color:var(--muted);transition:color .15s}
+  .radar:hover .hint{color:var(--blue)}
 
   /* sections */
   section{padding:88px 0;border-top:1px solid var(--line)}
@@ -318,11 +322,12 @@
           <a class="rz" href="assets/Prashant-Patel-Resume.pdf" target="_blank" rel="noopener">↓ Résumé (PDF)</a>
         </div>
       </div>
-      <div class="radar" aria-hidden="true">
+      <button class="radar" data-diagram="assets/ping-radar.svg" data-diagram-title="The Ping Profile — Prashant Patel · Learn · Build · Share" aria-label="Open my full capability map">
         <div class="rings"><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="ring"></span></div>
-        <div class="core"><span>ping</span></div>
+        <div class="core"><span class="p">ping</span><span class="m">LEARN · BUILD · SHARE</span></div>
         <span class="sat a"></span><span class="sat b"></span><span class="sat c"></span><span class="sat d"></span>
-      </div>
+        <span class="hint">↗ click to explore</span>
+      </button>
     </div>
   </section>
 
