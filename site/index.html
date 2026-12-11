@@ -260,6 +260,8 @@
   .lb-close:hover{border-color:var(--pink);color:var(--pink)}
   .lb-body{overflow:auto;padding:14px;background:#081525}
   .lb-body img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px}
+  .lb-body svg{max-width:100%;height:auto;display:block;border-radius:8px}
+  .lb-loading{color:var(--muted);font-family:var(--mono);font-size:13px;padding:30px;text-align:center}
 </style>
 </head>
 <body>
@@ -467,12 +469,12 @@
       <div class="sechead"><span class="bar"></span><h2>What I bring</h2></div>
       <p class="secsub">Deep roots in networking &amp; telecom, a builder's command of modern cloud &amp; AI, and the leadership to ship it with a team.</p>
       <div class="skills">
-        <div class="skill"><h4><span class="dot"></span>Networks &amp; Telecom</h4><ul><li><span class="term" data-k="gpon" tabindex="0">GPON</span> / <span class="term" data-k="xgspon" tabindex="0">XGS-PON</span> / <span class="term" data-k="gfast" tabindex="0">G.fast</span>, ONT &amp; OLT</li><li>Carrier Ethernet, Layer 2, VLAN</li><li><span class="term" data-k="lag" tabindex="0">LAG</span> / <span class="term" data-k="lacp" tabindex="0">LACP</span>, <span class="term" data-k="erps" tabindex="0">ERPS</span>, <span class="term" data-k="rpr" tabindex="0">RPR</span>, <span class="term" data-k="oam" tabindex="0">Ethernet OAM</span></li><li><span class="term" data-k="tr069" tabindex="0">TR-069</span>/CWMP, OpenWrt, NMS plugins</li></ul></div>
+        <div class="skill"><h4><span class="dot"></span>Networks &amp; Telecom</h4><ul><li><span class="term" data-k="gpon" tabindex="0">GPON</span> / <span class="term" data-k="xgspon" tabindex="0">XGS-PON</span> / <span class="term" data-k="gfast" tabindex="0">G.fast</span>, <span class="term" data-k="ont" tabindex="0">ONT</span> &amp; <span class="term" data-k="olt" tabindex="0">OLT</span></li><li><span class="term" data-k="carrierethernet" tabindex="0">Carrier Ethernet</span>, <span class="term" data-k="layer2" tabindex="0">Layer 2</span>, <span class="term" data-k="vlan" tabindex="0">VLAN</span></li><li><span class="term" data-k="lag" tabindex="0">LAG</span> / <span class="term" data-k="lacp" tabindex="0">LACP</span>, <span class="term" data-k="erps" tabindex="0">ERPS</span>, <span class="term" data-k="rpr" tabindex="0">RPR</span>, <span class="term" data-k="oam" tabindex="0">Ethernet OAM</span></li><li><span class="term" data-k="tr069" tabindex="0">TR-069</span>/CWMP, <span class="term" data-k="openwrt" tabindex="0">OpenWrt</span>, <span class="term" data-k="nms" tabindex="0">NMS</span> plugins</li></ul></div>
         <div class="skill"><h4><span class="dot"></span>Protocols</h4><ul><li><span class="term" data-k="netconf" tabindex="0">NETCONF</span> / <span class="term" data-k="restconf" tabindex="0">RESTCONF</span> / <span class="term" data-k="yang" tabindex="0">YANG</span></li><li><span class="term" data-k="snmp" tabindex="0">SNMP</span> · <span class="term" data-k="gnmi" tabindex="0">gNMI</span> · CLI</li><li><span class="term" data-k="sip" tabindex="0">SIP</span>, <span class="term" data-k="h323" tabindex="0">H.323</span>, <span class="term" data-k="h225" tabindex="0">H.225</span> / <span class="term" data-k="h245" tabindex="0">H.245</span></li><li><span class="term" data-k="rtsp" tabindex="0">RTSP</span> / <span class="term" data-k="rtp" tabindex="0">RTP</span> / <span class="term" data-k="rtcp" tabindex="0">RTCP</span> / <span class="term" data-k="sdp" tabindex="0">SDP</span></li></ul></div>
-        <div class="skill"><h4><span class="dot"></span>Cloud &amp; DevOps</h4><ul><li>Docker · Linux · OpenWrt</li><li>Microservices / plugin architecture</li><li>CI/CD — Jenkins, Pytest, Robot, GTest, Groovy</li><li>Kubernetes (growing)</li></ul></div>
-        <div class="skill"><h4><span class="dot"></span>AI &amp; Data</h4><ul><li><span class="term" data-k="rag" tabindex="0">RAG</span> &amp; LLM applications</li><li>Vector search &amp; embeddings</li><li>Retrieval eval (RAGAS)</li><li>Clean / domain-driven design</li></ul></div>
-        <div class="skill"><h4><span class="dot"></span>Languages &amp; Low-level</h4><ul><li>C, C++, Python, Java, JavaScript</li><li>Multithreading, IPC, sockets</li><li>Debug/profile — GDB, JTAG, MULTI, Valgrind, Callgrind</li></ul></div>
-        <div class="skill"><h4><span class="dot"></span>Leadership &amp; Delivery</h4><ul><li>System Architecture · Product Ownership</li><li>R&amp;D team building · NPI · manufacturing</li><li>SAFe 4 Scrum Master &amp; Practitioner</li></ul><div class="note">Security-by-design — upskilling toward Security+ → CKS → CISSP.</div></div>
+        <div class="skill"><h4><span class="dot"></span>Cloud &amp; DevOps</h4><ul><li><span class="term" data-k="docker" tabindex="0">Docker</span> · Linux · <span class="term" data-k="openwrt" tabindex="0">OpenWrt</span></li><li><span class="term" data-k="microservices" tabindex="0">Microservices</span> / plugin architecture</li><li><span class="term" data-k="cicd" tabindex="0">CI/CD</span> — <span class="term" data-k="jenkins" tabindex="0">Jenkins</span>, <span class="term" data-k="pytest" tabindex="0">Pytest</span>, <span class="term" data-k="robot" tabindex="0">Robot</span>, <span class="term" data-k="gtest" tabindex="0">GTest</span>, Groovy</li><li><span class="term" data-k="kubernetes" tabindex="0">Kubernetes</span> (growing)</li></ul></div>
+        <div class="skill"><h4><span class="dot"></span>AI &amp; Data</h4><ul><li><span class="term" data-k="rag" tabindex="0">RAG</span> &amp; LLM applications</li><li><span class="term" data-k="vector" tabindex="0">Vector search</span> &amp; embeddings</li><li>Retrieval eval (<span class="term" data-k="ragas" tabindex="0">RAGAS</span>)</li><li>Clean / <span class="term" data-k="ddd" tabindex="0">domain-driven design</span></li></ul></div>
+        <div class="skill"><h4><span class="dot"></span>Languages &amp; Low-level</h4><ul><li>C, C++, Python, Java, JavaScript</li><li>Multithreading, <span class="term" data-k="ipc" tabindex="0">IPC</span>, sockets</li><li>Debug/profile — <span class="term" data-k="gdb" tabindex="0">GDB</span>, <span class="term" data-k="jtag" tabindex="0">JTAG</span>, <span class="term" data-k="multi" tabindex="0">MULTI</span>, <span class="term" data-k="valgrind" tabindex="0">Valgrind</span>, Callgrind</li></ul></div>
+        <div class="skill"><h4><span class="dot"></span>Leadership &amp; Delivery</h4><ul><li>System Architecture · Product Ownership</li><li>R&amp;D team building · <span class="term" data-k="npi" tabindex="0">NPI</span> · manufacturing</li><li><span class="term" data-k="safe" tabindex="0">SAFe</span> 4 Scrum Master &amp; Practitioner</li></ul><div class="note">Security-by-design — upskilling toward Security+ → CKS → CISSP.</div></div>
       </div>
     </div>
   </section>
@@ -619,7 +621,32 @@
     lacp:["LACP","The protocol that negotiates and manages a LAG automatically."],
     rpr:["RPR","Resilient Packet Ring — a self-healing ring transport technology."],
     oam:["Ethernet OAM","Operations &amp; maintenance tools to monitor and troubleshoot Ethernet links."],
-    dtmf:["DTMF","The touch-tone digits (RFC 2833) sent during a call — e.g. phone menus."]
+    dtmf:["DTMF","The touch-tone digits (RFC 2833) sent during a call — e.g. phone menus."],
+    carrierethernet:["Carrier Ethernet","Carrier-grade Ethernet for reliable, managed service-provider networks."],
+    layer2:["Layer 2","The data-link layer — switching traffic by MAC address within a network."],
+    vlan:["VLAN","Virtual LAN — splits one physical network into isolated logical ones."],
+    ont:["ONT","Optical Network Terminal — the fibre box inside the customer's home."],
+    olt:["OLT","Optical Line Terminal — the operator-side endpoint of a fibre network."],
+    nms:["NMS","Network Management System — software that configures and monitors devices."],
+    openwrt:["OpenWrt","A Linux-based operating system for routers and broadband gateways."],
+    docker:["Docker","Packages software into portable containers that run the same anywhere."],
+    kubernetes:["Kubernetes","Orchestrates and scales many containers across servers."],
+    microservices:["Microservices","An app built as small, independent services instead of one big block."],
+    cicd:["CI/CD","Automated build, test and release pipeline for software."],
+    jenkins:["Jenkins","A popular automation server that runs CI/CD pipelines."],
+    pytest:["Pytest","A widely used testing framework for Python."],
+    robot:["Robot Framework","A keyword-driven framework for automated acceptance testing."],
+    gtest:["GTest","Google Test — a C++ unit-testing framework."],
+    vector:["Vector search","Finds items by meaning using numeric 'embeddings', not keywords."],
+    ragas:["RAGAS","A framework to measure how good a RAG system's answers really are."],
+    ddd:["Domain-driven design","Structuring software around real business areas and their boundaries."],
+    safe:["SAFe","Scaled Agile Framework — running agile across large teams and programs."],
+    npi:["NPI","New Product Introduction — taking a product from design into manufacturing."],
+    gdb:["GDB","The standard debugger for C and C++ programs."],
+    jtag:["JTAG","A hardware interface for debugging chips and embedded boards."],
+    multi:["MULTI","Green Hills' IDE and debugger for embedded systems."],
+    valgrind:["Valgrind / Callgrind","Tools that find memory leaks and profile C/C++ performance."],
+    ipc:["IPC","Inter-Process Communication — how separate programs exchange data."]
   };
   var tip=document.createElement('div');tip.id='tip';document.body.appendChild(tip);
   var tipFor=null;
@@ -645,7 +672,20 @@
 
   // ---- architecture lightbox ----
   var lb=document.getElementById('lb'),lbBody=document.getElementById('lbBody'),lbTitle=document.getElementById('lbTitle');
-  function openLB(src,title){lbBody.innerHTML='<img src="'+src+'" alt="'+(title||'Architecture diagram')+'">';lbTitle.textContent=title||'Architecture diagram';lb.classList.add('on');document.body.style.overflow='hidden';}
+  function openLB(src,title){
+    lbTitle.textContent=title||'Project overview';
+    lb.classList.add('on');document.body.style.overflow='hidden';
+    if(/\.svg(\?|$)/i.test(src)){
+      lbBody.innerHTML='<p class="lb-loading">Loading diagram…</p>';
+      fetch(src).then(function(r){return r.text();}).then(function(t){
+        lbBody.innerHTML=t;
+        var s=lbBody.querySelector('svg');
+        if(s){s.removeAttribute('width');s.removeAttribute('height');s.style.width='100%';s.style.height='auto';s.style.display='block';}
+      }).catch(function(){lbBody.innerHTML='<img src="'+src+'" alt="'+(title||'diagram')+'">';});
+    } else {
+      lbBody.innerHTML='<img src="'+src+'" alt="'+(title||'diagram')+'">';
+    }
+  }
   function closeLB(){lb.classList.remove('on');lbBody.innerHTML='';document.body.style.overflow='';}
   document.querySelectorAll('[data-diagram]').forEach(function(el){
     el.addEventListener('click',function(){openLB(el.getAttribute('data-diagram'),el.getAttribute('data-diagram-title'));});
