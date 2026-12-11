@@ -96,6 +96,8 @@
   .hmeta a.gh:hover{border-color:var(--cyan);color:var(--cyan)}
   .hmeta a.li:hover{border-color:var(--blue);color:var(--blue)}
   .hmeta a.em:hover{border-color:var(--violet);color:var(--violet)}
+  .hmeta a.rz{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 40%,transparent)}
+  .hmeta a.rz:hover{border-color:var(--amber);color:var(--amber)}
 
   /* radar / ping visual */
   .radar{position:relative;height:380px;display:grid;place-items:center}
@@ -266,9 +268,13 @@
   .lb-head .t{font-family:var(--disp);color:var(--text);font-weight:600;font-size:15px}
   .lb-close{background:none;border:1px solid var(--line2);color:var(--text);width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:15px;flex:none}
   .lb-close:hover{border-color:var(--pink);color:var(--pink)}
-  .lb-body{overflow:auto;padding:14px;background:#081525}
-  .lb-body img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px}
-  .lb-body svg{max-width:100%;height:auto;display:block;border-radius:8px}
+  .lb-zoom{display:flex;align-items:center;gap:6px;margin-left:auto}
+  .lb-zbtn{background:none;border:1px solid var(--line2);color:var(--text);width:30px;height:30px;border-radius:7px;cursor:pointer;font-size:15px;line-height:1;display:grid;place-items:center}
+  .lb-zbtn:hover{border-color:var(--blue);color:var(--blue)}
+  .lb-zlvl{font-family:var(--mono);font-size:12px;color:var(--muted);min-width:42px;text-align:center}
+  .lb-body{overflow:auto;padding:14px;background:#081525;flex:1;min-height:0;cursor:grab}
+  .lb-body.grabbing{cursor:grabbing}
+  .lb-body img,.lb-body svg{display:block;width:100%;height:auto;max-width:none;margin:0 auto;border-radius:8px}
   .lb-loading{color:var(--muted);font-family:var(--mono);font-size:13px;padding:30px;text-align:center}
 </style>
 </head>
@@ -283,6 +289,7 @@
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#about">About</a>
+      <a href="assets/Prashant-Patel-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
       <button class="themebtn" id="theme" aria-label="Toggle light or dark theme" title="Toggle theme">☀</button>
       <a href="#contact" class="btn btn-grad">Get in touch</a>
     </nav>
@@ -308,6 +315,7 @@
           <a class="gh" href="https://github.com/pacificpatel165" target="_blank" rel="noopener">GitHub ↗</a>
           <a class="li" href="https://www.linkedin.com/in/pingppatel/" target="_blank" rel="noopener">LinkedIn ↗</a>
           <a class="em" href="mailto:pingppatel@gmail.com">pingppatel@gmail.com</a>
+          <a class="rz" href="assets/Prashant-Patel-Resume.pdf" target="_blank" rel="noopener">↓ Résumé (PDF)</a>
         </div>
       </div>
       <div class="radar" aria-hidden="true">
@@ -556,7 +564,7 @@
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Architecture diagram">
   <div class="lb-inner">
-    <div class="lb-head"><span class="t" id="lbTitle">Architecture diagram</span><button class="lb-close" id="lbClose" aria-label="Close diagram">✕</button></div>
+    <div class="lb-head"><span class="t" id="lbTitle">Architecture diagram</span><div class="lb-zoom"><button class="lb-zbtn" id="lbOut" aria-label="Zoom out">−</button><span class="lb-zlvl" id="lbZlvl">100%</span><button class="lb-zbtn" id="lbIn" aria-label="Zoom in">+</button><button class="lb-zbtn" id="lbReset" aria-label="Reset zoom" title="Reset view">⟳</button></div><button class="lb-close" id="lbClose" aria-label="Close diagram">✕</button></div>
     <div class="lb-body" id="lbBody"></div>
   </div>
 </div>
@@ -693,27 +701,50 @@
 
   // ---- architecture lightbox ----
   var lb=document.getElementById('lb'),lbBody=document.getElementById('lbBody'),lbTitle=document.getElementById('lbTitle');
+  var lbZoom=1, lbZlvl=document.getElementById('lbZlvl');
+  function lbMedia(){return lbBody.querySelector('svg,img');}
+  function applyZoom(){var m=lbMedia();if(m){m.style.width=(100*lbZoom)+'%';}lbZlvl.textContent=Math.round(lbZoom*100)+'%';}
+  function setZoom(z){lbZoom=Math.min(6,Math.max(1,z));applyZoom();}
+  function resetZoom(){lbZoom=1;applyZoom();lbBody.scrollTo(0,0);}
   function openLB(src,title){
     lbTitle.textContent=title||'Project overview';
-    lb.classList.add('on');document.body.style.overflow='hidden';
+    lb.classList.add('on');document.body.style.overflow='hidden';lbZoom=1;lbZlvl.textContent='100%';
     if(/\.svg(\?|$)/i.test(src)){
       lbBody.innerHTML='<p class="lb-loading">Loading diagram…</p>';
       fetch(src).then(function(r){return r.text();}).then(function(t){
         lbBody.innerHTML=t;
         var s=lbBody.querySelector('svg');
-        if(s){s.removeAttribute('width');s.removeAttribute('height');s.style.width='100%';s.style.height='auto';s.style.display='block';}
-      }).catch(function(){lbBody.innerHTML='<img src="'+src+'" alt="'+(title||'diagram')+'">';});
+        if(s){s.removeAttribute('width');s.removeAttribute('height');s.style.height='auto';s.style.display='block';}
+        resetZoom();
+      }).catch(function(){lbBody.innerHTML='<img src="'+src+'" alt="'+(title||'diagram')+'">';resetZoom();});
     } else {
-      lbBody.innerHTML='<img src="'+src+'" alt="'+(title||'diagram')+'">';
+      lbBody.innerHTML='<img src="'+src+'" alt="'+(title||'diagram')+'">';resetZoom();
     }
   }
-  function closeLB(){lb.classList.remove('on');lbBody.innerHTML='';document.body.style.overflow='';}
+  function closeLB(){lb.classList.remove('on');lbBody.innerHTML='';document.body.style.overflow='';lbZoom=1;}
   document.querySelectorAll('[data-diagram]').forEach(function(el){
     el.addEventListener('click',function(){openLB(el.getAttribute('data-diagram'),el.getAttribute('data-diagram-title'));});
   });
   lb.addEventListener('click',function(e){if(e.target===lb)closeLB();});
   document.getElementById('lbClose').addEventListener('click',closeLB);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeLB();hideTip();}});
+  document.getElementById('lbIn').addEventListener('click',function(){setZoom(lbZoom*1.25);});
+  document.getElementById('lbOut').addEventListener('click',function(){setZoom(lbZoom/1.25);});
+  document.getElementById('lbReset').addEventListener('click',resetZoom);
+  // scroll to zoom the diagram only (never the page)
+  lbBody.addEventListener('wheel',function(e){if(!lb.classList.contains('on'))return;e.preventDefault();setZoom(lbZoom*(e.deltaY<0?1.12:1/1.12));},{passive:false});
+  // drag to pan when zoomed
+  var dragging=false,sx,sy,sl,st;
+  lbBody.addEventListener('mousedown',function(e){dragging=true;lbBody.classList.add('grabbing');sx=e.clientX;sy=e.clientY;sl=lbBody.scrollLeft;st=lbBody.scrollTop;e.preventDefault();});
+  window.addEventListener('mousemove',function(e){if(!dragging)return;lbBody.scrollLeft=sl-(e.clientX-sx);lbBody.scrollTop=st-(e.clientY-sy);});
+  window.addEventListener('mouseup',function(){dragging=false;lbBody.classList.remove('grabbing');});
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('on'))return;
+    if(e.key==='Escape'){closeLB();hideTip();}
+    else if(e.key==='+'||e.key==='='){setZoom(lbZoom*1.25);}
+    else if(e.key==='-'){setZoom(lbZoom/1.25);}
+    else if(e.key==='0'){resetZoom();}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hideTip();});
 </script>
 </body>
 </html>
