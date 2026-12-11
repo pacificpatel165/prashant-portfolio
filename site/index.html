@@ -99,9 +99,13 @@
   .hmeta a.rz{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 40%,transparent)}
   .hmeta a.rz:hover{border-color:var(--amber);color:var(--amber)}
 
-  /* radar / ping visual */
-  .radar{position:relative;height:380px;display:grid;place-items:center}
-  @media(max-width:900px){.radar{height:230px;margin-top:10px}}
+  /* hero ping-profile radar (SVG) */
+  .radar{display:block;width:100%;background:none;border:1px solid var(--line);border-radius:16px;padding:10px;cursor:pointer;transition:border-color .18s,transform .18s}
+  .radar:hover{border-color:var(--blue);transform:translateY(-2px)}
+  .radar img{display:block;width:100%;height:auto;border-radius:10px}
+  @media(max-width:900px){.radar{margin-top:14px;max-width:560px}}
+  /* legacy radar bits (unused) */
+  .radar-legacy{position:relative;height:380px;display:grid;place-items:center}
   .radar .rings{position:absolute;inset:0;display:grid;place-items:center}
   .ring{position:absolute;width:76px;height:76px;border-radius:50%;border:1.5px solid var(--cyan);opacity:0;animation:ping 4.4s cubic-bezier(.2,.6,.3,1) infinite}
   .ring:nth-child(1){border-color:var(--cyan);animation-delay:0s}
@@ -318,11 +322,9 @@
           <a class="rz" href="assets/Prashant-Patel-Resume.pdf" target="_blank" rel="noopener">↓ Résumé (PDF)</a>
         </div>
       </div>
-      <div class="radar" aria-hidden="true">
-        <div class="rings"><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="ring"></span></div>
-        <div class="core"><span>ping</span></div>
-        <span class="sat a"></span><span class="sat b"></span><span class="sat c"></span><span class="sat d"></span>
-      </div>
+      <button class="radar" data-diagram="assets/ping-radar.svg" data-diagram-title="The Ping Profile — Prashant Patel · Learn · Build · Share" aria-label="Open my capability map">
+        <img src="assets/ping-radar.svg" alt="Prashant Patel — The Ping Profile capability map" loading="eager">
+      </button>
     </div>
   </section>
 
