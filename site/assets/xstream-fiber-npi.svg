@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#081525"/>
+    <stop offset="1" stop-color="#132b43"/>
+  </linearGradient>
+  <linearGradient id="ontFill" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#155e75"/>
+    <stop offset="1" stop-color="#164e63"/>
+  </linearGradient>
+
+  <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+    <path d="M0 0 L12 6 L0 12 Z" fill="#38bdf8"/>
+  </marker>
+  <marker id="arrowCyan" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+    <path d="M0 0 L12 6 L0 12 Z" fill="#7dd3fc"/>
+  </marker>
+  <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+    <path d="M0 0 L12 6 L0 12 Z" fill="#4ade80"/>
+  </marker>
+  <marker id="arrowAmber" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+    <path d="M0 0 L12 6 L0 12 Z" fill="#fbbf24"/>
+  </marker>
+  <marker id="arrowViolet" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+    <path d="M0 0 L12 6 L0 12 Z" fill="#a78bfa"/>
+  </marker>
+
+  <style>
+    text { font-family: Arial, sans-serif; }
+    .heading { font-size: 34px; font-weight: bold; fill: #f8fafc; }
+    .subtitle { font-size: 17px; fill: #b8c9d9; }
+    .section { font-size: 23px; font-weight: bold; fill: #f8fafc; }
+    .boxTitle { font-size: 22px; font-weight: bold; fill: #f8fafc; }
+    .body { font-size: 16px; fill: #dbeafe; }
+    .small { font-size: 14px; fill: #cbd5e1; }
+    .tiny { font-size: 13px; fill: #9fb3c8; }
+    .panel { fill: #202f46; stroke: #5b7894; stroke-width: 2; }
+    .blueBox { fill: #253d5a; stroke: #38bdf8; stroke-width: 2; }
+    .cyanBox { fill: #164e63; stroke: #7dd3fc; stroke-width: 2; }
+    .greenBox { fill: #174b3c; stroke: #4ade80; stroke-width: 2; }
+    .amberBox { fill: #493c27; stroke: #fbbf24; stroke-width: 2; }
+    .violetBox { fill: #393052; stroke: #a78bfa; stroke-width: 2; }
+    .flow { fill: none; stroke-width: 4; stroke-dasharray: 12 10; animation: flow 1.4s linear infinite; }
+    .blueFlow { stroke: #38bdf8; marker-end: url(#arrowBlue); }
+    .cyanFlow { stroke: #7dd3fc; marker-end: url(#arrowCyan); }
+    .greenFlow { stroke: #4ade80; marker-end: url(#arrowGreen); }
+    .amberFlow { stroke: #fbbf24; marker-end: url(#arrowAmber); }
+    .violetFlow { stroke: #a78bfa; marker-end: url(#arrowViolet); }
+    .arrowLabel { font-size: 14px; font-weight: bold; fill: #dbeafe; }
+    @keyframes flow { to { stroke-dashoffset: -44; } }
+  </style>
+</defs>
+
+<rect width="1600" height="1000" fill="url(#bg)"/>
+
+<!-- Header -->
+<text x="800" y="55" text-anchor="middle" class="heading">XSTREAM FIBER &amp; TELECOM NPI — SYSTEM ARCHITECTURE</text>
+<text x="800" y="88" text-anchor="middle" class="subtitle">DIXON | OpenWrt · Linux · GPON · TR-069/CWMP · Docker · NPI | Fiber broadband software and telecom manufacturing</text>
+
+<!-- Main software architecture -->
+<rect x="40" y="125" width="1520" height="380" rx="18" class="panel"/>
+<text x="75" y="163" class="section">XSTREAM FIBER — SOFTWARE &amp; NETWORK COMMUNICATION FLOW</text>
+<text x="75" y="190" class="small">Remote device management, ONT software and broadband connectivity</text>
+
+<!-- Operator / ACS -->
+<rect x="65" y="235" width="250" height="155" rx="16" class="blueBox"/>
+<text x="190" y="278" text-anchor="middle" class="boxTitle">OPERATOR / ACS</text>
+<text x="190" y="315" text-anchor="middle" class="body">Auto Configuration</text>
+<text x="190" y="337" text-anchor="middle" class="body">Server</text>
+<line x1="105" y1="352" x2="275" y2="352" stroke="#7dd3fc" opacity="0.5"/>
+<text x="190" y="376" text-anchor="middle" class="small">Remote device management</text>
+
+<!-- TR-069 / CWMP -->
+<rect x="380" y="235" width="255" height="155" rx="16" class="blueBox"/>
+<text x="507" y="278" text-anchor="middle" class="boxTitle">TR-069 / CWMP</text>
+<text x="507" y="318" text-anchor="middle" class="body">Management protocol</text>
+<text x="507" y="346" text-anchor="middle" class="small">Provisioning</text>
+<text x="507" y="370" text-anchor="middle" class="small">Configuration &amp; control</text>
+
+<!-- Xstream ONT -->
+<rect x="700" y="215" width="345" height="195" rx="18" fill="url(#ontFill)" stroke="#7dd3fc" stroke-width="2"/>
+<text x="872" y="260" text-anchor="middle" class="boxTitle">XSTREAM FIBER ONT</text>
+<text x="872" y="297" text-anchor="middle" class="body">OpenWrt Software Platform</text>
+<text x="872" y="325" text-anchor="middle" class="body">GPON-based ONT</text>
+<line x1="750" y1="345" x2="995" y2="345" stroke="#7dd3fc" opacity="0.55"/>
+<text x="872" y="372" text-anchor="middle" class="small">Device software &amp; integration</text>
+<text x="872" y="393" text-anchor="middle" class="tiny">Xstream Fiber broadband product</text>
+
+<!-- GPON Network -->
+<rect x="1105" y="235" width="210" height="155" rx="16" class="greenBox"/>
+<text x="1210" y="278" text-anchor="middle" class="boxTitle">GPON</text>
+<text x="1210" y="307" text-anchor="middle" class="boxTitle">FIBRE NETWORK</text>
+<text x="1210" y="347" text-anchor="middle" class="body">Optical access</text>
+<text x="1210" y="372" text-anchor="middle" class="small">Broadband connectivity</text>
+
+<!-- ISP -->
+<rect x="1370" y="235" width="165" height="155" rx="16" class="greenBox"/>
+<text x="1452" y="278" text-anchor="middle" class="boxTitle">AIRTEL</text>
+<text x="1452" y="307" text-anchor="middle" class="boxTitle">ISP</text>
+<text x="1452" y="348" text-anchor="middle" class="body">Internet</text>
+<text x="1452" y="372" text-anchor="middle" class="small">Service provider</text>
+
+<!-- Communication arrows -->
+<path d="M315 307 H380" class="flow blueFlow"/>
+<text x="347" y="290" text-anchor="middle" class="arrowLabel">ACS requests</text>
+<path d="M635 307 H700" class="flow cyanFlow"/>
+<text x="667" y="286" text-anchor="middle" class="arrowLabel">TR-069</text>
+<path d="M1045 307 H1105" class="flow greenFlow"/>
+<text x="1075" y="286" text-anchor="middle" class="arrowLabel">GPON</text>
+<path d="M1315 307 H1370" class="flow greenFlow"/>
+<text x="1342" y="286" text-anchor="middle" class="arrowLabel">ISP uplink</text>
+
+<!-- Security -->
+<path d="M872 410 V440" class="flow violetFlow"/>
+<rect x="640" y="440" width="465" height="48" rx="12" class="violetBox"/>
+<text x="660" y="470" class="body" font-weight="bold">SECURITY BY DESIGN</text>
+<text x="865" y="470" class="small">Docker Secrets replace hard-coded credentials</text>
+
+<!-- NPI section -->
+<text x="65" y="558" class="section">NPI &amp; MANUFACTURING — PRODUCT INTRODUCTION TRACK</text>
+<text x="65" y="584" class="small">NPI team leadership across telecom and consumer electronics product programs</text>
+
+<rect x="55" y="620" width="830" height="270" rx="18" class="panel"/>
+<text x="85" y="660" class="boxTitle">NPI PRODUCT PROGRAMS</text>
+
+<!-- Wi-Fi ONT / FWA -->
+<rect x="80" y="690" width="245" height="160" rx="14" class="blueBox"/>
+<text x="202" y="730" text-anchor="middle" class="boxTitle">Wi-Fi ONT / FWA</text>
+<text x="202" y="771" text-anchor="middle" class="body">Nokia</text>
+<text x="202" y="800" text-anchor="middle" class="body">Zyxel</text>
+<text x="202" y="829" text-anchor="middle" class="small">Broadband devices</text>
+
+<!-- WTM Switch -->
+<rect x="350" y="690" width="245" height="160" rx="14" class="cyanBox"/>
+<text x="472" y="730" text-anchor="middle" class="boxTitle">WTM SWITCH</text>
+<text x="472" y="775" text-anchor="middle" class="body">Aviat</text>
+<text x="472" y="813" text-anchor="middle" class="small">Telecom switching</text>
+
+<!-- STB -->
+<rect x="620" y="690" width="240" height="160" rx="14" class="blueBox"/>
+<text x="740" y="730" text-anchor="middle" class="boxTitle">SET-TOP BOX</text>
+<text x="740" y="770" text-anchor="middle" class="body">Vantiva</text>
+<text x="740" y="795" text-anchor="middle" class="body">Sercomm · Intek</text>
+<text x="740" y="829" text-anchor="middle" class="small">STB products</text>
+
+<!-- BOM -->
+<rect x="965" y="690" width="225" height="160" rx="16" class="amberBox"/>
+<text x="1077" y="738" text-anchor="middle" class="boxTitle">BOM REVIEW</text>
+<text x="1077" y="780" text-anchor="middle" class="body">Bill of Materials</text>
+<text x="1077" y="812" text-anchor="middle" class="small">Product program review</text>
+
+<!-- Manufacturing readiness -->
+<rect x="1260" y="690" width="275" height="160" rx="16" class="greenBox"/>
+<text x="1397" y="738" text-anchor="middle" class="boxTitle">MANUFACTURING</text>
+<text x="1397" y="765" text-anchor="middle" class="boxTitle">READINESS</text>
+<text x="1397" y="810" text-anchor="middle" class="body">NPI handover</text>
+<text x="1397" y="833" text-anchor="middle" class="small">Manufacturing programs</text>
+
+<!-- NPI flow -->
+<path d="M885 770 H965" class="flow amberFlow"/>
+<text x="925" y="748" text-anchor="middle" class="arrowLabel">NPI inputs</text>
+<path d="M1190 770 H1260" class="flow amberFlow"/>
+<text x="1225" y="748" text-anchor="middle" class="arrowLabel">BOM</text>
+
+<!-- Legend -->
+<rect x="55" y="920" width="1490" height="55" rx="12" fill="#1b2b40" stroke="#405b77" stroke-width="1.5"/>
+<text x="85" y="953" class="body" font-weight="bold">FLOW LEGEND</text>
+<path d="M255 947 H325" class="flow blueFlow"/>
+<text x="340" y="953" class="small">ACS / management</text>
+<path d="M520 947 H590" class="flow greenFlow"/>
+<text x="605" y="953" class="small">GPON / broadband</text>
+<path d="M805 947 H875" class="flow amberFlow"/>
+<text x="890" y="953" class="small">NPI / manufacturing</text>
+<path d="M1115 947 H1185" class="flow violetFlow"/>
+<text x="1200" y="953" class="small">Security controls</text>
+</svg>

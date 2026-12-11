@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="svgTitle svgDesc">
+  <title id="svgTitle">eNterprise — SIP-Based VoIP Phone Architecture</title>
+  <desc id="svgDesc">AELIX SIP phone architecture showing RFC 3265 SUBSCRIBE and NOTIFY event signaling, SDP media negotiation, RTP and RTCP media traffic, and the Millennium VoIP gateway line cards.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#081525"/>
+      <stop offset="100%" stop-color="#132b43"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#253d5a"/>
+      <stop offset="100%" stop-color="#202f46"/>
+    </linearGradient>
+    <linearGradient id="cyanPanel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#164e63"/>
+      <stop offset="100%" stop-color="#202f46"/>
+    </linearGradient>
+    <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L10 6 L1 11 Z" fill="#38bdf8"/></marker>
+    <marker id="arrowCyan" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L10 6 L1 11 Z" fill="#7dd3fc"/></marker>
+    <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L10 6 L1 11 Z" fill="#4ade80"/></marker>
+    <marker id="arrowAmber" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L10 6 L1 11 Z" fill="#fbbf24"/></marker>
+    <marker id="arrowViolet" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L10 6 L1 11 Z" fill="#a78bfa"/></marker>
+    <style>
+      text { font-family: Arial, sans-serif; }
+      .title { font-size: 34px; font-weight: 700; fill: #f8fafc; }
+      .subtitle { font-size: 17px; fill: #b8c9d9; }
+      .card-title { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .section-title { font-size: 17px; font-weight: 700; fill: #f8fafc; }
+      .body { font-size: 16px; fill: #dbeafe; }
+      .small { font-size: 14px; fill: #cbd5e1; }
+      .micro { font-size: 13px; fill: #cbd5e1; }
+      .flow { fill: none; stroke-width: 4; stroke-dasharray: 12 10; animation: flow 1.4s linear infinite; }
+      @keyframes flow { to { stroke-dashoffset: -44; } }
+      .flow-label { font-size: 14px; font-weight: 700; text-anchor: middle; }
+      .divider { stroke: #52677f; stroke-width: 1.5; opacity: .72; }
+      .pill { fill: #102238; stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <circle cx="1450" cy="100" r="260" fill="#1d4b68" opacity=".10"/>
+  <circle cx="140" cy="900" r="300" fill="#164e63" opacity=".10"/>
+
+  <text id="main-title" x="800" y="66" class="title" text-anchor="middle">eNterprise — SIP-Based VoIP Phone</text>
+  <text x="800" y="103" class="subtitle" text-anchor="middle">AELIX | C · Linux · SIP · SDP · RTP/RTCP · RFC 3265 | SIP event notifications and packet-switched voice media</text>
+  <path d="M110 132 H1490" stroke="#35506b" stroke-width="1.5"/>
+
+  <!-- SIP phone endpoint -->
+  <rect x="80" y="190" width="430" height="515" rx="18" fill="url(#panel)" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="80" y="190" width="430" height="64" rx="18" fill="#164e63" opacity=".72"/>
+  <path d="M80 236 Q80 254 98 254 H492 Q510 254 510 236" fill="#164e63" opacity=".72"/>
+  <circle cx="116" cy="222" r="10" fill="#38bdf8"/>
+  <text x="142" y="230" class="card-title">eNterprise SIP Phone</text>
+  <text x="108" y="282" class="small">C application running on Linux</text>
+
+  <rect x="108" y="307" width="374" height="96" rx="14" fill="#202f46" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="132" y="339" class="section-title">SIP Event Subscriber</text>
+  <text x="132" y="367" class="body">SUBSCRIBE / NOTIFY handling</text>
+  <text x="132" y="389" class="small">RFC 3265 event subscription</text>
+
+  <rect x="108" y="422" width="374" height="112" rx="14" fill="#202f46" stroke="#4ade80" stroke-width="1.8"/>
+  <text x="132" y="454" class="section-title">Phone Event Indicators</text>
+  <g>
+    <rect x="132" y="472" width="104" height="40" rx="9" fill="#164e63" stroke="#4ade80"/>
+    <rect x="243" y="472" width="104" height="40" rx="9" fill="#164e63" stroke="#4ade80"/>
+    <rect x="354" y="472" width="104" height="40" rx="9" fill="#164e63" stroke="#4ade80"/>
+    <text x="184" y="497" class="small" text-anchor="middle">Date / Time</text>
+    <text x="295" y="497" class="small" text-anchor="middle">LED</text>
+    <text x="406" y="497" class="small" text-anchor="middle">Hook State</text>
+  </g>
+
+  <rect x="108" y="553" width="374" height="120" rx="14" fill="#202f46" stroke="#a78bfa" stroke-width="1.8"/>
+  <text x="132" y="585" class="section-title">Voice Media Endpoint</text>
+  <text x="132" y="614" class="body">RTP media stream</text>
+  <text x="132" y="640" class="body">RTCP control and reporting</text>
+  <text x="132" y="661" class="small">SDP session description for media setup</text>
+
+  <!-- SIP server and gateway -->
+  <rect x="1090" y="190" width="430" height="515" rx="18" fill="url(#panel)" stroke="#7dd3fc" stroke-width="2"/>
+  <rect x="1090" y="190" width="430" height="64" rx="18" fill="#164e63" opacity=".72"/>
+  <path d="M1090 236 Q1090 254 1108 254 H1502 Q1520 254 1520 236" fill="#164e63" opacity=".72"/>
+  <circle cx="1126" cy="222" r="10" fill="#7dd3fc"/>
+  <text x="1152" y="230" class="card-title">SIP Server / VoIP Gateway</text>
+  <text x="1118" y="282" class="small">Millennium VoIP gateway line cards</text>
+
+  <rect x="1118" y="307" width="374" height="96" rx="14" fill="#202f46" stroke="#7dd3fc" stroke-width="1.8"/>
+  <text x="1142" y="339" class="section-title">SIP Event Service</text>
+  <text x="1142" y="367" class="body">Receives SUBSCRIBE requests</text>
+  <text x="1142" y="389" class="small">Sends event NOTIFY messages</text>
+
+  <rect x="1118" y="422" width="374" height="112" rx="14" fill="#202f46" stroke="#4ade80" stroke-width="1.8"/>
+  <text x="1142" y="454" class="section-title">Gateway Event State</text>
+  <g>
+    <rect x="1142" y="472" width="104" height="40" rx="9" fill="#164e63" stroke="#4ade80"/>
+    <rect x="1253" y="472" width="104" height="40" rx="9" fill="#164e63" stroke="#4ade80"/>
+    <rect x="1364" y="472" width="104" height="40" rx="9" fill="#164e63" stroke="#4ade80"/>
+    <text x="1194" y="497" class="small" text-anchor="middle">Date / Time</text>
+    <text x="1305" y="497" class="small" text-anchor="middle">LED</text>
+    <text x="1416" y="497" class="small" text-anchor="middle">Hook State</text>
+  </g>
+
+  <rect x="1118" y="553" width="374" height="120" rx="14" fill="#202f46" stroke="#a78bfa" stroke-width="1.8"/>
+  <text x="1142" y="585" class="section-title">Call / Media Services</text>
+  <text x="1142" y="614" class="body">SDP session negotiation</text>
+  <text x="1142" y="640" class="body">RTP / RTCP media transport</text>
+  <text x="1142" y="661" class="small">Gateway line-card media interface</text>
+
+  <!-- Inter-node control and media flows -->
+  <path d="M510 322 H1090" class="flow" stroke="#38bdf8" marker-end="url(#arrowBlue)"/>
+  <rect x="690" y="294" width="220" height="35" rx="17" class="pill" stroke="#38bdf8"/>
+  <text x="800" y="317" class="flow-label" fill="#7dd3fc">SIP SUBSCRIBE →</text>
+
+  <path d="M1090 378 H510" class="flow" stroke="#4ade80" marker-end="url(#arrowGreen)"/>
+  <rect x="690" y="350" width="220" height="35" rx="17" class="pill" stroke="#4ade80"/>
+  <text x="800" y="373" class="flow-label" fill="#86efac">← SIP NOTIFY</text>
+
+  <path d="M510 575 H1090" class="flow" stroke="#fbbf24" marker-end="url(#arrowAmber)"/>
+  <rect x="708" y="547" width="184" height="35" rx="17" class="pill" stroke="#fbbf24"/>
+  <text x="800" y="570" class="flow-label" fill="#fbbf24">SDP offer →</text>
+  <path d="M1090 620 H510" class="flow" stroke="#a78bfa" marker-end="url(#arrowViolet)"/>
+  <rect x="708" y="592" width="184" height="35" rx="17" class="pill" stroke="#a78bfa"/>
+  <text x="800" y="615" class="flow-label" fill="#c4b5fd">← SDP answer</text>
+
+  <!-- Protocol and flow summary -->
+  <rect x="80" y="755" width="1440" height="170" rx="18" fill="#202f46" stroke="#52677f" stroke-width="2"/>
+  <text x="112" y="793" class="card-title">End-to-End Interaction</text>
+  <text x="1485" y="792" class="small" text-anchor="end">Control plane and media plane</text>
+  <path d="M112 810 H1488" class="divider"/>
+
+  <rect x="112" y="832" width="410" height="66" rx="12" fill="#164e63" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="134" y="859" class="section-title">1 · Event Subscription</text>
+  <text x="134" y="882" class="small">SIP SUBSCRIBE / NOTIFY · RFC 3265</text>
+
+  <path d="M522 865 H585" class="flow" stroke="#38bdf8" marker-end="url(#arrowBlue)"/>
+
+  <rect x="590" y="832" width="410" height="66" rx="12" fill="#253d5a" stroke="#fbbf24" stroke-width="1.8"/>
+  <text x="612" y="859" class="section-title">2 · Media Negotiation</text>
+  <text x="612" y="882" class="small">SDP describes the media session</text>
+
+  <path d="M1000 865 H1063" class="flow" stroke="#a78bfa" marker-end="url(#arrowViolet)"/>
+
+  <rect x="1068" y="832" width="420" height="66" rx="12" fill="#253d5a" stroke="#a78bfa" stroke-width="1.8"/>
+  <text x="1090" y="859" class="section-title">3 · Voice Media</text>
+  <text x="1090" y="882" class="small">RTP stream with RTCP control / reports</text>
+
+  <text x="800" y="965" class="micro" text-anchor="middle">AELIX · eNterprise SIP Phone · Millennium VoIP Gateway integration</text>
+</svg>

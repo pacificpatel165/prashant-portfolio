@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="title desc">
+  <title id="title">QTV — Packet-Switched Multimedia Streaming</title>
+  <desc id="desc">Architecture showing a QTV streaming test server exchanging RTSP control and RTP/RTCP media with Qualcomm QTV mobile clients through a network impairment simulator, with captured traffic replay for field-issue reproduction.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#081525"/>
+      <stop offset="100%" stop-color="#132b43"/>
+    </linearGradient>
+    <linearGradient id="serverFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#253d5a"/>
+      <stop offset="100%" stop-color="#202f46"/>
+    </linearGradient>
+    <linearGradient id="networkFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#164e63" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#202f46"/>
+    </linearGradient>
+    <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M1 1 L11 6 L1 11 Z" fill="#38bdf8"/></marker>
+    <marker id="arrowCyan" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M1 1 L11 6 L1 11 Z" fill="#7dd3fc"/></marker>
+    <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M1 1 L11 6 L1 11 Z" fill="#4ade80"/></marker>
+    <marker id="arrowAmber" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M1 1 L11 6 L1 11 Z" fill="#fbbf24"/></marker>
+    <marker id="arrowViolet" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M1 1 L11 6 L1 11 Z" fill="#a78bfa"/></marker>
+    <style>
+      text { font-family: Arial, sans-serif; }
+      .title { font-size: 34px; font-weight: 700; fill: #f8fafc; }
+      .subtitle { font-size: 17px; fill: #b8c9d9; }
+      .panelTitle { font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .cardTitle { font-size: 19px; font-weight: 700; fill: #f8fafc; }
+      .body { font-size: 16px; fill: #dbeafe; }
+      .small { font-size: 14px; fill: #cbd5e1; }
+      .label { font-size: 15px; font-weight: 700; paint-order: stroke; stroke: #081525; stroke-width: 6px; stroke-linejoin: round; }
+      .flow { fill: none; stroke-width: 4; stroke-dasharray: 12 10; animation: flow 1.4s linear infinite; }
+      @keyframes flow { to { stroke-dashoffset: -44; } }
+      .blue { stroke: #38bdf8; }
+      .cyan { stroke: #7dd3fc; }
+      .green { stroke: #4ade80; }
+      .amber { stroke: #fbbf24; }
+      .violet { stroke: #a78bfa; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#background)"/>
+  <path d="M0 135 H1600" stroke="#29445f" stroke-width="1" opacity="0.8"/>
+  <text x="800" y="58" text-anchor="middle" class="title">QTV — Packet-Switched Multimedia Streaming</text>
+  <text x="800" y="96" text-anchor="middle" class="subtitle">L&amp;T INFOTECH / QUALCOMM | C++ · RTSP · SDP · RTP · RTCP | Streaming validation, impairment simulation and field-issue reproduction</text>
+
+  <!-- QTV streaming test server -->
+  <rect x="62" y="188" width="430" height="590" rx="18" fill="url(#serverFill)" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="84" y="208" width="386" height="58" rx="12" fill="#164e63" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="277" y="245" text-anchor="middle" class="panelTitle">QTV Streaming Test Server</text>
+  <text x="277" y="286" text-anchor="middle" class="small">C++ test application · Protocol test endpoints</text>
+
+  <rect x="90" y="310" width="374" height="98" rx="14" fill="#202f46" stroke="#38bdf8" stroke-width="2"/>
+  <text x="112" y="344" class="cardTitle">RTSP Control Engine</text>
+  <text x="112" y="372" class="body">Request / response handling</text>
+  <text x="112" y="394" class="small">Session control over RTSP</text>
+
+  <rect x="90" y="432" width="374" height="86" rx="14" fill="#202f46" stroke="#7dd3fc" stroke-width="2"/>
+  <text x="112" y="466" class="cardTitle">SDP Session Description</text>
+  <text x="112" y="494" class="body">Session and stream parameters</text>
+
+  <rect x="90" y="542" width="374" height="98" rx="14" fill="#202f46" stroke="#4ade80" stroke-width="2"/>
+  <text x="112" y="576" class="cardTitle">RTP / RTCP Traffic Generator</text>
+  <text x="112" y="604" class="body">Media packet and control traffic</text>
+  <text x="112" y="626" class="small">RTP stream · RTCP feedback</text>
+
+  <rect x="90" y="664" width="374" height="88" rx="14" fill="#202f46" stroke="#a78bfa" stroke-width="2"/>
+  <text x="112" y="698" class="cardTitle">Capture Replay &amp; Issue Reproduction</text>
+  <text x="112" y="726" class="body">Replay captured network traffic</text>
+
+  <!-- Impairment and network path -->
+  <rect x="584" y="188" width="438" height="590" rx="18" fill="url(#networkFill)" stroke="#fbbf24" stroke-width="2"/>
+  <rect x="606" y="208" width="394" height="58" rx="12" fill="#253d5a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="803" y="245" text-anchor="middle" class="panelTitle">Network Path &amp; Test Impairment</text>
+  <text x="803" y="286" text-anchor="middle" class="small">Configurable packet-path behaviour</text>
+
+  <rect x="622" y="316" width="362" height="104" rx="14" fill="#202f46" stroke="#38bdf8" stroke-width="2"/>
+  <text x="803" y="352" text-anchor="middle" class="cardTitle">RTSP / SDP Control Path</text>
+  <text x="803" y="382" text-anchor="middle" class="body">Control messages pass through</text>
+  <text x="803" y="404" text-anchor="middle" class="small">Request and response exchange</text>
+
+  <rect x="622" y="446" width="362" height="104" rx="14" fill="#202f46" stroke="#4ade80" stroke-width="2"/>
+  <text x="803" y="482" text-anchor="middle" class="cardTitle">RTP / RTCP Media Path</text>
+  <text x="803" y="512" text-anchor="middle" class="body">Media and control packet flow</text>
+  <text x="803" y="534" text-anchor="middle" class="small">Packet sequence and timing behaviour</text>
+
+  <rect x="622" y="578" width="362" height="172" rx="14" fill="#202f46" stroke="#fbbf24" stroke-width="2"/>
+  <text x="803" y="614" text-anchor="middle" class="cardTitle">Impairment Simulation</text>
+  <rect x="644" y="636" width="144" height="38" rx="9" fill="#253d5a" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="716" y="661" text-anchor="middle" class="body">Message dropping</text>
+  <rect x="816" y="636" width="144" height="38" rx="9" fill="#253d5a" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="888" y="661" text-anchor="middle" class="body">Out-of-order</text>
+  <rect x="644" y="690" width="144" height="38" rx="9" fill="#253d5a" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="716" y="715" text-anchor="middle" class="body">SMART mode</text>
+  <rect x="816" y="690" width="144" height="38" rx="9" fill="#253d5a" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="888" y="715" text-anchor="middle" class="body">DUMB mode</text>
+
+  <!-- Mobile clients -->
+  <rect x="1114" y="188" width="424" height="590" rx="18" fill="url(#serverFill)" stroke="#4ade80" stroke-width="2"/>
+  <rect x="1136" y="208" width="380" height="58" rx="12" fill="#164e63" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="1326" y="245" text-anchor="middle" class="panelTitle">Qualcomm QTV Mobile Clients</text>
+  <text x="1326" y="286" text-anchor="middle" class="small">Mobile streaming client endpoints</text>
+
+  <rect x="1152" y="324" width="348" height="132" rx="14" fill="#202f46" stroke="#38bdf8" stroke-width="2"/>
+  <text x="1326" y="362" text-anchor="middle" class="cardTitle">RTSP Client Endpoint</text>
+  <text x="1326" y="394" text-anchor="middle" class="body">Sends RTSP requests</text>
+  <text x="1326" y="420" text-anchor="middle" class="body">Receives RTSP responses</text>
+
+  <rect x="1152" y="484" width="348" height="132" rx="14" fill="#202f46" stroke="#4ade80" stroke-width="2"/>
+  <text x="1326" y="522" text-anchor="middle" class="cardTitle">RTP / RTCP Client Endpoint</text>
+  <text x="1326" y="554" text-anchor="middle" class="body">Receives RTP media packets</text>
+  <text x="1326" y="580" text-anchor="middle" class="body">Exchanges RTCP traffic</text>
+
+  <rect x="1152" y="644" width="348" height="88" rx="14" fill="#202f46" stroke="#a78bfa" stroke-width="2"/>
+  <text x="1326" y="678" text-anchor="middle" class="cardTitle">Streaming Test Target</text>
+  <text x="1326" y="706" text-anchor="middle" class="small">Qualcomm QTV mobile client</text>
+
+  <!-- Bidirectional protocol flows -->
+  <path d="M464 356 H622" class="flow blue" marker-end="url(#arrowBlue)"/>
+  <path d="M622 386 H464" class="flow blue" marker-end="url(#arrowBlue)"/>
+  <text x="543" y="338" text-anchor="middle" class="label" fill="#38bdf8">RTSP</text>
+
+  <path d="M464 474 H622" class="flow cyan" marker-end="url(#arrowCyan)"/>
+  <text x="543" y="456" text-anchor="middle" class="label" fill="#7dd3fc">SDP</text>
+
+  <path d="M464 586 H622" class="flow green" marker-end="url(#arrowGreen)"/>
+  <path d="M622 520 H464" class="flow green" marker-end="url(#arrowGreen)"/>
+  <text x="543" y="568" text-anchor="middle" class="label" fill="#4ade80">RTP / RTCP</text>
+
+  <path d="M984 356 H1152" class="flow blue" marker-end="url(#arrowBlue)"/>
+  <path d="M1152 386 H984" class="flow blue" marker-end="url(#arrowBlue)"/>
+  <text x="1068" y="338" text-anchor="middle" class="label" fill="#38bdf8">RTSP</text>
+
+  <path d="M984 492 H1152" class="flow green" marker-end="url(#arrowGreen)"/>
+  <path d="M1152 554 H984" class="flow green" marker-end="url(#arrowGreen)"/>
+  <text x="1068" y="474" text-anchor="middle" class="label" fill="#4ade80">RTP / RTCP</text>
+
+  <!-- Impairment influence -->
+  <path d="M803 550 V578" class="flow amber" marker-end="url(#arrowAmber)"/>
+  <text x="824" y="568" class="small" fill="#fbbf24">Apply</text>
+
+  <!-- Captured traffic / reproduction input -->
+  <rect x="254" y="830" width="1092" height="112" rx="16" fill="#202f46" stroke="#a78bfa" stroke-width="2"/>
+  <rect x="278" y="850" width="282" height="70" rx="11" fill="#253d5a" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="419" y="880" text-anchor="middle" class="cardTitle">Captured Network Traffic</text>
+  <text x="419" y="904" text-anchor="middle" class="small">Field packet captures</text>
+  <path d="M560 885 H672" class="flow violet" marker-end="url(#arrowViolet)"/>
+  <text x="615" y="866" text-anchor="middle" class="label" fill="#a78bfa">Replay input</text>
+  <rect x="672" y="850" width="646" height="70" rx="11" fill="#253d5a" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="995" y="880" text-anchor="middle" class="cardTitle">Reproduce Field Issues</text>
+  <text x="995" y="904" text-anchor="middle" class="small">Replay captured protocol traffic through test scenarios</text>
+  <path d="M419 830 V790 H277 V752" class="flow violet" marker-end="url(#arrowViolet)"/>
+  <text x="294" y="812" class="small" fill="#a78bfa">Captured packets</text>
+
+  <text x="800" y="978" text-anchor="middle" class="small">Protocol testing and controlled network impairment for packet-switched multimedia streaming</text>
+</svg>
