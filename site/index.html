@@ -143,6 +143,8 @@
   .proj .lay{margin-top:9px;font-size:14px;color:var(--body);flex:1}
   .tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
   .tag{font-family:var(--mono);font-size:11.5px;color:var(--muted);border:1px solid var(--line);padding:4px 9px;border-radius:6px}
+  .tag.term{border-bottom:1.5px dotted var(--a);cursor:help;color:var(--body)}
+  .tag.term:hover{border-color:var(--a);color:var(--text)}
   .links{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;align-items:center}
   .links a{font-size:13.5px;font-weight:600;color:var(--a)}
   .links .priv{color:var(--muted);font-weight:500;font-size:12.5px;font-family:var(--mono)}
@@ -338,7 +340,7 @@
             <div class="kicker">client work · live</div>
             <h3>Janak Garden HallBook</h3>
             <p class="lay">A booking system for a wedding &amp; event venue. Replaces paper registers and phone bookings with one clear app for availability, bookings, payments and reports.</p>
-            <div class="tags"><span class="tag">TypeScript</span><span class="tag">Firebase</span><span class="tag">CI pipeline</span></div>
+            <div class="tags"><span class="tag">TypeScript</span><span class="tag term" data-k="firebase" tabindex="0">Firebase</span><span class="tag term" data-k="cicd" tabindex="0">CI pipeline</span></div>
             <div class="links"><a href="https://janak-hallbook.web.app/" target="_blank" rel="noopener">Live demo</a><span class="priv">Code · private (client)</span></div>
             <button class="more" aria-expanded="false"><span class="lbl">More info</span><span class="car">⌄</span></button>
             <div class="detail"><div class="inner">
@@ -356,8 +358,8 @@
           <article class="proj">
             <div class="kicker">open source</div>
             <h3>AI Systems Architect Lab</h3>
-            <p class="lay">A hands-on lab showing how modern AI systems are actually built — RAG, AI agents, MCP, edge AI, and shipping to production with Docker and cloud.</p>
-            <div class="tags"><span class="tag">RAG</span><span class="tag">Agents</span><span class="tag">MCP</span><span class="tag">Docker</span></div>
+            <p class="lay">A hands-on lab showing how modern AI systems are actually built — RAG, AI agents, MCP, <span class="term" data-k="edgeai" tabindex="0">edge AI</span>, and shipping to production with Docker and cloud.</p>
+            <div class="tags"><span class="tag term" data-k="rag" tabindex="0">RAG</span><span class="tag term" data-k="agents" tabindex="0">Agents</span><span class="tag term" data-k="mcp" tabindex="0">MCP</span><span class="tag term" data-k="docker" tabindex="0">Docker</span></div>
             <div class="links"><a href="https://github.com/pacificpatel165/AI_Systems_Architect_Lab" target="_blank" rel="noopener">Code</a></div>
             <button class="more" aria-expanded="false"><span class="lbl">More info</span><span class="car">⌄</span></button>
             <div class="detail"><div class="inner">
@@ -370,7 +372,7 @@
             <div class="kicker">ai platform · architecture</div>
             <h3>AstroLearn-AI</h3>
             <p class="lay">A full AI-powered astronomy learning platform — generates quizzes and flashcards, answers space questions, and tracks each student's progress.</p>
-            <div class="tags"><span class="tag">FastAPI</span><span class="tag">SvelteKit</span><span class="tag">PostgreSQL</span><span class="tag">DDD</span></div>
+            <div class="tags"><span class="tag term" data-k="fastapi" tabindex="0">FastAPI</span><span class="tag term" data-k="sveltekit" tabindex="0">SvelteKit</span><span class="tag term" data-k="postgresql" tabindex="0">PostgreSQL</span><span class="tag term" data-k="ddd" tabindex="0">DDD</span></div>
             <div class="links"><a href="https://github.com/pacificpatel165/astrolearn-ai" target="_blank" rel="noopener">Code</a></div>
             <button class="more" aria-expanded="false"><span class="lbl">More info</span><span class="car">⌄</span></button>
             <div class="detail"><div class="inner">
@@ -383,7 +385,7 @@
             <div class="kicker">production rag</div>
             <h3>LightYear-AI</h3>
             <p class="lay">A production-ready AI assistant that answers astronomy questions you can actually trust — and runs at $0/month.</p>
-            <div class="tags"><span class="tag">Hybrid search</span><span class="tag">Reranking</span><span class="tag">Citation check</span></div>
+            <div class="tags"><span class="tag term" data-k="hybrid" tabindex="0">Hybrid search</span><span class="tag term" data-k="reranking" tabindex="0">Reranking</span><span class="tag">Citation check</span></div>
             <div class="links"><a href="https://github.com/pacificpatel165/lightyear-ai" target="_blank" rel="noopener">Code</a></div>
             <button class="more" aria-expanded="false"><span class="lbl">More info</span><span class="car">⌄</span></button>
             <div class="detail"><div class="inner">
@@ -402,7 +404,7 @@
             <div class="kicker">flagship</div>
             <h3>NetMind-AI <span class="flag">flagship</span></h3>
             <p class="lay">An AI assistant for computer networks. It watches devices, spots problems, explains them in plain language, and proposes fixes — with a human approving before anything actually changes.</p>
-            <div class="tags"><span class="tag">gNMI telemetry</span><span class="tag">NETCONF/RESTCONF</span><span class="tag">RAG</span><span class="tag">Security by design</span></div>
+            <div class="tags"><span class="tag term" data-k="gnmi" tabindex="0">gNMI telemetry</span><span class="tag term" data-k="netconf" tabindex="0">NETCONF/RESTCONF</span><span class="tag term" data-k="rag" tabindex="0">RAG</span><span class="tag">Security by design</span></div>
             <div class="links"><a href="https://github.com/pacificpatel165/netmind-ai" target="_blank" rel="noopener">Code</a></div>
             <button class="more" aria-expanded="false"><span class="lbl">More info</span><span class="car">⌄</span></button>
             <div class="detail"><div class="inner">
@@ -649,7 +651,19 @@
     jtag:["JTAG","A hardware interface for debugging chips and embedded boards."],
     multi:["MULTI","Green Hills' IDE and debugger for embedded systems."],
     valgrind:["Valgrind / Callgrind","Tools that find memory leaks and profile C/C++ performance."],
-    ipc:["IPC","Inter-Process Communication — how separate programs exchange data."]
+    ipc:["IPC","Inter-Process Communication — how separate programs exchange data."],
+    mcp:["MCP","Model Context Protocol — a standard way to give an AI access to tools and data."],
+    agents:["AI agents","AI that plans and takes multi-step actions, not just one answer."],
+    edgeai:["Edge AI","Running AI models on local / edge devices instead of in the cloud."],
+    fastapi:["FastAPI","A fast, modern Python framework for building web APIs."],
+    sveltekit:["SvelteKit","A web-app framework built on the Svelte UI library."],
+    postgresql:["PostgreSQL","A powerful, widely-used open-source relational database."],
+    qdrant:["Qdrant","A vector database for storing and searching embeddings."],
+    firebase:["Firebase","Google's app-backend platform — database, auth and hosting."],
+    reranking:["Reranking","A second pass that re-orders search hits by true relevance."],
+    hybrid:["Hybrid search","Combining keyword and meaning-based search for better results."],
+    telemetry:["Telemetry","Live measurements streamed from devices about their state."],
+    rbac:["RBAC","Role-Based Access Control — permissions decided by a user's role."]
   };
   var tip=document.createElement('div');tip.id='tip';document.body.appendChild(tip);
   var tipFor=null;
