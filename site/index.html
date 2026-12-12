@@ -109,17 +109,11 @@
   .ring:nth-child(3){border-color:var(--violet);animation-delay:2.2s}
   .ring:nth-child(4){border-color:var(--pink);animation-delay:3.3s}
   @keyframes ping{0%{transform:scale(.35);opacity:.95}70%{opacity:.12}100%{transform:scale(3.8);opacity:0}}
-<<<<<<< HEAD
-  .core{position:relative;width:134px;height:134px;border-radius:50%;background:var(--grad);box-shadow:0 0 54px -6px var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;z-index:2;transition:transform .2s}
-  .radar:hover .core{transform:scale(1.06)}
-  .core .p{font-family:var(--disp);font-size:23px;font-weight:700;color:#05121a;line-height:1}
-  .core .m{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:1px;color:#06212b}
-=======
+  /* The Ping core is deliberately one compact unit so its tagline stays on one line. */
   .core{position:relative;width:160px;height:160px;border-radius:50%;background:var(--grad);box-shadow:0 0 54px -6px var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;z-index:2;transition:transform .2s;transform:translateY(-5px)}
   .radar:hover .core{transform:translateY(-5px) scale(1.06)}
   .core .p{font-family:var(--disp);font-size:25px;font-weight:700;color:#05121a;line-height:1}
   .core .m{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.55px;color:#06212b;white-space:nowrap;line-height:1.2}
->>>>>>> dd5c21b (feat: improve portfolio diagram viewer and Ping Explorer)
   .sat{position:absolute;width:12px;height:12px;border-radius:50%;z-index:2;animation:float 6s ease-in-out infinite}
   .sat.a{background:var(--amber);top:12%;left:18%;box-shadow:0 0 14px var(--amber);animation-delay:.2s}
   .sat.b{background:var(--pink);top:22%;right:14%;box-shadow:0 0 14px var(--pink);animation-delay:1.4s}
@@ -293,21 +287,23 @@
   .lb-zbtn:hover{border-color:var(--blue);color:var(--blue)}
   .lb-gallery .lb-zbtn{font-size:17px}
   .lb-zlvl{font-family:var(--mono);font-size:11px;color:var(--muted);min-width:38px;text-align:center}
-  .lb-body{overflow:auto;padding:14px;background:#081525;flex:1;min-height:0;min-width:0;cursor:grab;display:flex;align-items:center;justify-content:center;overscroll-behavior:contain}
+  /* Keep the scroll container left/top-origin. Centering the scroll container itself
+     can create negative overflow that makes the diagram's left edge unreachable. */
+  .lb-body{overflow:auto;padding:14px;background:#081525;flex:1;min-height:0;min-width:0;cursor:grab;display:block;overscroll-behavior:contain;scrollbar-gutter:stable}
   .lb-body.grabbing{cursor:grabbing}
-  .lb-stage{display:flex;align-items:center;justify-content:center;min-width:100%;min-height:100%;width:max-content;height:max-content;flex:none}
-  .lb-body img,.lb-body svg{display:block;flex:none;max-width:none;max-height:none;margin:auto;border-radius:8px}
+  .lb-stage{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;width:100%;height:100%;flex:none;margin:0}
+  .lb-body img,.lb-body svg{display:block;flex:none;max-width:none;max-height:none;margin:0;border-radius:8px}
   .lb-loading{color:var(--muted);font-family:var(--mono);font-size:13px;padding:30px;text-align:center}
   @media(max-width:600px){
     .lb{padding:5px}
     .lb-inner{width:100%;height:100%;max-height:none;border-radius:10px}
-    .lb-head{gap:5px;padding:7px 8px;min-height:43px}
-    .lb-head .t{font-size:11px;max-width:90px}
-    .lb-gallery,.lb-zoom{gap:3px}
-    .lb-zbtn{width:27px;height:28px;font-size:13px;border-radius:6px}
-    .lb-gallery .lb-zbtn{font-size:15px}
-    .lb-zlvl{font-size:10px;min-width:32px}
-    .lb-close{width:29px;height:29px;font-size:13px;border-radius:6px}
+    .lb-head{gap:4px;padding:5px 6px;min-height:39px}
+    .lb-head .t{font-size:10px;max-width:72px}
+    .lb-gallery,.lb-zoom{gap:2px}
+    .lb-zbtn{width:25px;height:26px;font-size:12px;border-radius:6px}
+    .lb-gallery .lb-zbtn{font-size:14px}
+    .lb-zlvl{font-size:9px;min-width:28px}
+    .lb-close{width:27px;height:27px;font-size:12px;border-radius:6px}
     .lb-body{padding:6px}
   }
 </style>
@@ -768,14 +764,23 @@
     lbFit=Math.min(bodyW,bodyH*ratio);
     var fitH=lbFit/ratio,w=lbFit*lbZoom,h=fitH*lbZoom;
     var oldW=parseFloat(m.style.width)||lbFit,oldH=parseFloat(m.style.height)||fitH;
-    var centerX=(lbBody.scrollLeft+lbBody.clientWidth/2)/Math.max(1,oldW);
-    var centerY=(lbBody.scrollTop+lbBody.clientHeight/2)/Math.max(1,oldH);
+    var oldStageW=lbStage?(parseFloat(lbStage.style.width)||Math.max(bodyW,oldW)):Math.max(bodyW,oldW);
+    var oldStageH=lbStage?(parseFloat(lbStage.style.height)||Math.max(bodyH,oldH)):Math.max(bodyH,oldH);
+    /* Account for the image's centered offset inside the fit-sized stage. This keeps
+       the viewport center anchored to the same point in the SVG while zooming. */
+    var oldOffsetX=Math.max(0,(oldStageW-oldW)/2),oldOffsetY=Math.max(0,(oldStageH-oldH)/2);
+    var centerX=(lbBody.scrollLeft+bodyW/2-oldOffsetX)/Math.max(1,oldW);
+    var centerY=(lbBody.scrollTop+bodyH/2-oldOffsetY)/Math.max(1,oldH);
     if(!lbStage){lbStage=document.createElement('div');lbStage.className='lb-stage';lbBody.innerHTML='';lbStage.appendChild(m);lbBody.appendChild(lbStage);}
-    m.style.width=w+'px';m.style.height=h+'px';m.style.maxWidth='none';m.style.maxHeight='none';
-    lbStage.style.width=Math.max(lbBody.clientWidth,w)+'px';lbStage.style.height=Math.max(lbBody.clientHeight,h)+'px';
+    var stageW=Math.max(bodyW,w),stageH=Math.max(bodyH,h);
+    m.style.width=w+'px';m.style.height=h+'px';m.style.maxWidth='none';m.style.maxHeight='none';m.style.margin='0';
+    lbStage.style.width=stageW+'px';lbStage.style.height=stageH+'px';
     lbZlvl.textContent=Math.round(lbZoom*100)+'%';
-    if(keepCenter){lbBody.scrollLeft=Math.max(0,centerX*w-lbBody.clientWidth/2);lbBody.scrollTop=Math.max(0,centerY*h-lbBody.clientHeight/2);}
-    else{lbBody.scrollLeft=Math.max(0,(w-lbBody.clientWidth)/2);lbBody.scrollTop=Math.max(0,(h-lbBody.clientHeight)/2);}
+    if(keepCenter){
+      var newOffsetX=Math.max(0,(stageW-w)/2),newOffsetY=Math.max(0,(stageH-h)/2);
+      lbBody.scrollLeft=Math.max(0,newOffsetX+centerX*w-bodyW/2);
+      lbBody.scrollTop=Math.max(0,newOffsetY+centerY*h-bodyH/2);
+    }else{lbBody.scrollLeft=0;lbBody.scrollTop=0;}
   }
   function setZoom(z){var old=lbZoom;lbZoom=Math.min(5,Math.max(1,z));if(old!==lbZoom)renderZoom(true);}
   function resetZoom(){lbZoom=1;renderZoom(false);}
