@@ -109,10 +109,17 @@
   .ring:nth-child(3){border-color:var(--violet);animation-delay:2.2s}
   .ring:nth-child(4){border-color:var(--pink);animation-delay:3.3s}
   @keyframes ping{0%{transform:scale(.35);opacity:.95}70%{opacity:.12}100%{transform:scale(3.8);opacity:0}}
+<<<<<<< HEAD
   .core{position:relative;width:134px;height:134px;border-radius:50%;background:var(--grad);box-shadow:0 0 54px -6px var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;z-index:2;transition:transform .2s}
   .radar:hover .core{transform:scale(1.06)}
   .core .p{font-family:var(--disp);font-size:23px;font-weight:700;color:#05121a;line-height:1}
   .core .m{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:1px;color:#06212b}
+=======
+  .core{position:relative;width:160px;height:160px;border-radius:50%;background:var(--grad);box-shadow:0 0 54px -6px var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;z-index:2;transition:transform .2s;transform:translateY(-5px)}
+  .radar:hover .core{transform:translateY(-5px) scale(1.06)}
+  .core .p{font-family:var(--disp);font-size:25px;font-weight:700;color:#05121a;line-height:1}
+  .core .m{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.55px;color:#06212b;white-space:nowrap;line-height:1.2}
+>>>>>>> dd5c21b (feat: improve portfolio diagram viewer and Ping Explorer)
   .sat{position:absolute;width:12px;height:12px;border-radius:50%;z-index:2;animation:float 6s ease-in-out infinite}
   .sat.a{background:var(--amber);top:12%;left:18%;box-shadow:0 0 14px var(--amber);animation-delay:.2s}
   .sat.b{background:var(--pink);top:22%;right:14%;box-shadow:0 0 14px var(--pink);animation-delay:1.4s}
@@ -222,6 +229,15 @@
   .beyond .logo{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
   .beyond h3{font-family:var(--disp);color:var(--text);font-size:20px;font-weight:600;margin-bottom:8px}
   .beyond p{font-size:14.5px;color:var(--body)}
+  .youtube-preview{display:flex;align-items:center;gap:12px;margin-top:16px;max-width:430px;padding:8px;border:1px solid var(--line2);border-radius:12px;background:var(--glass);transition:border-color .18s,transform .18s}
+  .youtube-preview:hover{border-color:var(--pink);transform:translateY(-2px)}
+  .youtube-thumb{position:relative;display:block;flex:0 0 142px;aspect-ratio:16/9;overflow:hidden;border-radius:7px;background:#080d16}
+  .youtube-thumb img{width:100%;height:100%;object-fit:cover}
+  .youtube-thumb::after{content:'▶';position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:19px;text-shadow:0 1px 8px #000;background:rgba(0,0,0,.12)}
+  .youtube-meta{min-width:0}
+  .youtube-meta strong{display:block;color:var(--text);font-size:13px}
+  .youtube-meta span{display:block;color:var(--muted);font:11px var(--mono);margin-top:3px}
+  @media(max-width:620px){.youtube-preview{margin-left:auto;margin-right:auto;text-align:left}.youtube-thumb{flex-basis:124px}}
 
   /* contact */
   .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:38px}
@@ -265,21 +281,35 @@
   h3 .diagbtn{margin-top:0;margin-left:4px;font-size:11px;padding:4px 9px}
   .diagrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
   .diagrow .diagbtn{margin-top:0}
-  .lb{position:fixed;inset:0;z-index:400;background:rgba(5,8,14,.86);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:22px}
+  .lb{position:fixed;inset:0;z-index:400;background:rgba(5,8,14,.88);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
   .lb.on{display:flex}
-  .lb-inner{position:relative;max-width:min(1200px,96vw);max-height:92vh;background:var(--card);border:1px solid var(--line2);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-  .lb-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
-  .lb-head .t{font-family:var(--disp);color:var(--text);font-weight:600;font-size:15px}
+  .lb-inner{position:relative;width:min(1240px,96vw);height:min(94vh,940px);max-height:94vh;background:var(--card);border:1px solid var(--line2);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .lb-head{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);flex:none;min-height:52px}
+  .lb-head .t{font-family:var(--disp);color:var(--text);font-weight:600;font-size:14px;min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .lb-close{background:none;border:1px solid var(--line2);color:var(--text);width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:15px;flex:none}
   .lb-close:hover{border-color:var(--pink);color:var(--pink)}
-  .lb-zoom{display:flex;align-items:center;gap:6px;margin-left:auto}
-  .lb-zbtn{background:none;border:1px solid var(--line2);color:var(--text);width:30px;height:30px;border-radius:7px;cursor:pointer;font-size:15px;line-height:1;display:grid;place-items:center}
+  .lb-zoom,.lb-gallery{display:flex;align-items:center;gap:5px;flex:none}
+  .lb-zbtn{background:none;border:1px solid var(--line2);color:var(--text);width:30px;height:30px;border-radius:7px;cursor:pointer;font-size:15px;line-height:1;display:grid;place-items:center;flex:none}
   .lb-zbtn:hover{border-color:var(--blue);color:var(--blue)}
-  .lb-zlvl{font-family:var(--mono);font-size:12px;color:var(--muted);min-width:42px;text-align:center}
-  .lb-body{overflow:auto;padding:14px;background:#081525;flex:1;min-height:0;cursor:grab}
+  .lb-gallery .lb-zbtn{font-size:17px}
+  .lb-zlvl{font-family:var(--mono);font-size:11px;color:var(--muted);min-width:38px;text-align:center}
+  .lb-body{overflow:auto;padding:14px;background:#081525;flex:1;min-height:0;min-width:0;cursor:grab;display:flex;align-items:center;justify-content:center;overscroll-behavior:contain}
   .lb-body.grabbing{cursor:grabbing}
-  .lb-body img,.lb-body svg{display:block;width:100%;height:auto;max-width:none;margin:0 auto;border-radius:8px}
+  .lb-stage{display:flex;align-items:center;justify-content:center;min-width:100%;min-height:100%;width:max-content;height:max-content;flex:none}
+  .lb-body img,.lb-body svg{display:block;flex:none;max-width:none;max-height:none;margin:auto;border-radius:8px}
   .lb-loading{color:var(--muted);font-family:var(--mono);font-size:13px;padding:30px;text-align:center}
+  @media(max-width:600px){
+    .lb{padding:5px}
+    .lb-inner{width:100%;height:100%;max-height:none;border-radius:10px}
+    .lb-head{gap:5px;padding:7px 8px;min-height:43px}
+    .lb-head .t{font-size:11px;max-width:90px}
+    .lb-gallery,.lb-zoom{gap:3px}
+    .lb-zbtn{width:27px;height:28px;font-size:13px;border-radius:6px}
+    .lb-gallery .lb-zbtn{font-size:15px}
+    .lb-zlvl{font-size:10px;min-width:32px}
+    .lb-close{width:29px;height:29px;font-size:13px;border-radius:6px}
+    .lb-body{padding:6px}
+  }
 </style>
 </head>
 <body>
@@ -537,6 +567,10 @@
         <div>
           <h3>Beyond the screen — Ping Explorer</h3>
           <p>When I'm not building, I'm an explorer and cyclist chasing mountain roads and sunsets. “Explore the world, ping pong back” — the same curiosity that drives my code drives where I ride. It keeps me grounded, patient, and happy to keep learning.</p>
+          <a class="youtube-preview" href="https://youtu.be/aad3zE7H6pI" target="_blank" rel="noopener noreferrer" aria-label="Watch Ping Explorer on YouTube">
+            <span class="youtube-thumb"><img src="https://img.youtube.com/vi/aad3zE7H6pI/hqdefault.jpg" alt="Ping Explorer YouTube video thumbnail" loading="lazy"></span>
+            <span class="youtube-meta"><strong>Watch on YouTube</strong><span>Ping Explorer · Open video ↗</span></span>
+          </a>
         </div>
       </div>
     </div>
@@ -567,9 +601,17 @@
     </div>
   </section>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Architecture diagram">
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Architecture diagram gallery">
   <div class="lb-inner">
-    <div class="lb-head"><span class="t" id="lbTitle">Architecture diagram</span><div class="lb-zoom"><button class="lb-zbtn" id="lbOut" aria-label="Zoom out">−</button><span class="lb-zlvl" id="lbZlvl">100%</span><button class="lb-zbtn" id="lbIn" aria-label="Zoom in">+</button><button class="lb-zbtn" id="lbReset" aria-label="Reset zoom" title="Reset view">⟳</button></div><button class="lb-close" id="lbClose" aria-label="Close diagram">✕</button></div>
+    <div class="lb-head">
+      <span class="t" id="lbTitle">Architecture diagram</span>
+      <div class="lb-gallery" aria-label="Diagram navigation">
+        <button class="lb-zbtn" id="lbPrev" aria-label="Previous diagram" title="Previous diagram">‹</button>
+        <button class="lb-zbtn" id="lbNext" aria-label="Next diagram" title="Next diagram">›</button>
+      </div>
+      <div class="lb-zoom"><button class="lb-zbtn" id="lbOut" aria-label="Zoom out">−</button><span class="lb-zlvl" id="lbZlvl">Fit</span><button class="lb-zbtn" id="lbIn" aria-label="Zoom in">+</button><button class="lb-zbtn" id="lbReset" aria-label="Fit to window" title="Fit to window">⟳</button></div>
+      <button class="lb-close" id="lbClose" aria-label="Close diagram">✕</button>
+    </div>
     <div class="lb-body" id="lbBody"></div>
   </div>
 </div>
@@ -704,50 +746,88 @@
   window.addEventListener('scroll',hideTip,{passive:true});
   document.addEventListener('click',function(){if(tipFor)hideTip();});
 
-  // ---- architecture lightbox ----
+  // ---- responsive architecture viewer + gallery ----
   var lb=document.getElementById('lb'),lbBody=document.getElementById('lbBody'),lbTitle=document.getElementById('lbTitle');
-  var lbZoom=1, lbZlvl=document.getElementById('lbZlvl');
+  var lbZoom=1,lbFit=1,lbZlvl=document.getElementById('lbZlvl'),lbStage=null,lbCurrent=0;
+  var diagramItems=Array.prototype.slice.call(document.querySelectorAll('[data-diagram]')).map(function(el){
+    return {src:el.getAttribute('data-diagram'),title:el.getAttribute('data-diagram-title')||'Project overview'};
+  });
   function lbMedia(){return lbBody.querySelector('svg,img');}
-  function applyZoom(){var m=lbMedia();if(m){m.style.width=(100*lbZoom)+'%';}lbZlvl.textContent=Math.round(lbZoom*100)+'%';}
-  function setZoom(z){lbZoom=Math.min(6,Math.max(1,z));applyZoom();}
-  function resetZoom(){lbZoom=1;applyZoom();lbBody.scrollTo(0,0);}
-  function openLB(src,title){
-    lbTitle.textContent=title||'Project overview';
-    lb.classList.add('on');document.body.style.overflow='hidden';lbZoom=1;lbZlvl.textContent='100%';
+  function mediaRatio(m){
+    if(m&&m.tagName.toLowerCase()==='svg'){
+      var vb=m.getAttribute('viewBox');
+      if(vb){var v=vb.trim().split(/[ ,]+/).map(Number);if(v.length===4&&v[2]>0&&v[3]>0)return v[2]/v[3];}
+      var w=parseFloat(m.getAttribute('width')),h=parseFloat(m.getAttribute('height'));if(w>0&&h>0)return w/h;
+    }
+    if(m&&m.naturalWidth&&m.naturalHeight)return m.naturalWidth/m.naturalHeight;
+    return 1.6;
+  }
+  function renderZoom(keepCenter){
+    var m=lbMedia();if(!m)return;
+    var bodyW=Math.max(100,lbBody.clientWidth-28),bodyH=Math.max(100,lbBody.clientHeight-28),ratio=mediaRatio(m);
+    lbFit=Math.min(bodyW,bodyH*ratio);
+    var fitH=lbFit/ratio,w=lbFit*lbZoom,h=fitH*lbZoom;
+    var oldW=parseFloat(m.style.width)||lbFit,oldH=parseFloat(m.style.height)||fitH;
+    var centerX=(lbBody.scrollLeft+lbBody.clientWidth/2)/Math.max(1,oldW);
+    var centerY=(lbBody.scrollTop+lbBody.clientHeight/2)/Math.max(1,oldH);
+    if(!lbStage){lbStage=document.createElement('div');lbStage.className='lb-stage';lbBody.innerHTML='';lbStage.appendChild(m);lbBody.appendChild(lbStage);}
+    m.style.width=w+'px';m.style.height=h+'px';m.style.maxWidth='none';m.style.maxHeight='none';
+    lbStage.style.width=Math.max(lbBody.clientWidth,w)+'px';lbStage.style.height=Math.max(lbBody.clientHeight,h)+'px';
+    lbZlvl.textContent=Math.round(lbZoom*100)+'%';
+    if(keepCenter){lbBody.scrollLeft=Math.max(0,centerX*w-lbBody.clientWidth/2);lbBody.scrollTop=Math.max(0,centerY*h-lbBody.clientHeight/2);}
+    else{lbBody.scrollLeft=Math.max(0,(w-lbBody.clientWidth)/2);lbBody.scrollTop=Math.max(0,(h-lbBody.clientHeight)/2);}
+  }
+  function setZoom(z){var old=lbZoom;lbZoom=Math.min(5,Math.max(1,z));if(old!==lbZoom)renderZoom(true);}
+  function resetZoom(){lbZoom=1;renderZoom(false);}
+  function showDiagram(index){
+    if(!diagramItems.length)return;
+    lbCurrent=(index+diagramItems.length)%diagramItems.length;
+    var item=diagramItems[lbCurrent];lbTitle.textContent=item.title;lbZoom=1;lbZlvl.textContent='Fit';lbStage=null;
+    lbBody.innerHTML='<p class="lb-loading">Loading diagram…</p>';
+    var src=item.src;
     if(/\.svg(\?|$)/i.test(src)){
-      lbBody.innerHTML='<p class="lb-loading">Loading diagram…</p>';
-      fetch(src).then(function(r){return r.text();}).then(function(t){
-        lbBody.innerHTML=t;
-        var s=lbBody.querySelector('svg');
-        if(s){s.removeAttribute('width');s.removeAttribute('height');s.style.height='auto';s.style.display='block';}
-        resetZoom();
-      }).catch(function(){lbBody.innerHTML='<img src="'+src+'" alt="'+(title||'diagram')+'">';resetZoom();});
-    } else {
-      lbBody.innerHTML='<img src="'+src+'" alt="'+(title||'diagram')+'">';resetZoom();
+      fetch(src).then(function(r){if(!r.ok)throw new Error('Could not load SVG');return r.text();}).then(function(t){
+        lbBody.innerHTML=t;var svg=lbBody.querySelector('svg');if(!svg)throw new Error('SVG element missing');
+        svg.removeAttribute('width');svg.removeAttribute('height');svg.style.display='block';renderZoom(false);
+      }).catch(function(){lbBody.innerHTML='<img src="'+src+'" alt="Architecture diagram">';var im=lbBody.querySelector('img');im.onload=function(){lbStage=null;renderZoom(false);};});
+    }else{
+      lbBody.innerHTML='<img src="'+src+'" alt="'+item.title.replace(/"/g,'&quot;')+'">';var im=lbBody.querySelector('img');im.onload=function(){lbStage=null;renderZoom(false);};
     }
   }
-  function closeLB(){lb.classList.remove('on');lbBody.innerHTML='';document.body.style.overflow='';lbZoom=1;}
-  document.querySelectorAll('[data-diagram]').forEach(function(el){
-    el.addEventListener('click',function(){openLB(el.getAttribute('data-diagram'),el.getAttribute('data-diagram-title'));});
-  });
+  function openLB(src,title){
+    var idx=diagramItems.findIndex(function(x){return x.src===src&&(!title||x.title===title);});
+    if(idx<0)idx=diagramItems.findIndex(function(x){return x.src===src;});
+    if(idx<0){diagramItems.push({src:src,title:title||'Project overview'});idx=diagramItems.length-1;}
+    lb.classList.add('on');document.body.style.overflow='hidden';showDiagram(idx);
+  }
+  function closeLB(){lb.classList.remove('on');lbBody.innerHTML='';lbStage=null;document.body.style.overflow='';lbZoom=1;}
+  document.querySelectorAll('[data-diagram]').forEach(function(el){el.addEventListener('click',function(){openLB(el.getAttribute('data-diagram'),el.getAttribute('data-diagram-title'));});});
   lb.addEventListener('click',function(e){if(e.target===lb)closeLB();});
   document.getElementById('lbClose').addEventListener('click',closeLB);
+  document.getElementById('lbPrev').addEventListener('click',function(){showDiagram(lbCurrent-1);});
+  document.getElementById('lbNext').addEventListener('click',function(){showDiagram(lbCurrent+1);});
   document.getElementById('lbIn').addEventListener('click',function(){setZoom(lbZoom*1.25);});
   document.getElementById('lbOut').addEventListener('click',function(){setZoom(lbZoom/1.25);});
   document.getElementById('lbReset').addEventListener('click',resetZoom);
-  // scroll to zoom the diagram only (never the page)
+  // Wheel zoom is local to the viewer; keep the diagram's aspect ratio and centre the zoom around the viewport.
   lbBody.addEventListener('wheel',function(e){if(!lb.classList.contains('on'))return;e.preventDefault();setZoom(lbZoom*(e.deltaY<0?1.12:1/1.12));},{passive:false});
-  // drag to pan when zoomed
-  var dragging=false,sx,sy,sl,st;
-  lbBody.addEventListener('mousedown',function(e){dragging=true;lbBody.classList.add('grabbing');sx=e.clientX;sy=e.clientY;sl=lbBody.scrollLeft;st=lbBody.scrollTop;e.preventDefault();});
+  // Pointer drag pans only when the diagram is larger than the fitted viewport.
+  var dragging=false,sx=0,sy=0,sl=0,st=0;
+  lbBody.addEventListener('mousedown',function(e){if(lbZoom<=1)return;dragging=true;lbBody.classList.add('grabbing');sx=e.clientX;sy=e.clientY;sl=lbBody.scrollLeft;st=lbBody.scrollTop;e.preventDefault();});
   window.addEventListener('mousemove',function(e){if(!dragging)return;lbBody.scrollLeft=sl-(e.clientX-sx);lbBody.scrollTop=st-(e.clientY-sy);});
   window.addEventListener('mouseup',function(){dragging=false;lbBody.classList.remove('grabbing');});
+  lbBody.addEventListener('touchstart',function(e){if(lbZoom<=1||e.touches.length!==1)return;dragging=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY;sl=lbBody.scrollLeft;st=lbBody.scrollTop;},{passive:true});
+  lbBody.addEventListener('touchmove',function(e){if(!dragging||e.touches.length!==1)return;lbBody.scrollLeft=sl-(e.touches[0].clientX-sx);lbBody.scrollTop=st-(e.touches[0].clientY-sy);},{passive:true});
+  lbBody.addEventListener('touchend',function(){dragging=false;});
+  window.addEventListener('resize',function(){if(lb.classList.contains('on')){lbZoom=1;renderZoom(false);}});
   document.addEventListener('keydown',function(e){
     if(!lb.classList.contains('on'))return;
     if(e.key==='Escape'){closeLB();hideTip();}
     else if(e.key==='+'||e.key==='='){setZoom(lbZoom*1.25);}
     else if(e.key==='-'){setZoom(lbZoom/1.25);}
     else if(e.key==='0'){resetZoom();}
+    else if(e.key==='ArrowLeft'){showDiagram(lbCurrent-1);}
+    else if(e.key==='ArrowRight'){showDiagram(lbCurrent+1);}
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape')hideTip();});
 </script>
