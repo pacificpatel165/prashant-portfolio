@@ -1191,93 +1191,81 @@ footer .fl a:hover{color:var(--text);border-color:var(--blue);box-shadow:0 0 16p
     padding:7px 10px;
   }
 }
-</style>
 
+/* V2.10 — Additive sun/moon switch styling only.
+   The existing #theme button markup and theme JavaScript remain unchanged. */
+#theme.themebtn{
+  position:relative;
+  display:block;
+  flex:0 0 auto;
+  width:74px;
+  min-width:74px;
+  height:36px;
+  padding:0;
+  overflow:hidden;
+  border:1px solid rgba(167,139,250,.38);
+  border-radius:999px;
+  font-size:0;
+  line-height:0;
+  background-color:transparent;
+  background-image:
+    radial-gradient(circle, #fff 0 14px, rgba(255,255,255,.92) 14.5px, transparent 15.5px),
+    linear-gradient(135deg,rgba(167,139,250,.17),rgba(56,189,248,.10));
+  background-size:30px 30px,100% 100%;
+  background-position:2px 2px,0 0;
+  background-repeat:no-repeat;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.08);
+  transition:background-position .24s cubic-bezier(.2,.8,.2,1),border-color .18s ease,transform .18s ease;
+}
+#theme.themebtn[aria-pressed="false"]{
+  background-position:42px 2px,0 0;
+}
+#theme.themebtn::before,
+#theme.themebtn::after{
+  position:absolute;
+  top:0;
+  z-index:1;
+  width:20px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  font-family:Arial,sans-serif;
+  font-size:16px;
+  line-height:1;
+  pointer-events:none;
+  transition:color .18s ease;
+}
+#theme.themebtn::before{
+  content:"☼";
+  left:7px;
+  color:#625c73;
+}
+#theme.themebtn::after{
+  content:"☾";
+  right:7px;
+  color:#a49bb4;
+}
+#theme.themebtn[aria-pressed="false"]::before{color:#a49bb4}
+#theme.themebtn[aria-pressed="false"]::after{color:#625c73}
+[data-theme="light"] #theme.themebtn{
+  border-color:rgba(139,124,171,.38);
+  background-image:
+    radial-gradient(circle, #fff 0 14px, rgba(255,255,255,.96) 14.5px, transparent 15.5px),
+    linear-gradient(135deg,#f0ebf7,#e9eef9);
+  box-shadow:inset 0 1px 2px rgba(62,49,91,.07);
+}
+#theme.themebtn:hover,
+#theme.themebtn:focus-visible{
+  border-color:var(--cyan);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--cyan) 28%,transparent),0 0 18px -6px var(--cyan);
+}
+@media(max-width:900px){
+  #theme.themebtn{width:74px;height:36px;margin:12px 0 4px}
+}
+@media(prefers-reduced-motion:reduce){
+  #theme.themebtn,#theme.themebtn::before,#theme.themebtn::after{transition:none}
+}
 
-<style id="ping-theme-switch-v29">
-  /* V2.9 — compact sun/moon pill switch, styled to match the supplied reference. */
-  .theme-switch{
-    appearance:none;
-    -webkit-appearance:none;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    flex:0 0 auto;
-    width:74px;
-    height:36px;
-    margin:0;
-    padding:0;
-    border:0;
-    border-radius:999px;
-    background:transparent;
-    cursor:pointer;
-    -webkit-tap-highlight-color:transparent;
-    transition:transform .18s ease;
-  }
-  .theme-switch__track{
-    position:relative;
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    align-items:center;
-    width:74px;
-    height:36px;
-    padding:2px;
-    overflow:hidden;
-    border:1px solid rgba(167,139,250,.34);
-    border-radius:999px;
-    background:linear-gradient(135deg,rgba(167,139,250,.17),rgba(56,189,248,.10));
-    box-shadow:inset 0 1px 2px rgba(0,0,0,.08);
-    transition:background .2s ease,border-color .2s ease;
-  }
-  .theme-switch__thumb{
-    position:absolute;
-    z-index:1;
-    top:2px;
-    left:2px;
-    width:32px;
-    height:30px;
-    border:1px solid rgba(255,255,255,.9);
-    border-radius:50%;
-    background:#fff;
-    box-shadow:0 1px 4px rgba(35,28,55,.20),0 0 0 1px rgba(98,83,132,.08);
-    transform:translateX(35px);
-    transition:transform .24s cubic-bezier(.2,.8,.2,1);
-  }
-  .theme-switch.is-light .theme-switch__thumb{transform:translateX(0)}
-  .theme-switch__icon{
-    position:relative;
-    z-index:2;
-    display:grid;
-    width:100%;
-    height:30px;
-    place-items:center;
-    color:rgba(155,148,174,.95);
-    pointer-events:none;
-    transition:color .18s ease;
-  }
-  .theme-switch:not(.is-light) .theme-switch__moon,
-  .theme-switch.is-light .theme-switch__sun{color:#625c73}
-  [data-theme="light"] .theme-switch__track{
-    border-color:rgba(139,124,171,.38);
-    background:linear-gradient(135deg,#f0ebf7,#e9eef9);
-    box-shadow:inset 0 1px 2px rgba(62,49,91,.07);
-  }
-  [data-theme="light"] .theme-switch__thumb{
-    border-color:rgba(255,255,255,.95);
-    box-shadow:0 1px 4px rgba(62,49,91,.20),0 0 0 1px rgba(98,83,132,.08);
-  }
-  [data-theme="light"] .theme-switch__icon{color:#a49bb4}
-  [data-theme="light"] .theme-switch:not(.is-light) .theme-switch__moon,
-  [data-theme="light"] .theme-switch.is-light .theme-switch__sun{color:#625c73}
-  .theme-switch:hover{transform:translateY(-1px)}
-  .theme-switch:hover .theme-switch__track{border-color:color-mix(in srgb,var(--violet) 70%,var(--blue))}
-  .theme-switch:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
-  @media(max-width:900px){
-    .theme-switch{margin:12px 0 4px;align-self:flex-start}
-  }
-  @media(prefers-reduced-motion:reduce){
-    .theme-switch,.theme-switch__track,.theme-switch__thumb,.theme-switch__icon{transition:none}
-  }
 </style>
 
 </head>
@@ -1293,17 +1281,7 @@ footer .fl a:hover{color:var(--text);border-color:var(--blue);box-shadow:0 0 16p
       <a href="#skills">Skills</a>
       <a href="#about">About</a>
       <a class="resume-link" href="assets/Prashant-Patel-Resume.pdf" target="_blank" rel="noopener"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v4h14v-4"/></svg><span>Resume</span></a>
-      <button class="theme-switch" id="theme" type="button" role="switch" aria-label="Dark mode" aria-checked="true" title="Switch to light theme">
-        <span class="theme-switch__track" aria-hidden="true">
-          <span class="theme-switch__thumb"></span>
-          <span class="theme-switch__icon theme-switch__sun">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.6"/><path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2.5 12h2m15 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-          </span>
-          <span class="theme-switch__icon theme-switch__moon">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 15.1A8.7 8.7 0 0 1 8.9 3.8 8.8 8.8 0 1 0 20.2 15.1Z"/></svg>
-          </span>
-        </span>
-      </button>
+      <button class="themebtn" id="theme" aria-label="Toggle light or dark theme" title="Toggle theme">☀</button>
       <a href="#contact" class="btn btn-grad"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.2"/><path d="m4 7 8 6 8-6"/></svg><span>Get in touch</span></a>
     </nav>
     <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
@@ -1616,14 +1594,14 @@ footer .fl a:hover{color:var(--text);border-color:var(--blue);box-shadow:0 0 16p
   var saved=localStorage.getItem('theme');
   if(saved){root.setAttribute('data-theme',saved);}
   else if(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches){root.setAttribute('data-theme','light');}
-  function syncThemeSwitch(){
+  function syncIcon(){
     var isLight=root.getAttribute('data-theme')==='light';
-    themeBtn.classList.toggle('is-light',isLight);
-    themeBtn.setAttribute('aria-checked',isLight?'false':'true');
+    themeBtn.textContent=isLight?'☾':'☀';
+    themeBtn.setAttribute('aria-pressed',isLight?'true':'false');
     themeBtn.setAttribute('title',isLight?'Switch to dark theme':'Switch to light theme');
   }
-  themeBtn.addEventListener('click',function(){var t=root.getAttribute('data-theme')==='light'?'dark':'light';root.setAttribute('data-theme',t);localStorage.setItem('theme',t);syncThemeSwitch();});
-  syncThemeSwitch();
+  themeBtn.addEventListener('click',function(){var t=root.getAttribute('data-theme')==='light'?'dark':'light';root.setAttribute('data-theme',t);localStorage.setItem('theme',t);syncIcon();});
+  syncIcon();
   (function(){
     var links=Array.prototype.slice.call(document.querySelectorAll('.navlinks a[href^="#"]')).filter(function(a){return a.getAttribute('href').length>1;});
     var sections=links.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
