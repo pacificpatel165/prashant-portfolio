@@ -231,7 +231,14 @@
   .youtube-meta{min-width:0}
   .youtube-meta strong{display:block;color:var(--text);font-size:13px}
   .youtube-meta span{display:block;color:var(--muted);font:11px var(--mono);margin-top:3px}
-  @media(max-width:620px){.youtube-preview{margin-left:auto;margin-right:auto;text-align:left}.youtube-thumb{flex-basis:124px}}
+  .explorer-media-row{display:grid;grid-template-columns:minmax(250px,1.2fr) repeat(2,minmax(0,.85fr));grid-auto-rows:104px;align-items:stretch;gap:16px;margin-top:16px}
+  .explorer-media-row .youtube-preview{margin-top:0;max-width:none;width:100%;height:100%;min-width:0;align-self:stretch}
+  .explorer-media-row .youtube-thumb{flex-basis:42%;min-width:0}
+  .explorer-photo{appearance:none;display:block;width:100%;height:100%;min-width:0;min-height:0;aspect-ratio:auto;padding:0;overflow:hidden;border:1px solid var(--line2);border-radius:12px;background:var(--glass);cursor:zoom-in;transition:border-color .18s,transform .18s,box-shadow .18s}
+  .explorer-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+  .explorer-photo:hover,.explorer-photo:focus-visible{border-color:var(--pink);transform:translateY(-2px);box-shadow:0 8px 22px -12px rgba(0,0,0,.55)}
+  @media(max-width:900px){.explorer-media-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.explorer-media-row .youtube-preview{grid-column:1/-1}.explorer-media-row .youtube-thumb{flex-basis:142px}}
+  @media(max-width:620px){.explorer-media-row{justify-content:center;gap:14px}.explorer-media-row .youtube-preview{margin-left:0;margin-right:0;text-align:left}.explorer-media-row .youtube-thumb{flex-basis:124px}}
 
   /* contact */
   .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:38px}
@@ -1526,10 +1533,18 @@ footer .fl a:hover{color:var(--text);border-color:var(--blue);box-shadow:0 0 16p
         <div>
           <h3>Beyond the screen — Ping Explorer</h3>
           <p>When I'm not building, I'm an explorer and cyclist chasing mountain roads and sunsets. “Explore the world, ping pong back” — the same curiosity that drives my code drives where I ride. It keeps me grounded, patient, and happy to keep learning.</p>
-          <a class="youtube-preview" href="https://youtu.be/aad3zE7H6pI" target="_blank" rel="noopener noreferrer" aria-label="Watch Ping Explorer on YouTube">
-            <span class="youtube-thumb"><img src="https://img.youtube.com/vi/aad3zE7H6pI/hqdefault.jpg" alt="Ping Explorer YouTube video thumbnail" loading="lazy"></span>
-            <span class="youtube-meta"><strong>Watch on YouTube</strong><span>Ping Explorer · Open video ↗</span></span>
-          </a>
+          <div class="explorer-media-row">
+            <a class="youtube-preview" href="https://youtu.be/aad3zE7H6pI" target="_blank" rel="noopener noreferrer" aria-label="Watch Ping Explorer on YouTube">
+              <span class="youtube-thumb"><img src="https://img.youtube.com/vi/aad3zE7H6pI/hqdefault.jpg" alt="Ping Explorer YouTube video thumbnail" loading="lazy"></span>
+              <span class="youtube-meta"><strong>Watch on YouTube</strong><span>Ping Explorer · Open video ↗</span></span>
+            </a>
+            <button type="button" class="explorer-photo" data-diagram="assets/ping-explorer-ride.webp" data-diagram-title="Ping Explorer — Bicycle by the mustard fields at sunset" aria-label="Open full-size bicycle sunset photo">
+              <img src="assets/ping-explorer-ride.webp" alt="Bicycle beside lush green crop fields at sunset" loading="lazy" width="1448" height="1086">
+            </button>
+            <button type="button" class="explorer-photo" data-diagram="assets/ping-explorer-ride-handlebar.webp" data-diagram-title="Ping Explorer — Handlebar view across the mustard fields" aria-label="Open full-size handlebar view photo">
+              <img src="assets/ping-explorer-ride-handlebar.webp" alt="Cyclist's view across green crop fields at sunset" loading="lazy" width="1448" height="1086">
+            </button>
+          </div>
         </div>
       </div>
     </div>
