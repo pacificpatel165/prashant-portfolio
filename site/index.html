@@ -819,10 +819,12 @@ footer .fl a:hover{color:var(--text);border-color:var(--blue);box-shadow:0 0 16p
   .quote{--card-accent:var(--pink);}
   .beyond{--card-accent:var(--blue);}
   .youtube-preview{--card-accent:var(--pink);}
+  .explorer-photo{--card-accent:var(--pink);transition:border-color .18s,box-shadow .18s,transform .18s;}
   .portrait{--card-accent:var(--cyan);transition:border-color .18s,box-shadow .18s;}
   .quote:hover,.quote:focus-within,
   .beyond:hover,.beyond:focus-within,
   .youtube-preview:hover,.youtube-preview:focus-within,
+  .explorer-photo:hover,.explorer-photo:focus-visible,
   .portrait:hover,.portrait:focus-within{
     border-color:var(--card-accent) !important;
     outline:1.5px solid var(--card-accent);
@@ -855,6 +857,8 @@ footer .fl a:hover{color:var(--text);border-color:var(--blue);box-shadow:0 0 16p
   [data-theme="light"] .beyond:focus-within,
   [data-theme="light"] .youtube-preview:hover,
   [data-theme="light"] .youtube-preview:focus-within,
+  [data-theme="light"] .explorer-photo:hover,
+  [data-theme="light"] .explorer-photo:focus-visible,
   [data-theme="light"] .portrait:hover,
   [data-theme="light"] .portrait:focus-within{
     box-shadow:
@@ -864,7 +868,7 @@ footer .fl a:hover{color:var(--text);border-color:var(--blue);box-shadow:0 0 16p
   }
 
   @media(prefers-reduced-motion:reduce){
-    .fact,.portrait{transition:none}
+    .fact,.portrait,.explorer-photo{transition:none}
   }
 </style>
 
