@@ -1,5 +1,5 @@
 /*
-  USEFUL LINKS: edit this file to change the "Useful links" section.
+  USEFUL LINKS: edit this file to change the Useful links page (links.html).
 
   To add a website, copy one { ... } line, paste it in, and change the text:
     name      what visitors see
@@ -7,10 +7,9 @@
     note      one short line on why it is useful (optional)
     category  links with the same category are grouped together
 
-  Keep the comma at the end of each line. If the list is empty,
-  the section and its menu item hide themselves.
+  Keep the comma at the end of each line.
 
-  This site is public, so do not put private or admin addresses here.
+  This page is public, so do not put private or admin addresses here.
 */
 window.USEFUL_LINKS = [
   { name: "Cyber Security Roadmap", url: "https://roadmap.sh/cyber-security", note: "Step-by-step map of what to learn in cyber security.", category: "Cyber security" },
