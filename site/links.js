@@ -13,7 +13,14 @@
   This site is public, so do not put private or admin addresses here.
 */
 window.USEFUL_LINKS = [
-  { name: "GitDiagram", url: "https://gitdiagram.com", note: "Turns a GitHub repo into an architecture diagram.", category: "Developer tools" },
-  { name: "Cloudflare Workers static assets", url: "https://developers.cloudflare.com/workers/static-assets/", note: "Docs for the free hosting this site runs on.", category: "Developer tools" },
-  { name: "NotebookLM", url: "https://notebooklm.google.com", note: "Turns notes and documents into summaries and visuals.", category: "AI and learning" },
+  { name: "Cyber Security Roadmap", url: "https://roadmap.sh/cyber-security", note: "Step-by-step map of what to learn in cyber security.", category: "Cyber security" },
+  { name: "CyberChef", url: "https://gchq.github.io/CyberChef/", note: "Encode, decode, encrypt and analyse data in the browser.", category: "Cyber security" },
+
+  { name: "ExplainShell", url: "https://explainshell.com/", note: "Paste a shell command to see what each part does.", category: "Command line and Git" },
+  { name: "Crontab Guru", url: "https://crontab.guru/", note: "Write and check cron schedules in plain English.", category: "Command line and Git" },
+  { name: "Learn Git Branching", url: "https://learngitbranching.js.org/", note: "Learn Git visually with interactive exercises.", category: "Command line and Git" },
+
+  { name: "DevDocs", url: "https://devdocs.io/", note: "Many API docs in one fast, searchable place.", category: "Developer tools" },
+  { name: "regex101", url: "https://regex101.com/", note: "Build, test and understand regular expressions.", category: "Developer tools" },
+  { name: "JSON Crack", url: "https://jsoncrack.com/", note: "Turns JSON into an interactive diagram.", category: "Developer tools" },
 ];
