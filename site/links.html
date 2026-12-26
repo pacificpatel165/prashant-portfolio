@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Useful links — Prashant Patel</title>
+<meta name="description" content="Free websites for developers and learners, collected by Prashant Patel.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.1.0/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.1.0/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.1.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5.1.0/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5.1.0/600.css">
+<script>
+  // Same saved theme as the main page, applied before the page is drawn.
+  (function(){
+    var t=null;try{t=localStorage.getItem('theme');}catch(e){}
+    if(!t)t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+  })();
+</script>
+<style>
+  :root{
+    --bg:#080e19;--card:#111f31;--line:rgba(166,190,222,.13);--line2:rgba(166,190,222,.3);
+    --text:#f3f7fd;--body:#c0ccda;
+    --cyan:#55dfca;--blue:#66bfff;--violet:#b7a0ff;--pink:#f18bc7;--amber:#f3c66b;
+    --grad:linear-gradient(112deg,#55dfca 0%,#66bfff 52%,#b7a0ff 100%);--ink:white;
+    --disp:'Space Grotesk',system-ui,sans-serif;
+    --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+    color-scheme:dark;
+  }
+  [data-theme="light"]{
+    --bg:#f4f6fb;--card:#ffffff;--line:rgba(35,55,88,.10);--line2:rgba(35,55,88,.3);
+    --text:#17243a;--body:#4b5b72;
+    --cyan:#078f83;--blue:#167fbd;--violet:#7657c8;--pink:#c64d91;--amber:#b77b16;
+    --grad:linear-gradient(112deg,#078f83 0%,#167fbd 52%,#7657c8 100%);--ink:black;
+    color-scheme:light;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{background:var(--bg);color:var(--body);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:70px}
+  .back{display:flex;align-items:center;gap:9px;font-family:var(--disp);font-weight:700;font-size:17px;color:var(--text)}
+  .back .blip{width:10px;height:10px;border-radius:50%;background:var(--grad)}
+  .back:hover{color:var(--blue)}
+  #theme{width:44px;height:42px;border-radius:12px;border:1px solid var(--violet);background:var(--card);color:var(--text);font-size:19px;cursor:pointer}
+  #theme:hover{border-color:var(--cyan)}
+  main.wrap{padding-top:56px;padding-bottom:80px}
+  h1{font-family:var(--disp);font-weight:700;color:var(--text);font-size:clamp(32px,5vw,46px);line-height:1.15;letter-spacing:-.02em}
+  .sub{margin-top:10px;font-size:17px;max-width:60ch}
+  .find{margin-top:28px;max-width:420px}
+  .find label{display:block;font-weight:600;font-size:14px;color:var(--text);margin-bottom:7px}
+  .find input{width:100%;padding:12px 15px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--text);font:inherit;font-size:16px}
+  .find input:focus{outline:2px solid var(--blue);outline-offset:1px}
+  #none{margin-top:32px}
+  .group{--lc:var(--cyan);margin-top:38px}
+  .group h2{font-family:var(--disp);color:var(--text);font-size:19px;font-weight:600;margin-bottom:14px}
+  .grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+  .grid li{display:flex}
+  .card{display:flex;flex-direction:column;gap:6px;width:100%;padding:18px 20px;background:var(--card);border:1px solid color-mix(in srgb,var(--lc) 45%,var(--line));border-radius:14px;transition:border-color .18s,box-shadow .18s,transform .18s}
+  .card strong{color:var(--text);font-family:var(--disp);font-size:16.5px;font-weight:600}
+  .note{font-size:14.5px}
+  .host{margin-top:auto;padding-top:6px;font-family:var(--mono);font-size:12.5px;color:color-mix(in srgb,var(--lc) 78%,var(--ink));overflow-wrap:anywhere}
+  .card:hover,.card:focus-visible{border-color:var(--lc);transform:translateY(-2px);box-shadow:0 0 0 1px var(--lc),0 20px 40px -18px color-mix(in srgb,var(--lc) 80%,transparent),0 0 24px -9px color-mix(in srgb,var(--lc) 60%,transparent)}
+  @media(prefers-reduced-motion:reduce){.card,.card:hover{transition:none;transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="back" href="./"><span class="blip"></span>Prashant Patel</a>
+    <button id="theme" type="button" aria-label="Switch between light and dark theme"></button>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Useful links</h1>
+  <p class="sub">Handy websites for learning and building, for me and anyone else who needs them.</p>
+  <div class="find">
+    <label for="q">Search links</label>
+    <input id="q" type="search" autocomplete="off" placeholder="regex, git, security">
+  </div>
+  <p id="none" role="status" hidden>No links match that search.</p>
+  <div id="groups"></div>
+  <noscript><p class="sub">Turn on JavaScript to see the links.</p></noscript>
+</main>
+<script src="links.js"></script>
+<script>
+  (function(){
+    var root=document.documentElement,btn=document.getElementById('theme');
+    function icon(){btn.textContent=root.getAttribute('data-theme')==='light'?'☾':'☀';}
+    btn.addEventListener('click',function(){
+      var t=root.getAttribute('data-theme')==='light'?'dark':'light';
+      root.setAttribute('data-theme',t);try{localStorage.setItem('theme',t);}catch(e){}icon();
+    });
+    icon();
+
+    function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;}
+    var accents=['cyan','pink','amber','violet','blue'],groups=[],byName=new Map(),box=document.getElementById('groups');
+    (window.USEFUL_LINKS||[]).forEach(function(item){
+      if(!item||!item.name||!/^https?:\/\//i.test(item.url||''))return;
+      var cat=item.category||'Other',g=byName.get(cat);
+      if(!g){
+        g={node:el('section','group'),list:el('ul','grid'),cards:[]};
+        g.node.style.setProperty('--lc','var(--'+accents[groups.length%accents.length]+')');
+        g.node.appendChild(el('h2','',cat));g.node.appendChild(g.list);
+        box.appendChild(g.node);byName.set(cat,g);groups.push(g);
+      }
+      var li=el('li'),a=el('a','card');
+      a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';
+      a.appendChild(el('strong','',item.name));
+      if(item.note)a.appendChild(el('span','note',item.note));
+      a.appendChild(el('span','host',a.hostname.replace(/^www\./,'')+' ↗'));
+      li.appendChild(a);g.list.appendChild(li);
+      g.cards.push({node:li,text:[item.name,item.note,cat].join(' ').toLowerCase()});
+    });
+
+    document.getElementById('q').addEventListener('input',function(){
+      var words=this.value.toLowerCase().split(/\s+/).filter(Boolean),total=0;
+      groups.forEach(function(g){
+        var shown=0;
+        g.cards.forEach(function(c){
+          var ok=words.every(function(w){return c.text.indexOf(w)>-1;});
+          c.node.hidden=!ok;if(ok)shown++;
+        });
+        g.node.hidden=!shown;total+=shown;
+      });
+      document.getElementById('none').hidden=total>0;
+    });
+  })();
+</script>
+</body>
+</html>
