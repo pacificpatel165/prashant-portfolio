@@ -57,8 +57,19 @@
   .find input{width:100%;padding:12px 15px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--text);font:inherit;font-size:16px}
   .find input:focus{outline:2px solid var(--blue);outline-offset:1px}
   #none{margin-top:32px}
-  .group{--lc:var(--cyan);margin-top:38px}
-  .group h2{font-family:var(--disp);color:var(--text);font-size:19px;font-weight:600;margin-bottom:14px}
+  #toggleAll{margin-top:22px;padding:9px 16px;border-radius:10px;border:1px solid var(--line2);background:none;color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  #toggleAll:hover{border-color:var(--blue);color:var(--blue)}
+  #groups{margin-top:18px;display:grid;gap:12px}
+  .group{--lc:var(--cyan);border:1px solid color-mix(in srgb,var(--lc) 45%,var(--line));border-radius:16px;background:color-mix(in srgb,var(--lc) 5%,var(--bg))}
+  .group summary{display:flex;align-items:center;gap:12px;padding:16px 20px;cursor:pointer;list-style:none;border-radius:16px}
+  .group summary:focus-visible{outline-offset:-3px}
+  .group summary::-webkit-details-marker{display:none}
+  .group summary:hover{background:color-mix(in srgb,var(--lc) 10%,transparent)}
+  .group h2{font-family:var(--disp);color:var(--text);font-size:18px;font-weight:600}
+  .count{font-size:14px;color:color-mix(in srgb,var(--lc) 78%,var(--ink));font-weight:600}
+  .group summary::after{content:"";margin-left:auto;margin-right:4px;width:9px;height:9px;border-right:2px solid var(--lc);border-bottom:2px solid var(--lc);transform:rotate(45deg) translate(-2px,-2px);transition:transform .18s}
+  .group[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+  .group .grid{padding:8px 20px 20px}
   .grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
   .grid li{display:flex}
   .card{display:flex;flex-direction:column;gap:6px;width:100%;padding:18px 20px;background:var(--card);border:1px solid color-mix(in srgb,var(--lc) 45%,var(--line));border-radius:14px;transition:border-color .18s,box-shadow .18s,transform .18s}
@@ -66,7 +77,7 @@
   .note{font-size:14.5px}
   .host{margin-top:auto;padding-top:6px;font-family:var(--mono);font-size:12.5px;color:color-mix(in srgb,var(--lc) 78%,var(--ink));overflow-wrap:anywhere}
   .card:hover,.card:focus-visible{border-color:var(--lc);transform:translateY(-2px);box-shadow:0 0 0 1px var(--lc),0 20px 40px -18px color-mix(in srgb,var(--lc) 80%,transparent),0 0 24px -9px color-mix(in srgb,var(--lc) 60%,transparent)}
-  @media(prefers-reduced-motion:reduce){.card,.card:hover{transition:none;transform:none}}
+  @media(prefers-reduced-motion:reduce){.card,.card:hover{transition:none;transform:none}.group summary::after{transition:none}}
 </style>
 </head>
 <body>
@@ -84,6 +95,7 @@
     <input id="q" type="search" autocomplete="off" placeholder="regex, git, security">
   </div>
   <p id="none" role="status" hidden>No links match that search.</p>
+  <button id="toggleAll" type="button">Open all</button>
   <div id="groups"></div>
   <noscript><p class="sub">Turn on JavaScript to see the links.</p></noscript>
 </main>
@@ -104,9 +116,10 @@
       if(!item||!item.name||!/^https?:\/\//i.test(item.url||''))return;
       var cat=item.category||'Other',g=byName.get(cat);
       if(!g){
-        g={node:el('section','group'),list:el('ul','grid'),cards:[]};
+        g={node:el('details','group'),head:el('summary'),count:el('span','count'),list:el('ul','grid'),cards:[]};
         g.node.style.setProperty('--lc','var(--'+accents[groups.length%accents.length]+')');
-        g.node.appendChild(el('h2','',cat));g.node.appendChild(g.list);
+        g.head.appendChild(el('h2','',cat));g.head.appendChild(g.count);
+        g.node.appendChild(g.head);g.node.appendChild(g.list);
         box.appendChild(g.node);byName.set(cat,g);groups.push(g);
       }
       var li=el('li'),a=el('a','card');
@@ -118,17 +131,32 @@
       g.cards.push({node:li,text:[item.name,item.note,cat].join(' ').toLowerCase()});
     });
 
-    document.getElementById('q').addEventListener('input',function(){
-      var words=this.value.toLowerCase().split(/\s+/).filter(Boolean),total=0;
-      groups.forEach(function(g){
+    // Groups start closed. A search opens the groups that match; clearing it
+    // puts every group back the way the visitor left it.
+    var q=document.getElementById('q'),none=document.getElementById('none'),all=document.getElementById('toggleAll'),before=null;
+    function count(g,n){g.count.textContent=n+(n===1?' link':' links');}
+    function label(){all.textContent=groups.every(function(g){return g.node.open;})?'Close all':'Open all';}
+    groups.forEach(function(g){count(g,g.cards.length);g.node.addEventListener('toggle',label);});
+    all.hidden=groups.length<2;
+    all.addEventListener('click',function(){
+      var open=!groups.every(function(g){return g.node.open;});
+      groups.forEach(function(g){g.node.open=open;});label();
+    });
+    q.addEventListener('input',function(){
+      var words=q.value.toLowerCase().split(/\s+/).filter(Boolean),searching=words.length>0,total=0;
+      if(searching&&!before)before=groups.map(function(g){return g.node.open;});
+      groups.forEach(function(g,i){
         var shown=0;
         g.cards.forEach(function(c){
           var ok=words.every(function(w){return c.text.indexOf(w)>-1;});
           c.node.hidden=!ok;if(ok)shown++;
         });
-        g.node.hidden=!shown;total+=shown;
+        count(g,shown);g.node.hidden=!shown;
+        g.node.open=searching?shown>0:(before?before[i]:g.node.open);
+        total+=shown;
       });
-      document.getElementById('none').hidden=total>0;
+      if(!searching)before=null;
+      none.hidden=total>0;all.hidden=searching||groups.length<2;
     });
   })();
 </script>
