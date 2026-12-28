@@ -727,15 +727,23 @@ footer .fl a:hover{color:var(--text);border-color:var(--blue);box-shadow:0 0 16p
 
 /* Career journey: eight steps that climb from device work to cloud, AI and security. */
 .climb{--n:8;list-style:none;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px;align-items:end;margin-top:34px}
-.climb li{--c:var(--cyan);display:flex;flex-direction:column;gap:5px;padding:13px 11px;border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));border-top:3px solid var(--c);border-radius:12px;background:linear-gradient(color-mix(in srgb,var(--c) 15%,var(--card)),var(--card));min-height:calc(118px + var(--i)*16px)}
+.climb li{--c:var(--cyan);display:flex}
+.climb button{flex:1;min-width:0;font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;gap:5px;padding:13px 11px;border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));border-top:3px solid var(--c);border-radius:12px;background:linear-gradient(color-mix(in srgb,var(--c) 15%,var(--card)),var(--card));min-height:calc(118px + var(--i)*16px);transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
 .climb li:nth-child(1){--i:0}.climb li:nth-child(2){--i:1}.climb li:nth-child(3){--i:2;--c:var(--blue)}.climb li:nth-child(4){--i:3;--c:var(--blue)}
 .climb li:nth-child(5){--i:4;--c:var(--violet)}.climb li:nth-child(6){--i:5;--c:var(--violet)}.climb li:nth-child(7){--i:6;--c:var(--pink)}.climb li:nth-child(8){--i:7;--c:var(--amber)}
 .climb b{font-family:var(--disp);font-size:14.5px;line-height:1.25;color:var(--text)}
 .climb span{font-size:13px;line-height:1.4;color:var(--body)}
 @media(max-width:1023px){
   .climb{grid-template-columns:1fr;gap:7px}
-  .climb li{min-height:0;margin-left:calc(var(--i)*8px);border-top-width:1px;border-left:3px solid var(--c)}
+  .climb li{margin-left:calc(var(--i)*8px)}
+  .climb button{min-height:0;border-top-width:1px;border-left:3px solid var(--c)}
 }
+/* Glow in the card's own colour: soft on hover, strong once selected. */
+.climb button:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 0 22px -4px color-mix(in srgb,var(--c) 60%,transparent)}
+.climb button[aria-pressed="true"]{transform:translateY(-5px);border-color:var(--c);background:linear-gradient(color-mix(in srgb,var(--c) 42%,var(--card)),color-mix(in srgb,var(--c) 16%,var(--card)));box-shadow:0 0 0 1px var(--c),0 0 34px 2px color-mix(in srgb,var(--c) 60%,transparent)}
+.climb button[aria-pressed="true"] span{color:var(--text)}
+.climb button:focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:12px}
+@media(prefers-reduced-motion:reduce){.climb button{transition:none}.climb button:hover,.climb button[aria-pressed="true"]{transform:none}}
 /* Six menu items: tighten the bar just above the mobile breakpoint so it stays on one row. */
 @media(min-width:901px) and (max-width:1023px){.nav .row{gap:8px}.nav .navlinks{gap:4px}.nav .navlinks a{padding-left:8px;padding-right:8px;white-space:nowrap}.nav .brand{font-size:15px;white-space:nowrap}}
 </style>
@@ -1487,14 +1495,14 @@ footer .fl a:hover{color:var(--text);border-color:var(--blue);box-shadow:0 0 16p
       <div class="sechead"><span class="bar"></span><h2>Experience</h2></div>
       <p class="secsub">21+ years across VoIP, mobile streaming, carrier-grade Layer-2 &amp; fiber switching, and cloud network-management platforms. I started inside the device and moved up one layer at a time.</p>
       <ol class="climb" aria-label="Career journey, from embedded systems to cybersecurity">
-        <li><b>Embedded systems</b><span>SIP phone software at Aelix</span></li>
-        <li><b>Mobile &amp; VoIP</b><span>Qualcomm streaming, EXFO H.323 testing</span></li>
-        <li><b>Carrier Ethernet</b><span>TA5000 Layer-2 switching</span></li>
-        <li><b>Fiber technology</b><span>GPON, XGS-PON and G.fast</span></li>
-        <li><b>Network management</b><span>Monitoring agent for G.fast units</span></li>
-        <li><b>Cloud applications</b><span>Mosaic Cloud Platform plugins</span></li>
-        <li><b>AI</b><span>NetMind-AI and LightYear-AI</span></li>
-        <li><b>Cybersecurity</b><span>Learning now, toward Security+</span></li>
+        <li><button type="button" aria-pressed="false"><b>Embedded systems</b><span>SIP phone software at Aelix</span></button></li>
+        <li><button type="button" aria-pressed="false"><b>Mobile &amp; VoIP</b><span>Qualcomm streaming, EXFO H.323 testing</span></button></li>
+        <li><button type="button" aria-pressed="false"><b>Carrier Ethernet</b><span>TA5000 Layer-2 switching</span></button></li>
+        <li><button type="button" aria-pressed="false"><b>Fiber technology</b><span>GPON, XGS-PON and G.fast</span></button></li>
+        <li><button type="button" aria-pressed="false"><b>Network management</b><span>Monitoring agent for G.fast units</span></button></li>
+        <li><button type="button" aria-pressed="false"><b>Cloud applications</b><span>Mosaic Cloud Platform plugins</span></button></li>
+        <li><button type="button" aria-pressed="false"><b>AI</b><span>NetMind-AI and LightYear-AI</span></button></li>
+        <li><button type="button" aria-pressed="false"><b>Cybersecurity</b><span>Learning now, toward Security+</span></button></li>
       </ol>
       <div class="timeline">
         <div class="titem"><div class="role">Independent Technology Projects</div><div class="co">Self-directed · India / Remote</div><div class="yr">Jun 2026 – Present</div><p>Cybersecurity learning toward industry certifications, client web development, and teaching students — alongside the AI, networking and security projects shown in my work above.</p></div>
@@ -1896,6 +1904,16 @@ footer .fl a:hover{color:var(--text);border-color:var(--blue);box-shadow:0 0 16p
     else if(e.key==='ArrowRight'){showDiagram(lbCurrent+1);}
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape')hideTip();});
+</script>
+<script>
+  // Career journey: one card glows at a time; selecting it again switches it off.
+  (function(){
+    var cards=[].slice.call(document.querySelectorAll('.climb button'));
+    cards.forEach(function(c){c.addEventListener('click',function(){
+      var on=c.getAttribute('aria-pressed')!=='true';
+      cards.forEach(function(x){x.setAttribute('aria-pressed',x===c&&on);});
+    });});
+  })();
 </script>
 </body>
 </html>
