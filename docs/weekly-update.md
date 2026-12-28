@@ -1,6 +1,6 @@
 # Weekly update
 
-The routine Claude follows every Sunday for the Learning page. The scheduled task and a manual run both use this file, so change the routine here.
+The routine Claude follows every Monday morning for the Learning page. Each post covers the week that ended on Sunday and carries that Sunday's date. The scheduled task and a manual run both use this file, so change the routine here.
 
 **To run it by hand,** start a new Claude chat and send:
 
@@ -16,7 +16,7 @@ The routine Claude follows every Sunday for the Learning page. The scheduled tas
 ## 1. Set up
 
 1. Work from the latest `main` of `pacificpatel165/prashant-portfolio`, with push access.
-2. The post date is today if today is Sunday in India (Asia/Kolkata). Otherwise it is the most recent Sunday.
+2. The post date is the most recent Sunday in India (Asia/Kolkata). On a Monday that is yesterday; if today is Sunday, it is today.
 3. If `site/posts.js` on `main` already has that date, or a PR from branch `weekly/<date>` is open, do not write a second post. Say so and stop.
 4. Create the branch `weekly/<date>` from `main`.
 

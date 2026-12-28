@@ -4,7 +4,7 @@
 
   To add a post, copy one { ... } block, paste it in and change the text.
   The page puts the newest date on top by itself.
-    date      the Sunday it was written, as "YYYY-MM-DD"
+    date      the Sunday that ends the week it covers, as "YYYY-MM-DD"
     title     the heading on the timeline
     lead      the big story: title, text (one string per paragraph), sources,
               flow (three short steps drawn as a diagram) and action (what to do)
