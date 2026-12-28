@@ -7,6 +7,7 @@
     week     the week number
     level    the course level it belongs to
     title    the heading on the timeline
+    status   "in progress" while you are studying it; leave it out once finished
     done     the date it was finished, as "YYYY-MM-DD" (optional)
     summary  two or three sentences
     tools    names only
@@ -15,6 +16,7 @@
     image    the diagram file, and imageAlt to describe it (optional)
     note     your own words on what you took from the week (optional)
 
+  Status and dates follow PROGRESS.md in the cyber-forge repo.
   LEARNING_PLAN feeds the progress panel at the top.
 */
 window.LEARNING_PLAN = {
@@ -76,43 +78,43 @@ window.LEARNING_WEEKS = [
     tools: ["Python", "NACM", "YANG"],
     tips: ["Deny by default, then allow what is needed. A rule set that fails open looks fine until it is tested.", "In NACM the first matching rule wins, so the order of rules is part of the policy."],
     image: "week-08.svg", imageAlt: "NACM decision flow: recovery session, enable check, rule match, then the default action" },
-  { week: 9, level: 1, title: "Logging and the audit trail",
+  { week: 9, level: 1, title: "Logging and the audit trail", done: "2026-11-01",
     summary: "Prevention fails sometimes, and logs are how you find out. It covers the three Linux logging systems, sending logs off the host, and turning raw events into an alert.",
     tools: ["journald", "rsyslog", "auditd", "Python"],
     tips: ["Forward logs to another machine. An intruder with root can erase the local copy.", "Never log passwords, tokens or keys."],
     command: "journalctl -u ssh --since today | grep 'Failed password'",
     image: "week-09.svg", imageAlt: "Logging pipeline from event source to collection, forwarding, storage and alert" },
-  { week: 10, level: 1, title: "Attacker methodology and recon",
+  { week: 10, level: 1, title: "Attacker methodology and recon", done: "2026-11-01",
     summary: "The attacker's first step, seen from the defender's side: what can be learned without touching a system, and what an active scan leaves behind in your logs. All scans ran against my own container.",
     tools: ["Nmap", "ExifTool", "MITRE ATT&CK"],
     tips: ["Check what your own documents reveal. Metadata often holds user names and software versions.", "Scan only what you own or have written permission to test."],
     command: "exiftool report.pdf",
     image: "week-10.svg", imageAlt: "Attacker moves matched to the log entries and alerts they cause" },
-  { week: 11, level: 1, title: "Level 1 capstone: harden one host",
+  { week: 11, level: 1, title: "Level 1 capstone: harden one host", done: "2026-11-01",
     summary: "Everything from Level 1 applied to one Ubuntu machine, across ten areas from accounts to logging. An audit runs before and after, so the improvement is measured and not just claimed.",
     tools: ["UFW", "auditd", "Nmap", "Bash"],
     tips: ["Run the audit before changing anything. Without a \"before\" there is no evidence.", "Allow SSH in the firewall before you switch it on, or you lock yourself out."],
     command: "sudo ufw allow OpenSSH && sudo ufw enable",
     image: "week-11.svg", imageAlt: "Defence in depth: layers of protection from monitoring on the outside to data at the centre" },
-  { week: 12, level: 2, title: "Network scanning and enumeration",
+  { week: 12, level: 2, title: "Network scanning and enumeration", status: "in progress",
     summary: "Finding what is really running on a network: which hosts are up, which ports answer, and which software version is behind them. The last part looks at the same scan from the defender's side.",
     tools: ["Nmap", "Nmap Scripting Engine", "Python"],
     tips: ["Closed means the host said no. Filtered means something silently dropped the probe, usually a firewall.", "Save every scan with -oA so a script can compare it with the next one."],
     command: "sudo nmap -sS -sV -oA lab-scan 192.168.56.0/24",
     image: "week-12.svg", imageAlt: "Open, closed and filtered ports, and the reply each one gives" },
-  { week: 13, level: 2, title: "Traffic analysis",
+  { week: 13, level: 2, title: "Traffic analysis", status: "in progress",
     summary: "Reading the wire in two ways: packet by packet in Wireshark, and as one line per connection in Zeek. The lab catches a login sent in clear text, then separates normal traffic from a scan.",
     tools: ["Wireshark", "tshark", "Zeek", "tcpdump"],
     tips: ["Use Zeek to notice something odd, then Wireshark to see exactly what happened.", "Many S0 or REJ connections from one source usually mean a scan."],
     command: "tcpdump -i eth0 -w capture.pcap",
     image: "week-13.svg", imageAlt: "Wireshark shows one conversation in detail; Zeek summarises every connection" },
-  { week: 14, level: 2, title: "Layer-2 and LAN attacks",
+  { week: 14, level: 2, title: "Layer-2 and LAN attacks", status: "in progress",
     summary: "ARP and DHCP have no authentication, so any machine on the segment can lie and be believed. The lab poisons its own ARP cache to sit in the middle, then detects and blocks it.",
     tools: ["arpspoof", "Ettercap", "bettercap", "tcpdump"],
     tips: ["Turn on DHCP snooping before Dynamic ARP Inspection. The second relies on the table the first builds.", "Two IP addresses sharing one MAC in the ARP cache is worth a look."],
     command: "ip neigh show",
     image: "week-14.svg", imageAlt: "ARP spoofing before and after: traffic to the gateway is redirected through the attacker" },
-  { week: 15, level: 2, title: "DNS and protocol security",
+  { week: 15, level: 2, title: "DNS and protocol security", status: "in progress",
     summary: "DNS accepts the first answer that matches, so an attacker on the path can send users to the wrong place. The week then turns to device management: why SNMP v1 and v2c leak, and what replaces them.",
     tools: ["dig", "dnsspoof", "bettercap", "tshark"],
     tips: ["DNSSEC proves an answer is genuine. DoT and DoH keep the question private. They solve different problems.", "Treat an SNMP v2c community string as a password sent in clear text."],

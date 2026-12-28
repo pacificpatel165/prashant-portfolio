@@ -261,7 +261,7 @@
     var weeks=(window.LEARNING_WEEKS||[]).slice().sort(function(a,b){return b.week-a.week;});
     var line=document.querySelector('#history .timeline');
     weeks.forEach(function(w,i){
-      var e=entry('week-'+w.week,'Week '+w.week+(w.done?', finished '+date(w.done):''),w.title,i),s;
+      var e=entry('week-'+w.week,'Week '+w.week+(w.status?', '+w.status:w.done?', finished '+date(w.done):''),w.title,i),s;
       e.body.appendChild(el('p','',w.summary));
       if(w.image){
         var a=el('a','shot'),img=el('img');
@@ -277,16 +277,20 @@
 
     // ---- Progress panel ----
     var plan=window.LEARNING_PLAN,box=document.querySelector('.progress');
-    // Green is finished. Yellow to orange is the week after the last finished one. The rest is still to do.
-    var current=weeks.length?weeks[0].week+1:1;
+    // Green is finished. Yellow to orange is in progress. The rest is still to do.
+    function studying(w){return w.status==='in progress';}
+    var current=weeks.filter(studying).map(function(w){return w.week;}).sort(function(a,b){return a-b;});
     function meter(name,from,to){
-      var done=weeks.filter(function(w){return w.week>=from&&w.week<=to;}).length,total=to-from+1;
-      var m=el('div','meter'),p=el('p'),bar=el('div','bar'),fill=el('i'),now=el('i','now');
+      var here=weeks.filter(function(w){return w.week>=from&&w.week<=to;}),now=here.filter(studying).length,done=here.length-now,total=to-from+1;
+      var m=el('div','meter'),p=el('p'),bar=el('div','bar');
       add(p,el('b','',name),el('span','',done+' of '+total+' weeks'));
-      fill.style.width=done/total*100+'%';now.style.width=100/total+'%';bar.setAttribute('aria-hidden','true');
-      if(done)bar.appendChild(fill);
-      if(current>=from&&current<=to)bar.appendChild(now);
+      bar.setAttribute('aria-hidden','true');
+      [['',done],['now',now]].forEach(function(x){if(!x[1])return;var f=el('i',x[0]);f.style.width=x[1]/total*100+'%';bar.appendChild(f);});
       return add(m,p,bar);
+    }
+    function span(n){
+      if(n.length<2)return 'week '+n[0];
+      return n[n.length-1]-n[0]===n.length-1?'weeks '+n[0]+' to '+n[n.length-1]:'weeks '+n.join(', ');
     }
     function key(cls,text){
       var bar=el('span','bar');bar.setAttribute('aria-hidden','true');
@@ -300,7 +304,7 @@
         lv.appendChild(meter(l.name,l.from,l.to));
       });
       box.appendChild(lv);
-      box.appendChild(add(el('ul','key'),key('','Completed'),key('now','In progress: week '+current),key(null,'Still to do')));
+      box.appendChild(add(el('ul','key'),key('','Completed'),current.length?key('now','In progress: '+span(current)):null,key(null,'Still to do')));
       var g=el('ul','goals');
       plan.milestones.forEach(function(m){g.appendChild(add(el('li'),el('b','',m.name),document.createTextNode(' '+m.when)));});
       box.appendChild(g);

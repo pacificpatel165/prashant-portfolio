@@ -44,9 +44,9 @@ Cover the seven days up to the post date. Add one block to `SECURITY_POSTS`, in 
 
 Read `PROGRESS.md` in the public repo `pacificpatel165/cyber-forge`.
 
-- For each week marked Done that is missing from `site/learning.js`, add a card in the same shape. Take the summary, tools and tips from that week's folder.
+- `PROGRESS.md` decides the status. For Done, leave out `status` and set `done` to its date. For In progress, set `status: "in progress"` and no `done`. Bring every existing card in line with it, including changed dates.
+- For each week marked Done or In progress that has a folder in the repo but no card in `site/learning.js`, add a card in the same shape. Take the summary, tools and tips from that week's folder.
 - Copy one diagram from the week's `img` folder to `site/assets/learning/week-NN.svg`. Skip any SVG that contains scripts or outside links.
-- If a week already on the page has no `done` date and is now marked Done, add the date.
 - Never fill in `note`. That field is for Prashant's own words.
 - If nothing changed, leave the file alone.
 

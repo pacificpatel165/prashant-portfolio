@@ -29,6 +29,7 @@ window.LEARNING_WEEKS.forEach((w, i) => {
   need(w.week === i + 1, `${at}: weeks must be in order with none missing`);
   need(w.title && w.summary && w.tools.length && w.tips.length, `${at}: incomplete`);
   need(!w.done || isDate(w.done), `${at}: bad date`);
+  need(!w.status || (w.status === 'in progress' && !w.done), `${at}: status must be "in progress", without a done date`);
   need(!w.image || (w.imageAlt && fs.existsSync(path.join(site, 'assets/learning', w.image))), `${at}: image or imageAlt missing`);
 });
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
