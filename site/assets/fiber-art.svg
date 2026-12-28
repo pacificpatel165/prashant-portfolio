@@ -9,19 +9,19 @@
     <stop offset="1" stop-color="#164e63"/>
   </linearGradient>
 
-  <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+  <marker id="arrowBlue" refX="10" refY="6" orient="auto" viewBox="0 0 12 12" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse">
     <path d="M0 0 L12 6 L0 12 Z" fill="#38bdf8"/>
   </marker>
-  <marker id="arrowCyan" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+  <marker id="arrowCyan" refX="10" refY="6" orient="auto" viewBox="0 0 12 12" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse">
     <path d="M0 0 L12 6 L0 12 Z" fill="#7dd3fc"/>
   </marker>
-  <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+  <marker id="arrowGreen" refX="10" refY="6" orient="auto" viewBox="0 0 12 12" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse">
     <path d="M0 0 L12 6 L0 12 Z" fill="#4ade80"/>
   </marker>
-  <marker id="arrowAmber" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+  <marker id="arrowAmber" refX="10" refY="6" orient="auto" viewBox="0 0 12 12" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse">
     <path d="M0 0 L12 6 L0 12 Z" fill="#fbbf24"/>
   </marker>
-  <marker id="arrowViolet" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+  <marker id="arrowViolet" refX="10" refY="6" orient="auto" viewBox="0 0 12 12" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse">
     <path d="M0 0 L12 6 L0 12 Z" fill="#a78bfa"/>
   </marker>
 
@@ -112,10 +112,10 @@
 <text x="1410" y="466" text-anchor="middle" class="small">Model validation</text>
 
 <!-- MCP to plugin flows -->
-<path d="M665 237 V270 H415 V305" class="flow blueFlow"/>
-<text x="515" y="265" text-anchor="middle" class="label">OLT service requests</text>
-<path d="M935 237 V270 H1185 V305" class="flow greenFlow"/>
-<text x="1085" y="265" text-anchor="middle" class="label">TA5K service requests</text>
+<path d="M690 237 V305" class="flow blueFlow"/>
+<text x="704" y="275" class="label">OLT service requests</text>
+<path d="M935 237 V305" class="flow greenFlow"/>
+<text x="949" y="275" class="label">TA5K service requests</text>
 
 <!-- Northbound / southbound interfaces -->
 <rect x="65" y="555" width="1470" height="125" rx="16" class="panel"/>
@@ -133,12 +133,12 @@
 <text x="800" y="672" text-anchor="middle" class="tiny">YANG models provide structured configuration and operational data where applicable</text>
 
 <!-- Plugin-to-interface flows -->
-<path d="M415 510 V535 H300 V610" class="flow blueFlow"/>
-<path d="M1185 510 V535 H800 V610" class="flow cyanFlow"/>
-<path d="M960 510 V535 H1275 V610" class="flow greenFlow"/>
-<text x="185" y="538" class="tiny">Configuration / status</text>
-<text x="875" y="538" class="tiny">Configuration / status</text>
-<text x="1300" y="538" class="tiny">Monitoring</text>
+<path d="M300 510 V610" class="flow blueFlow"/>
+<path d="M960 510 V535 H1080 V634 H950" class="flow cyanFlow"/>
+<path d="M1275 510 V610" class="flow greenFlow"/>
+<text x="315" y="540" class="tiny">Configuration / status</text>
+<text x="1094" y="540" class="tiny">Configuration / status</text>
+<text x="1290" y="540" class="tiny">Monitoring</text>
 
 <!-- Device layer -->
 <text x="65" y="720" class="section">MANAGED PRODUCT DOMAIN</text>
@@ -159,7 +159,7 @@
 <text x="1320" y="845" text-anchor="middle" class="small">Subscriber-side service endpoint</text>
 
 <!-- Interface layer to managed devices -->
-<path d="M300 658 V745" class="flow greenFlow"/>
+<path d="M425 658 V745" class="flow greenFlow"/>
 <path d="M800 658 V745" class="flow blueFlow"/>
 <path d="M1275 658 V715 H1320 V745" class="flow cyanFlow"/>
 
@@ -172,5 +172,4 @@
 <text x="105" y="963" class="body" font-weight="bold">END-TO-END VALIDATION</text>
 <text x="450" y="963" class="body">Robot Framework</text>
 <text x="670" y="963" class="small">Automated service and device workflow testing across MCP plugins and managed products</text>
-<path d="M800 930 V917" class="flow violetFlow"/>
 </svg>

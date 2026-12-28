@@ -9,19 +9,19 @@
     <stop offset="1" stop-color="#164e63"/>
   </linearGradient>
 
-  <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+  <marker id="arrowBlue" refX="10" refY="6" orient="auto" viewBox="0 0 12 12" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse">
     <path d="M0 0 L12 6 L0 12 Z" fill="#38bdf8"/>
   </marker>
-  <marker id="arrowCyan" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+  <marker id="arrowCyan" refX="10" refY="6" orient="auto" viewBox="0 0 12 12" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse">
     <path d="M0 0 L12 6 L0 12 Z" fill="#7dd3fc"/>
   </marker>
-  <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+  <marker id="arrowGreen" refX="10" refY="6" orient="auto" viewBox="0 0 12 12" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse">
     <path d="M0 0 L12 6 L0 12 Z" fill="#4ade80"/>
   </marker>
-  <marker id="arrowAmber" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+  <marker id="arrowAmber" refX="10" refY="6" orient="auto" viewBox="0 0 12 12" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse">
     <path d="M0 0 L12 6 L0 12 Z" fill="#fbbf24"/>
   </marker>
-  <marker id="arrowViolet" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+  <marker id="arrowViolet" refX="10" refY="6" orient="auto" viewBox="0 0 12 12" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse">
     <path d="M0 0 L12 6 L0 12 Z" fill="#a78bfa"/>
   </marker>
 
@@ -102,18 +102,18 @@
 
 <!-- Communication arrows -->
 <path d="M315 307 H380" class="flow blueFlow"/>
-<text x="347" y="290" text-anchor="middle" class="arrowLabel">ACS requests</text>
+<text x="347" y="290" text-anchor="middle" class="arrowLabel">ACS</text>
 <path d="M635 307 H700" class="flow cyanFlow"/>
 <text x="667" y="286" text-anchor="middle" class="arrowLabel">TR-069</text>
 <path d="M1045 307 H1105" class="flow greenFlow"/>
 <text x="1075" y="286" text-anchor="middle" class="arrowLabel">GPON</text>
 <path d="M1315 307 H1370" class="flow greenFlow"/>
-<text x="1342" y="286" text-anchor="middle" class="arrowLabel">ISP uplink</text>
+<text x="1342" y="286" text-anchor="middle" class="arrowLabel">ISP</text>
 
 <!-- Security -->
 <path d="M872 410 V440" class="flow violetFlow"/>
-<rect x="640" y="440" width="465" height="48" rx="12" class="violetBox"/>
-<text x="660" y="470" class="body" font-weight="bold">SECURITY BY DESIGN</text>
+<rect x="610" y="440" width="560" height="48" rx="12" class="violetBox"/>
+<text x="630" y="470" class="body" font-weight="bold">SECURITY BY DESIGN</text>
 <text x="865" y="470" class="small">Docker Secrets replace hard-coded credentials</text>
 
 <!-- NPI section -->
@@ -125,7 +125,7 @@
 
 <!-- Wi-Fi ONT / FWA -->
 <rect x="80" y="690" width="245" height="160" rx="14" class="blueBox"/>
-<text x="202" y="730" text-anchor="middle" class="boxTitle">Wi-Fi ONT / FWA</text>
+<text x="202" y="730" text-anchor="middle" class="boxTitle">Wi-Fi 6 ONT / FWA</text>
 <text x="202" y="771" text-anchor="middle" class="body">Nokia</text>
 <text x="202" y="800" text-anchor="middle" class="body">Zyxel</text>
 <text x="202" y="829" text-anchor="middle" class="small">Broadband devices</text>
@@ -133,14 +133,13 @@
 <!-- WTM Switch -->
 <rect x="350" y="690" width="245" height="160" rx="14" class="cyanBox"/>
 <text x="472" y="730" text-anchor="middle" class="boxTitle">WTM SWITCH</text>
-<text x="472" y="775" text-anchor="middle" class="body">Aviat</text>
+<text x="472" y="775" text-anchor="middle" class="body">Telecom brand</text>
 <text x="472" y="813" text-anchor="middle" class="small">Telecom switching</text>
 
 <!-- STB -->
 <rect x="620" y="690" width="240" height="160" rx="14" class="blueBox"/>
 <text x="740" y="730" text-anchor="middle" class="boxTitle">SET-TOP BOX</text>
-<text x="740" y="770" text-anchor="middle" class="body">Vantiva</text>
-<text x="740" y="795" text-anchor="middle" class="body">Sercomm · Intek</text>
+<text x="740" y="783" text-anchor="middle" class="body">Several telecom brands</text>
 <text x="740" y="829" text-anchor="middle" class="small">STB products</text>
 
 <!-- BOM -->

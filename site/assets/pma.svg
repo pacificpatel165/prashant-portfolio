@@ -10,19 +10,19 @@
       <stop offset="0%" stop-color="#253d5a"/>
       <stop offset="100%" stop-color="#202f46"/>
     </linearGradient>
-    <marker id="arrowBlue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+    <marker id="arrowBlue" refX="10" refY="6" orient="auto-start-reverse" viewBox="0 0 12 12" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse">
       <path d="M 1 1 L 11 6 L 1 11 z" fill="#38bdf8"/>
     </marker>
-    <marker id="arrowCyan" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+    <marker id="arrowCyan" refX="10" refY="6" orient="auto-start-reverse" viewBox="0 0 12 12" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse">
       <path d="M 1 1 L 11 6 L 1 11 z" fill="#7dd3fc"/>
     </marker>
-    <marker id="arrowGreen" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+    <marker id="arrowGreen" refX="10" refY="6" orient="auto-start-reverse" viewBox="0 0 12 12" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse">
       <path d="M 1 1 L 11 6 L 1 11 z" fill="#4ade80"/>
     </marker>
-    <marker id="arrowAmber" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+    <marker id="arrowAmber" refX="10" refY="6" orient="auto-start-reverse" viewBox="0 0 12 12" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse">
       <path d="M 1 1 L 11 6 L 1 11 z" fill="#fbbf24"/>
     </marker>
-    <marker id="arrowViolet" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+    <marker id="arrowViolet" refX="10" refY="6" orient="auto-start-reverse" viewBox="0 0 12 12" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse">
       <path d="M 1 1 L 11 6 L 1 11 z" fill="#a78bfa"/>
     </marker>
     <style>
@@ -144,7 +144,7 @@
   <text class="small" x="192.5" y="924" text-anchor="middle">JIP · performance analysis</text>
 
   <path class="flow amber" d="M315 850 H340 V590 H740" marker-end="url(#arrowAmber)"/>
-  <text class="label" x="520" y="579" text-anchor="middle" fill="#fbbf24">application performance profiling</text>
+  <text class="label" x="350" y="612" text-anchor="start" fill="#fbbf24">application performance profiling</text>
 
   <text class="small" x="800" y="980" text-anchor="middle">PMA coordinates DPU configuration provisioning, performance monitoring and operational maintenance.</text>
 </svg>
