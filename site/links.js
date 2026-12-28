@@ -27,6 +27,7 @@ window.USEFUL_LINKS = [
   { name: "Learn Git Branching", url: "https://learngitbranching.js.org/", note: "Learn Git visually with interactive exercises.", category: "Command line and Git" },
 
   // Developer tools
+  { name: "OS Visualized", url: "https://os-visualized.vercel.app/", note: "Animated lessons on processes, scheduling, memory, storage, file systems and virtualization.", category: "Operating systems" },
   { name: "DevDocs", url: "https://devdocs.io/", note: "Many API docs in one fast, searchable place.", category: "Developer tools" },
   { name: "regex101", url: "https://regex101.com/", note: "Build, test and understand regular expressions.", category: "Developer tools" },
   { name: "JSON Crack", url: "https://jsoncrack.com/", note: "Turns JSON into an interactive diagram.", category: "Developer tools" },
