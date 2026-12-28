@@ -15,7 +15,7 @@ const sources = (s, min, where) => {
 const seen = new Set();
 for (const p of window.SECURITY_POSTS) {
   const at = `post ${p.date}`;
-  need(isDate(p.date) && new Date(p.date).getUTCDay() === 0, `${at}: date must be a Sunday`);
+  need(isDate(p.date) && new Date(p.date) <= Date.now() + 864e5, `${at}: date must be the day it was written`);
   need(!seen.has(p.date), `${at}: duplicate date`); seen.add(p.date);
   need(p.title && p.lead && p.lead.title && p.lead.text.length && p.lead.action, `${at}: incomplete big story`);
   need(p.lead.flow && p.lead.flow.length === 3, `${at}: flow needs three steps`);

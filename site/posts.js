@@ -4,7 +4,7 @@
 
   To add a post, copy one { ... } block, paste it in and change the text.
   The page puts the newest date on top by itself.
-    date      the Sunday that ends the week it covers, as "YYYY-MM-DD"
+    date      the day the post was written, as "YYYY-MM-DD"
     title     the heading on the timeline
     lead      the big story: title, text (one string per paragraph), sources,
               flow (three short steps drawn as a diagram) and action (what to do)
@@ -18,7 +18,7 @@
   The weekly routine is described in docs/weekly-update.md.
 */
 window.SECURITY_POSTS = [
-  { date: "2026-12-27",
+  { date: "2026-12-28",
     title: "Stolen integration keys, and a Linux bug from 2018",
     lead: {
       title: "Ivanti's cloud service desk was the way into its customers",

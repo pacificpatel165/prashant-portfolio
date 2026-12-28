@@ -196,9 +196,9 @@
       if(!/^https:\/\//i.test(url||''))return null;
       var a=el('a',cls,name);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;
     }
-    function date(iso){
-      var p=iso.split('-');
-      return new Date(+p[0],p[1]-1,+p[2]).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+    function date(iso,weekday){
+      var p=iso.split('-'),d=new Date(+p[0],p[1]-1,+p[2]);
+      return (weekday?d.toLocaleDateString('en-GB',{weekday:'long'})+', ':'')+d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
     }
     function part(title){var s=el('section');return add(s,el('h4','',title));}
     function paras(box,text){[].concat(text||[]).forEach(function(t){box.appendChild(el('p','',t));});return box;}
@@ -237,7 +237,7 @@
     var posts=(window.SECURITY_POSTS||[]).slice().sort(function(a,b){return a.date<b.date?1:-1;});
     var blogLine=document.querySelector('#blog .timeline');
     posts.forEach(function(p,i){
-      var e=entry('post-'+p.date,'Sunday, '+date(p.date),p.title,i),s;
+      var e=entry('post-'+p.date,date(p.date,true),p.title,i),s;
       e.body.classList.add('post');
       if(p.lead){
         s=section('big','news','The big story');add(s,el('h5','',p.lead.title));paras(s,p.lead.text);
