@@ -35,6 +35,7 @@ Cover the seven days up to the post date. Add one block to `SECURITY_POSTS`, in 
 
 - Give each story two sources from different sites. Open them and confirm the facts. Prefer vendor advisories, CISA and established news sites.
 - Check product names, CVE numbers, versions and dates against the sources. If two sources disagree, leave the detail out or say so.
+- An opened page can be an old stored copy. Check that its date falls in the week you are covering. If it is older, use a newer source and do not conclude that something is missing from a list such as the CISA catalogue.
 - If a claim has only one good source, choose another story.
 - Do not repeat a story from an earlier post unless something important changed.
 - Write in plain English with short sentences and your own words. Never link to exploit code or explain how to carry out an attack.
