@@ -1,6 +1,6 @@
 # Weekly update
 
-The routine Claude follows every Sunday for the Learning page. The scheduled task and a manual run both use this file, so change the routine here.
+The routine Claude follows every Monday morning for the Learning page. Each post carries the date it was really written. The scheduled task and a manual run both use this file, so change the routine here.
 
 **To run it by hand,** start a new Claude chat and send:
 
@@ -16,13 +16,13 @@ The routine Claude follows every Sunday for the Learning page. The scheduled tas
 ## 1. Set up
 
 1. Work from the latest `main` of `pacificpatel165/prashant-portfolio`, with push access.
-2. The post date is today if today is Sunday in India (Asia/Kolkata). Otherwise it is the most recent Sunday.
-3. If `site/posts.js` on `main` already has that date, or a PR from branch `weekly/<date>` is open, do not write a second post. Say so and stop.
+2. The post date is today in India (Asia/Kolkata). Never backdate it, even when the run is late.
+3. If `site/posts.js` on `main` already has a post dated in this Monday-to-Sunday week, or a PR from a `weekly/` branch for this week is open, do not write a second post. Say so and stop.
 4. Create the branch `weekly/<date>` from `main`.
 
 ## 2. Write the security post
 
-Cover the seven days up to the post date. Add one block to `SECURITY_POSTS`, in the same shape as the existing posts.
+Cover the seven days before the post date. Add one block to `SECURITY_POSTS`, in the same shape as the existing posts.
 
 | Part | What goes in |
 | --- | --- |
@@ -44,9 +44,10 @@ Cover the seven days up to the post date. Add one block to `SECURITY_POSTS`, in 
 
 Read `PROGRESS.md` in the public repo `pacificpatel165/cyber-forge`.
 
-- For each week marked Done that is missing from `site/learning.js`, add a card in the same shape. Take the summary, tools and tips from that week's folder.
+- `PROGRESS.md` decides the status. For Done, leave out `status`. For In progress, set `status: "in progress"`. Bring every existing card in line with it.
+- Never add finish dates. Prashant does not want them on the page.
+- For each week marked Done or In progress that has a folder in the repo but no card in `site/learning.js`, add a card in the same shape. Take the summary, tools and tips from that week's folder.
 - Copy one diagram from the week's `img` folder to `site/assets/learning/week-NN.svg`. Skip any SVG that contains scripts or outside links.
-- If a week already on the page has no `done` date and is now marked Done, add the date.
 - Never fill in `note`. That field is for Prashant's own words.
 - If nothing changed, leave the file alone.
 

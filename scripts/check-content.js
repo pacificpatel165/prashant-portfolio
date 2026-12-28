@@ -15,7 +15,7 @@ const sources = (s, min, where) => {
 const seen = new Set();
 for (const p of window.SECURITY_POSTS) {
   const at = `post ${p.date}`;
-  need(isDate(p.date) && new Date(p.date).getUTCDay() === 0, `${at}: date must be a Sunday`);
+  need(isDate(p.date) && new Date(p.date) <= Date.now() + 864e5, `${at}: date must be the day it was written`);
   need(!seen.has(p.date), `${at}: duplicate date`); seen.add(p.date);
   need(p.title && p.lead && p.lead.title && p.lead.text.length && p.lead.action, `${at}: incomplete big story`);
   need(p.lead.flow && p.lead.flow.length === 3, `${at}: flow needs three steps`);
@@ -28,7 +28,8 @@ window.LEARNING_WEEKS.forEach((w, i) => {
   const at = `week ${w.week}`;
   need(w.week === i + 1, `${at}: weeks must be in order with none missing`);
   need(w.title && w.summary && w.tools.length && w.tips.length, `${at}: incomplete`);
-  need(!w.done || isDate(w.done), `${at}: bad date`);
+  need(!w.done, `${at}: finish dates are not shown on the page`);
+  need(!w.status || w.status === 'in progress', `${at}: status must be "in progress" or left out`);
   need(!w.image || (w.imageAlt && fs.existsSync(path.join(site, 'assets/learning', w.image))), `${at}: image or imageAlt missing`);
 });
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
