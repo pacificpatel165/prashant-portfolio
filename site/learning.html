@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning — Prashant Patel</title>
+<meta name="description" content="Weekly cybersecurity news with one tip and one lesson, and Prashant Patel's week-by-week cybersecurity learning history.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.1.0/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.1.0/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.1.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5.1.0/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5.1.0/600.css">
+<script>
+  // Same saved theme as the main page, applied before the page is drawn.
+  (function(){
+    var t=null;try{t=localStorage.getItem('theme');}catch(e){}
+    if(!t)t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+  })();
+</script>
+<style>
+  :root{
+    --bg:#080e19;--card:#111f31;--line:rgba(166,190,222,.13);--line2:rgba(166,190,222,.3);
+    --text:#f3f7fd;--body:#c0ccda;
+    --cyan:#55dfca;--blue:#66bfff;--violet:#b7a0ff;--pink:#f18bc7;--amber:#f3c66b;
+    --grad:linear-gradient(112deg,#55dfca 0%,#66bfff 52%,#b7a0ff 100%);--ink:white;
+    --disp:'Space Grotesk',system-ui,sans-serif;
+    --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+    color-scheme:dark;
+  }
+  [data-theme="light"]{
+    --bg:#f4f6fb;--card:#ffffff;--line:rgba(35,55,88,.10);--line2:rgba(35,55,88,.3);
+    --text:#17243a;--body:#4b5b72;
+    --cyan:#078f83;--blue:#167fbd;--violet:#7657c8;--pink:#c64d91;--amber:#b77b16;
+    --grad:linear-gradient(112deg,#078f83 0%,#167fbd 52%,#7657c8 100%);--ink:black;
+    color-scheme:light;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{background:var(--bg);color:var(--body);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+  a{color:inherit;text-decoration:none}
+  ul{list-style:none}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:70px}
+  .back{display:flex;align-items:center;gap:9px;font-family:var(--disp);font-weight:700;font-size:17px;color:var(--text)}
+  .back .blip{width:10px;height:10px;border-radius:50%;background:var(--grad)}
+  .back:hover{color:var(--blue)}
+  #theme{width:44px;height:42px;border-radius:12px;border:1px solid var(--violet);background:var(--card);color:var(--text);font-size:19px;cursor:pointer}
+  #theme:hover{border-color:var(--cyan)}
+  main.wrap{padding-top:48px;padding-bottom:80px}
+  h1{font-family:var(--disp);font-weight:700;color:var(--text);font-size:clamp(32px,5vw,46px);line-height:1.15;letter-spacing:-.02em}
+  .sub{margin-top:10px;font-size:17px;max-width:62ch}
+
+  .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;border-bottom:1px solid var(--line2)}
+  .tabs button{--lc:var(--pink);padding:12px 18px;margin-bottom:-1px;border:1px solid transparent;border-bottom:3px solid transparent;border-radius:12px 12px 0 0;background:none;color:var(--body);font:inherit;font-family:var(--disp);font-size:16px;font-weight:600;cursor:pointer}
+  .tabs button+button{--lc:var(--cyan)}
+  .tabs button:hover{color:var(--text);background:color-mix(in srgb,var(--lc) 8%,transparent)}
+  .tabs button[aria-selected="true"]{color:var(--text);border-color:color-mix(in srgb,var(--lc) 45%,var(--line));border-bottom-color:var(--lc);background:color-mix(in srgb,var(--lc) 10%,var(--card))}
+  .panel{padding-top:28px}
+  .intro{max-width:66ch}
+
+  .progress{padding:22px 24px;border:1px solid color-mix(in srgb,var(--cyan) 45%,var(--line));border-radius:16px;background:var(--card);margin-bottom:28px}
+  .progress h2{font-family:var(--disp);font-size:20px;color:var(--text);font-weight:600}
+  .meter{margin-top:16px}
+  .meter p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;font-size:14.5px}
+  .meter p b{color:var(--text);font-weight:600}
+  .bar{height:9px;margin-top:6px;border-radius:9px;background:var(--line2);overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:9px;background:var(--grad)}
+  .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 28px}
+  .goals{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px}
+  .goals b{color:var(--text);font-weight:600}
+  .source{margin-top:12px;font-size:14.5px}
+
+  .bartop{display:flex;justify-content:flex-end;margin-bottom:6px}
+  .all{padding:9px 16px;border-radius:10px;border:1px solid var(--line2);background:none;color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  .all:hover{border-color:var(--blue);color:var(--blue)}
+
+  /* The history line: one rule down the left, one round toggle per entry. */
+  .timeline{position:relative}
+  .timeline::before{content:"";position:absolute;left:17px;top:26px;bottom:26px;width:2px;border-radius:2px;background:linear-gradient(var(--pink),var(--violet),var(--blue),var(--cyan))}
+  .entry{--lc:var(--cyan);position:relative}
+  .entry summary{display:grid;grid-template-columns:36px 1fr;gap:16px;align-items:center;padding:9px 0;cursor:pointer;list-style:none;border-radius:12px}
+  .entry summary::-webkit-details-marker{display:none}
+  .dot{position:relative;width:36px;height:36px;border-radius:50%;border:2px solid var(--lc);background:var(--bg);transition:background .18s,box-shadow .18s}
+  .dot::before,.dot::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;border-radius:2px;background:var(--lc);transition:transform .18s}
+  .dot::after{transform:rotate(90deg)}
+  .entry[open] .dot{background:color-mix(in srgb,var(--lc) 18%,var(--bg))}
+  .entry[open] .dot::after{transform:rotate(0)}
+  .entry summary:hover .dot{box-shadow:0 0 0 4px color-mix(in srgb,var(--lc) 25%,transparent),0 0 20px -2px var(--lc)}
+  .label{display:block;font-size:14px;font-weight:600;color:color-mix(in srgb,var(--lc) 78%,var(--ink))}
+  .entry h3{font-family:var(--disp);font-size:18.5px;font-weight:600;line-height:1.35;color:var(--text)}
+  .body{margin:4px 0 20px 52px;padding:22px 24px;border:1px solid color-mix(in srgb,var(--lc) 45%,var(--line));border-radius:14px;background:var(--card);display:grid;gap:20px}
+  .body>*{min-width:0}
+  .body h4{font-family:var(--disp);font-size:16px;font-weight:600;color:color-mix(in srgb,var(--lc) 78%,var(--ink));margin-bottom:5px}
+  .body h5{font-size:15.5px;font-weight:600;color:var(--text)}
+  .body p+p{margin-top:9px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chips li{padding:3px 11px;border:1px solid var(--line2);border-radius:20px;font-size:13.5px;color:var(--text)}
+  .points li{position:relative;padding-left:18px}
+  .points li+li{margin-top:6px}
+  .points li::before{content:"";position:absolute;left:2px;top:.66em;width:7px;height:7px;border-radius:50%;background:var(--lc)}
+  .items li+li{margin-top:14px}
+  pre{margin-top:10px;padding:11px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13.5px;overflow-x:auto}
+  .shot{display:block;border-radius:12px;border:1px solid var(--line2);overflow:hidden;background:#0d1117}
+  .shot:hover{border-color:var(--lc)}
+  .shot img{display:block;width:100%;height:auto}
+  .src{margin-top:5px;font-size:14px}
+  .src a,.source a,.watch{color:color-mix(in srgb,var(--blue) 82%,var(--ink));text-decoration:underline;text-underline-offset:3px}
+  .src a:hover,.source a:hover,.watch:hover{color:var(--text)}
+  .credit{padding-top:14px;border-top:1px solid var(--line);font-size:14px}
+  @media(max-width:560px){
+    .wrap{padding:0 16px}
+    .tabs{gap:6px}.tabs button{flex:1 1 100%;text-align:left;border-radius:10px;margin-bottom:0}
+    .tabs{border-bottom:0}
+    .entry summary{gap:12px}
+    .body{margin-left:0;padding:18px 16px;position:relative}
+  }
+  @media(prefers-reduced-motion:reduce){.dot,.dot::before,.dot::after{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="back" href="./"><span class="blip"></span>Prashant Patel</a>
+    <button id="theme" type="button" aria-label="Switch between light and dark theme"></button>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Learning</h1>
+  <p class="sub">Security news worth knowing each week, and my own path from telecom engineering into cybersecurity.</p>
+
+  <div class="tabs" role="tablist" aria-label="Learning sections">
+    <button type="button" role="tab" id="tab-blog" aria-controls="blog" aria-selected="true">Cyber security Blogs/Vlogs</button>
+    <button type="button" role="tab" id="tab-history" aria-controls="history" aria-selected="false" tabindex="-1">Cybersecurity Learning</button>
+  </div>
+
+  <section class="panel" id="blog" role="tabpanel" aria-labelledby="tab-blog">
+    <p class="intro">Security weekly: every Sunday, one big story, a few short ones, a check you can run and one idea explained.</p>
+    <div class="bartop"><button class="all" type="button" hidden>Open all</button></div>
+    <div class="timeline"></div>
+  </section>
+
+  <section class="panel" id="history" role="tabpanel" aria-labelledby="tab-history" hidden>
+    <div class="progress"></div>
+    <div class="bartop"><button class="all" type="button" hidden>Open all</button></div>
+    <div class="timeline"></div>
+  </section>
+  <noscript><p class="sub">Turn on JavaScript to read the posts and the learning history.</p></noscript>
+</main>
+<script src="posts.js"></script>
+<script src="learning.js"></script>
+<script>
+  (function(){
+    var root=document.documentElement,btn=document.getElementById('theme');
+    function icon(){btn.textContent=root.getAttribute('data-theme')==='light'?'☾':'☀';}
+    btn.addEventListener('click',function(){
+      var t=root.getAttribute('data-theme')==='light'?'dark':'light';
+      root.setAttribute('data-theme',t);try{localStorage.setItem('theme',t);}catch(e){}icon();
+    });
+    icon();
+
+    // ---- small builders; text is always set as text, never as HTML ----
+    function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;}
+    function add(parent){for(var i=1;i<arguments.length;i++)if(arguments[i])parent.appendChild(arguments[i]);return parent;}
+    function link(name,url,cls){
+      if(!/^https:\/\//i.test(url||''))return null;
+      var a=el('a',cls,name);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;
+    }
+    function date(iso){
+      var p=iso.split('-');
+      return new Date(+p[0],p[1]-1,+p[2]).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+    }
+    function part(title){var s=el('section');return add(s,el('h4','',title));}
+    function paras(box,text){[].concat(text||[]).forEach(function(t){box.appendChild(el('p','',t));});return box;}
+    function list(cls,items){var u=el('ul',cls);(items||[]).forEach(function(t){u.appendChild(el('li','',t));});return u;}
+    function sources(items){
+      if(!items||!items.length)return null;
+      var p=el('p','src',items.length>1?'Sources: ':'Source: ');
+      items.forEach(function(s,i){var a=link(s.name,s.url);if(!a)return;if(i)p.appendChild(document.createTextNode(', '));p.appendChild(a);});
+      return p;
+    }
+    var accents=['pink','violet','blue','cyan','amber'];
+    function entry(id,label,title,i){
+      var d=el('details','entry'),s=el('summary'),t=el('span'),dot=el('span','dot');
+      d.id=id;d.style.setProperty('--lc','var(--'+accents[i%accents.length]+')');
+      dot.setAttribute('aria-hidden','true');
+      add(t,el('span','label',label),el('h3','',title));add(s,dot,t);d.appendChild(s);
+      var b=el('div','body');d.appendChild(b);
+      return {node:d,body:b};
+    }
+
+    // ---- Security weekly ----
+    var posts=(window.SECURITY_POSTS||[]).slice().sort(function(a,b){return a.date<b.date?1:-1;});
+    var blogLine=document.querySelector('#blog .timeline');
+    posts.forEach(function(p,i){
+      var e=entry('post-'+p.date,'Sunday, '+date(p.date),p.title,i),s;
+      if(p.video)add(e.body,link('Watch the video',p.video,'watch'));
+      if(p.lead){s=part('The big story');add(s,el('h5','',p.lead.title));add(paras(s,p.lead.text),sources(p.lead.sources));e.body.appendChild(s);}
+      if(p.also&&p.also.length){
+        s=part('Also this week');var u=el('ul','items');
+        p.also.forEach(function(a){u.appendChild(add(el('li'),el('h5','',a.title),el('p','',a.text),sources(a.sources)));});
+        add(s,u);e.body.appendChild(s);
+      }
+      if(p.tip){s=paras(part('Tip of the week'),p.tip.text);if(p.tip.command)s.appendChild(el('pre','',p.tip.command));add(s,sources(p.tip.sources));e.body.appendChild(s);}
+      if(p.learn){s=part('Learn one thing');add(s,el('h5','',p.learn.title));e.body.appendChild(paras(s,p.learn.text));}
+      if(p.network)e.body.appendChild(paras(part("Network engineer's view"),p.network));
+      e.body.appendChild(el('p','credit','Drafted with Claude, reviewed by Prashant.'));
+      blogLine.appendChild(e.node);
+    });
+
+    // ---- Learning history ----
+    var weeks=(window.LEARNING_WEEKS||[]).slice().sort(function(a,b){return b.week-a.week;});
+    var line=document.querySelector('#history .timeline');
+    weeks.forEach(function(w,i){
+      var e=entry('week-'+w.week,'Week '+w.week+(w.done?', finished '+date(w.done):''),w.title,i),s;
+      e.body.appendChild(el('p','',w.summary));
+      if(w.image){
+        var a=el('a','shot'),img=el('img');
+        a.href=img.src='assets/learning/'+w.image;a.target='_blank';a.rel='noopener';
+        img.alt=(w.imageAlt||w.title)+'. Opens full size.';img.loading='lazy';
+        e.body.appendChild(add(a,img));
+      }
+      if(w.tools&&w.tools.length)e.body.appendChild(add(part('Tools'),list('chips',w.tools)));
+      if(w.tips&&w.tips.length){s=add(part('Tips and tricks'),list('points',w.tips));if(w.command)s.appendChild(el('pre','',w.command));e.body.appendChild(s);}
+      if(w.note)e.body.appendChild(paras(part('What I took from it'),w.note));
+      line.appendChild(e.node);
+    });
+
+    // ---- Progress panel ----
+    var plan=window.LEARNING_PLAN,box=document.querySelector('.progress');
+    function meter(name,done,total){
+      var m=el('div','meter'),p=el('p'),bar=el('div','bar'),fill=el('i');
+      add(p,el('b','',name),el('span','',done+' of '+total+' weeks'));
+      fill.style.width=Math.round(done/total*100)+'%';bar.setAttribute('aria-hidden','true');
+      return add(m,p,add(bar,fill));
+    }
+    if(plan){
+      add(box,el('h2','','Progress'),meter('Whole plan',weeks.length,plan.totalWeeks));
+      var lv=el('div','levels');
+      plan.levels.forEach(function(l){
+        lv.appendChild(meter(l.name,weeks.filter(function(w){return w.week>=l.from&&w.week<=l.to;}).length,l.to-l.from+1));
+      });
+      box.appendChild(lv);
+      var g=el('ul','goals');
+      plan.milestones.forEach(function(m){g.appendChild(add(el('li'),el('b','',m.name),document.createTextNode(' '+m.when)));});
+      box.appendChild(g);
+      add(box,add(el('p','source'),link(plan.course.name,plan.course.url)));
+    }else box.hidden=true;
+
+    // ---- Open all / Close all, one button per timeline ----
+    document.querySelectorAll('.panel').forEach(function(panel){
+      var all=panel.querySelector('.all'),items=[].slice.call(panel.querySelectorAll('.entry'));
+      function open(){return items.every(function(d){return d.open;});}
+      function label(){all.textContent=open()?'Close all':'Open all';}
+      all.hidden=items.length<2;
+      items.forEach(function(d){d.addEventListener('toggle',label);});
+      all.addEventListener('click',function(){var o=!open();items.forEach(function(d){d.open=o;});label();});
+    });
+
+    // ---- Tabs. The address remembers the tab, so learning#history can be shared ----
+    var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+    function show(tab){
+      tabs.forEach(function(t){
+        var on=t===tab;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+      });
+    }
+    tabs.forEach(function(t,i){
+      t.addEventListener('click',function(){show(t);history.replaceState(null,'','#'+t.getAttribute('aria-controls'));});
+      t.addEventListener('keydown',function(e){
+        if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+        e.preventDefault();var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click();
+      });
+    });
+    function fromAddress(){
+      var id=location.hash.slice(1),t=id&&document.getElementById(id);if(!t)return;
+      var panel=t.closest('.panel');if(!panel)return;
+      show(document.getElementById('tab-'+panel.id));
+      if(t.classList.contains('entry')){t.open=true;t.scrollIntoView();}
+    }
+    window.addEventListener('hashchange',fromAddress);
+    if(posts.length&&location.hash.length<2)document.getElementById('post-'+posts[0].date).open=true;
+    fromAddress();
+  })();
+</script>
+</body>
+</html>
