@@ -14,11 +14,11 @@
       <stop offset="0%" stop-color="#164e63" stop-opacity="0.78"/>
       <stop offset="100%" stop-color="#202f46"/>
     </linearGradient>
-    <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M1 1 L11 6 L1 11 Z" fill="#38bdf8"/></marker>
-    <marker id="arrowCyan" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M1 1 L11 6 L1 11 Z" fill="#7dd3fc"/></marker>
-    <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M1 1 L11 6 L1 11 Z" fill="#4ade80"/></marker>
-    <marker id="arrowAmber" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M1 1 L11 6 L1 11 Z" fill="#fbbf24"/></marker>
-    <marker id="arrowViolet" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M1 1 L11 6 L1 11 Z" fill="#a78bfa"/></marker>
+    <marker id="arrowBlue" refX="10" refY="6" orient="auto" viewBox="0 0 12 12" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#38bdf8"/></marker>
+    <marker id="arrowCyan" refX="10" refY="6" orient="auto" viewBox="0 0 12 12" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#7dd3fc"/></marker>
+    <marker id="arrowGreen" refX="10" refY="6" orient="auto" viewBox="0 0 12 12" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#4ade80"/></marker>
+    <marker id="arrowAmber" refX="10" refY="6" orient="auto" viewBox="0 0 12 12" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#fbbf24"/></marker>
+    <marker id="arrowViolet" refX="10" refY="6" orient="auto" viewBox="0 0 12 12" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#a78bfa"/></marker>
     <style>
       text { font-family: Arial, sans-serif; }
       .title { font-size: 34px; font-weight: 700; fill: #f8fafc; }

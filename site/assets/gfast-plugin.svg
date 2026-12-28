@@ -5,19 +5,19 @@
     <stop offset="1" stop-color="#132b43"/>
   </linearGradient>
 
-  <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+  <marker id="arrowBlue" refX="10" refY="6" orient="auto" viewBox="0 0 12 12" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse">
     <path d="M0 0 L12 6 L0 12 Z" fill="#38bdf8"/>
   </marker>
-  <marker id="arrowCyan" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+  <marker id="arrowCyan" refX="10" refY="6" orient="auto" viewBox="0 0 12 12" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse">
     <path d="M0 0 L12 6 L0 12 Z" fill="#7dd3fc"/>
   </marker>
-  <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+  <marker id="arrowGreen" refX="10" refY="6" orient="auto" viewBox="0 0 12 12" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse">
     <path d="M0 0 L12 6 L0 12 Z" fill="#4ade80"/>
   </marker>
-  <marker id="arrowAmber" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+  <marker id="arrowAmber" refX="10" refY="6" orient="auto" viewBox="0 0 12 12" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse">
     <path d="M0 0 L12 6 L0 12 Z" fill="#fbbf24"/>
   </marker>
-  <marker id="arrowViolet" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+  <marker id="arrowViolet" refX="10" refY="6" orient="auto" viewBox="0 0 12 12" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse">
     <path d="M0 0 L12 6 L0 12 Z" fill="#a78bfa"/>
   </marker>
 
@@ -117,11 +117,11 @@
 
 <!-- MCP to Plugin -->
 <path d="M415 300 H560" class="flow blueFlow"/>
-<text x="487" y="282" text-anchor="middle" class="label">Management requests</text>
+<text x="487" y="282" text-anchor="middle" class="label">Requests</text>
 
 <!-- Plugin to MCP response -->
 <path d="M560 365 H415" class="flow cyanFlow"/>
-<text x="487" y="390" text-anchor="middle" class="label">Status / statistics</text>
+<text x="487" y="390" text-anchor="middle" class="label">Statistics</text>
 
 <!-- RESTCONF from Plugin to switches -->
 <path d="M1040 300 H1180" class="flow greenFlow"/>
@@ -129,7 +129,7 @@
 
 <!-- NETCONF Call Home from devices to Plugin -->
 <path d="M1180 375 H1040" class="flow amberFlow"/>
-<text x="1110" y="402" text-anchor="middle" class="label">NETCONF Call Home</text>
+<text x="1110" y="402" text-anchor="middle" class="label">Call Home</text>
 
 <!-- YANG model annotation -->
 <rect x="1200" y="475" width="315" height="48" rx="10" fill="#202f46" stroke="#4ade80" stroke-width="1.5"/>
@@ -167,7 +167,7 @@
 
 <!-- Validation connection -->
 <path d="M1100 735 H1065 V530 H1020 V485" class="flow blueFlow"/>
-<text x="1070" y="555" text-anchor="middle" class="label">Automated tests</text>
+<text x="1080" y="620" class="label">Automated tests</text>
 
 <!-- Legend -->
 <rect x="55" y="900" width="1490" height="58" rx="12" fill="#1b2b40" stroke="#405b77" stroke-width="1.5"/>

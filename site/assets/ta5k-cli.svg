@@ -114,7 +114,7 @@
   <rect x="652" y="647" width="126" height="48" rx="9" fill="#202f46" stroke="#fbbf24" stroke-width="1.5"/>
   <text x="715" y="677" text-anchor="middle" class="body" font-weight="700">EVC-Map</text>
   <rect x="792" y="647" width="128" height="48" rx="9" fill="#202f46" stroke="#fbbf24" stroke-width="1.5"/>
-  <text x="856" y="677" text-anchor="middle" class="body" font-weight="700">Subtended-Host</text>
+  <text x="856" y="677" text-anchor="middle" class="body" font-weight="700" font-size="14.5">Subtended-Host</text>
 
   <!-- Access modules -->
   <rect x="1055" y="232" width="445" height="525" rx="16" fill="#202f46" stroke="#4ade80" stroke-width="2"/>
@@ -140,38 +140,15 @@
   <rect x="1090" y="690" width="375" height="43" rx="10" fill="#17283e" stroke="#4ade80" stroke-width="1.5"/>
   <text x="1277" y="717" text-anchor="middle" class="small">Both modules operate within the TA5000 chassis</text>
 
-  <!-- Flow arrows: CLI to command handlers -->
+  <!-- Flow arrows, routed between the boxes so no text is crossed -->
   <path d="M366 416 H430 V380 H500" class="flow blue" marker-end="url(#arrowBlue)"/>
-  <text x="430" y="365" text-anchor="middle" class="small" fill="#38bdf8">OGE CLI</text>
-
-  <path d="M366 496 H448 V410 H730" class="flow cyan" marker-end="url(#arrowCyan)"/>
-  <text x="450" y="475" text-anchor="middle" class="small" fill="#7dd3fc">RPR CLI</text>
-
+  <path d="M366 496 H448 V446 H835 V433" class="flow cyan" marker-end="url(#arrowCyan)"/>
   <path d="M366 576 H430 V510 H500" class="flow green" marker-end="url(#arrowGreen)"/>
-  <text x="430" y="555" text-anchor="middle" class="small" fill="#4ade80">LAG / LACP</text>
-
-  <path d="M366 656 H448 V510 H730" class="flow violet" marker-end="url(#arrowViolet)"/>
-  <text x="452" y="642" text-anchor="middle" class="small" fill="#a78bfa">Redundancy</text>
-
-  <!-- Control and service flows to access modules -->
-  <path d="M710 380 H1005 V407 H1090" class="flow blue" marker-end="url(#arrowBlue)"/>
-  <text x="1006" y="391" text-anchor="middle" class="small" fill="#38bdf8">OGE command path</text>
-
-  <path d="M940 410 H1020 V592 H1090" class="flow cyan" marker-end="url(#arrowCyan)"/>
-  <text x="1020" y="493" text-anchor="middle" class="small" fill="#7dd3fc">RPR command path</text>
-
-  <path d="M710 510 H1010 V440 H1090" class="flow green" marker-end="url(#arrowGreen)"/>
-  <path d="M710 510 H985 V625 H1090" class="flow green" marker-end="url(#arrowGreen)"/>
-  <text x="965" y="489" text-anchor="middle" class="small" fill="#4ade80">LAG / LACP</text>
-
-  <path d="M940 510 H1035 V456 H1090" class="flow violet" marker-end="url(#arrowViolet)"/>
-  <path d="M940 510 H1045 V640 H1090" class="flow violet" marker-end="url(#arrowViolet)"/>
-  <text x="1030" y="545" text-anchor="middle" class="small" fill="#a78bfa">Redundancy</text>
-
-  <path d="M940 655 H1010 V455 H1090" class="flow amber" marker-end="url(#arrowAmber)"/>
-  <path d="M940 655 H1025 V645 H1090" class="flow amber" marker-end="url(#arrowAmber)"/>
-  <text x="1007" y="675" text-anchor="middle" class="small" fill="#fbbf24">EVC service mapping</text>
-
+  <path d="M366 656 H448 V575 H835 V560" class="flow violet" marker-end="url(#arrowViolet)"/>
+  <path d="M605 328 V314 H1012 V407 H1090" class="flow blue" marker-end="url(#arrowBlue)"/>
+  <path d="M940 390 H1036 V592 H1090" class="flow cyan" marker-end="url(#arrowCyan)"/>
+  <path d="M970 540 H1000 V440 H1090" class="flow amber" marker-end="url(#arrowAmber)"/>
+  <path d="M970 540 H1000 V640 H1090" class="flow amber" marker-end="url(#arrowAmber)"/>
   <!-- Technology and engineering footer -->
   <text x="800" y="875" text-anchor="middle" class="small" letter-spacing="1.4">IMPLEMENTATION &amp; ENGINEERING STACK</text>
   <rect x="235" y="896" width="255" height="54" rx="12" class="chip" stroke="#38bdf8"/>
