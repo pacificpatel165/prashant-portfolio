@@ -28,8 +28,8 @@ window.LEARNING_WEEKS.forEach((w, i) => {
   const at = `week ${w.week}`;
   need(w.week === i + 1, `${at}: weeks must be in order with none missing`);
   need(w.title && w.summary && w.tools.length && w.tips.length, `${at}: incomplete`);
-  need(!w.done || isDate(w.done), `${at}: bad date`);
-  need(!w.status || (w.status === 'in progress' && !w.done), `${at}: status must be "in progress", without a done date`);
+  need(!w.done, `${at}: finish dates are not shown on the page`);
+  need(!w.status || w.status === 'in progress', `${at}: status must be "in progress" or left out`);
   need(!w.image || (w.imageAlt && fs.existsSync(path.join(site, 'assets/learning', w.image))), `${at}: image or imageAlt missing`);
 });
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }

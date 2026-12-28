@@ -261,7 +261,7 @@
     var weeks=(window.LEARNING_WEEKS||[]).slice().sort(function(a,b){return b.week-a.week;});
     var line=document.querySelector('#history .timeline');
     weeks.forEach(function(w,i){
-      var e=entry('week-'+w.week,'Week '+w.week+(w.status?', '+w.status:w.done?', finished '+date(w.done):''),w.title,i),s;
+      var e=entry('week-'+w.week,'Week '+w.week+(w.status?', '+w.status:''),w.title,i),s;
       e.body.appendChild(el('p','',w.summary));
       if(w.image){
         var a=el('a','shot'),img=el('img');
